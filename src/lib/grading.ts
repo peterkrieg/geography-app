@@ -7,10 +7,14 @@ export interface Outcome {
   nearMiss?: boolean; // typo accepted
   answer?: string;
   durationMs: number;
+  /** Answer revealed without attempting: "unknown" = no idea, "reveal" = Anki-style self-grade */
+  skipped?: "unknown" | "reveal";
 }
 
 /** Auto-grade: wrong → Again; partial or slow → Hard; otherwise Good. Easy is the user's call. */
 export function suggestRating(o: Outcome, slowMs = 15_000): Rating {
+  if (o.skipped === "unknown") return 1;
+  if (o.skipped === "reveal") return 3; // like Anki's space bar; the learner picks the real grade
   if (!o.correct && !o.partial) return 1;
   if (o.partial || o.durationMs > slowMs) return 2;
   return 3;

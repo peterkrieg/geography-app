@@ -32,6 +32,10 @@ interface Props {
 
 const W = 960, H = 500;
 
+/** Honour the OS "reduce motion" setting: jump instead of animating zooms. */
+const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const dur = (ms: number) => (reducedMotion() ? 0 : ms);
+
 export function WorldMap({
   world, unitClass, markers = [], pins = [], onUnitClick, onMarkerClick, focusUnits, focusKey, focusPad = 1.2,
   showTitles, interactive = true, className = "",
@@ -70,7 +74,8 @@ export function WorldMap({
     const svg = svgRef.current!;
     const z = d3zoom<SVGSVGElement, unknown>()
       .scaleExtent([1, 120])
-      .translateExtent([[0, 0], [W, H]])
+      // A little slack around the edges so the map can be nudged even when fully zoomed out.
+      .translateExtent([[-W * 0.2, -H * 0.2], [W * 1.2, H * 1.2]])
       .clickDistance(5)
       .filter((ev: Event) => interactive && (!(ev as MouseEvent).button || ev.type === "wheel"))
       .on("zoom", (ev: { transform: ZoomTransform }) => {
@@ -103,22 +108,22 @@ export function WorldMap({
         t = zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-cx, -cy);
       }
     }
-    select(svg).transition().duration(750).call(z.transform as never, t);
+    select(svg).transition().duration(dur(750)).call(z.transform as never, t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey]);
 
   const zoomBy = (f: number) => {
     const svg = svgRef.current, z = zoomRef.current;
-    if (svg && z) select(svg).transition().duration(250).call(z.scaleBy as never, f);
+    if (svg && z) select(svg).transition().duration(dur(250)).call(z.scaleBy as never, f);
   };
   const reset = () => {
     const svg = svgRef.current, z = zoomRef.current;
-    if (svg && z) select(svg).transition().duration(500).call(z.transform as never, zoomIdentity);
+    if (svg && z) select(svg).transition().duration(dur(500)).call(z.transform as never, zoomIdentity);
   };
 
   return (
     <div className={`relative ${className}`}>
-      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="map-svg block h-full w-full rounded-xl select-none" role="img" aria-label="World map">
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className={`map-svg block h-full w-full rounded-xl select-none ${interactive ? "cursor-grab active:cursor-grabbing" : ""}`} role="img" aria-label="World map">
         <g ref={gRef}>
           <path d={sphere} className="fill-ocean dark:fill-ocean-dark" />
           <path d={graticule} className="map-graticule" />
@@ -170,6 +175,11 @@ export function WorldMap({
           })}
         </g>
       </svg>
+      {interactive && (
+        <div className="pointer-events-none absolute bottom-2 left-2 rounded-md bg-white/80 px-2 py-0.5 text-[11px] text-slate-500 dark:bg-slate-900/80 dark:text-slate-400">
+          Scroll or pinch to zoom · drag to pan
+        </div>
+      )}
       {interactive && (
         <div className="absolute right-2 bottom-2 flex flex-col overflow-hidden rounded-lg border border-slate-300 bg-white/90 text-slate-700 shadow-sm dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
           <button className="h-8 w-8 text-lg hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => zoomBy(2)} aria-label="Zoom in">+</button>

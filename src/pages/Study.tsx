@@ -45,6 +45,20 @@ export function Study() {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [stats, setStats] = useState({ done: 0, correct: 0, again: 0 });
   const lastEntity = useRef<string | null>(null);
+  const cardStart = useRef(performance.now());
+  useEffect(() => { cardStart.current = performance.now(); }, [current]);
+
+  const skip = useCallback((kind: "unknown" | "reveal") => {
+    if (!current || outcome) return;
+    setOutcome({ correct: false, skipped: kind, durationMs: Math.round(performance.now() - cardStart.current) });
+  }, [current, outcome]);
+
+  // Esc = "I don't know" (works while typing in an answer box too).
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); skip("unknown"); } };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [skip]);
   const [, tick] = useState(0);
 
   useEffect(() => {
@@ -144,7 +158,7 @@ export function Study() {
     learning: items.filter((x) => !x.isNew && x.fsrs && (x.fsrs.state === 1 || x.fsrs.state === 3)).length,
     review: items.filter((x) => !x.isNew && x.fsrs && x.fsrs.state === 2).length,
   };
-  const struggling = (current.fsrs?.lapses ?? 0) >= 3 && outcome && !outcome.correct;
+  const struggling = (current.fsrs?.lapses ?? 0) >= 3 && outcome && !outcome.correct && outcome.skipped !== "reveal";
 
   return (
     <div className="mx-auto max-w-3xl px-3 pt-3 pb-24 sm:px-4">
@@ -174,10 +188,23 @@ export function Study() {
         />
       </div>
 
+      {!outcome && (
+        <div className="mt-3 flex justify-center gap-2">
+          <button className="btn btn-ghost text-slate-500" onClick={() => skip("unknown")}>
+            I don't know <span className="kbd">Esc</span>
+          </button>
+          <button className="btn btn-ghost text-slate-500" onClick={() => skip("reveal")} title="Reveal the answer and grade yourself, like Anki">
+            Show answer
+          </button>
+        </div>
+      )}
+
       {outcome && (
         <div className="mt-4 space-y-4">
-          <div className={`text-center text-lg font-bold ${outcome.correct ? "text-green-600" : outcome.partial ? "text-amber-600" : "text-red-600"}`}>
-            {outcome.correct ? (outcome.nearMiss ? "Correct (typo accepted)" : "Correct") : outcome.partial ? "Partly right" : "Not quite"}
+          <div className={`text-center text-lg font-bold ${outcome.skipped ? "text-slate-600 dark:text-slate-300" : outcome.correct ? "text-green-600" : outcome.partial ? "text-amber-600" : "text-red-600"}`}>
+            {outcome.skipped === "unknown" ? "Here's the answer. It'll come back soon."
+              : outcome.skipped === "reveal" ? "How well did you know it?"
+              : outcome.correct ? (outcome.nearMiss ? "Correct (typo accepted)" : "Correct") : outcome.partial ? "Partly right" : "Not quite"}
           </div>
           <GradeButtons suggested={suggested} onGrade={grade} />
           <div className="card space-y-4 p-4 sm:p-6">

@@ -108,7 +108,7 @@ function LocateCard({ country: c, catalog, world, pool, revealed, onAnswer }: Ca
           <b className="text-amber-600">{c.name}</b> is highlighted.
         </p>
       )}
-      {!revealed && <p className="mt-2 text-xs text-slate-500">Scroll or pinch to zoom, drag to pan. Small countries are circles.</p>}
+      {!revealed && <p className="mt-2 text-xs text-slate-500">Small countries and islands are drawn as circles.</p>}
     </div>
   );
 }
@@ -180,7 +180,6 @@ function CapitalCard({ country: c, catalog, world, revealed, onAnswer }: CardPro
       <WorldMap
         world={world}
         className="aspect-[96/50] w-full"
-        interactive={revealed}
         focusUnits={c.map.units}
         focusKey={c.id}
         focusPad={0.6}
@@ -389,7 +388,7 @@ function LanguagesCard({ country: c, catalog, revealed, onAnswer }: CardProps) {
               onClick={() => setSel((s) => (on ? s.filter((x) => x !== o.code) : [...s, o.code]))}
               className={`rounded-full border border-slate-300 px-4 py-2 text-sm font-medium transition dark:border-slate-700 ${cls}`}
             >
-              {o.name}{revealed && isRight && !on ? " (missed)" : ""}
+              {o.name}{revealed && isRight && !on && sel.length ? " (missed)" : ""}
             </button>
           );
         })}
