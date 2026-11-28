@@ -8,8 +8,8 @@ import { StudyCard } from "../cards/Cards";
 import { GradeButtons } from "../components/GradeButtons";
 import { HookPanel } from "../components/HookPanel";
 import { CountryFacts } from "../components/CountryFacts";
-import { suggestRating, type Outcome, type Rating } from "../lib/grading";
-import { enqueue, flush } from "../lib/outbox";
+import { RATING_LABEL, suggestRating, type Outcome, type Rating } from "../lib/grading";
+import { enqueue, flush, undoReview } from "../lib/outbox";
 
 interface Item {
   key: string;
@@ -18,7 +18,11 @@ interface Item {
   isNew: boolean;
   fsrs: { stability: number; reps: number; lapses: number; state: number } | null;
   notBefore: number;
+  /** Set on a learning-step repeat: the review that scheduled it. */
+  fromReview?: string;
 }
+
+interface Done { id: string; item: Item; rating: Rating; correct: boolean; name: string }
 
 /** Due cards first, with a new card mixed in every few reviews. */
 function buildSession(q: QueueResponse): Item[] {
@@ -45,6 +49,9 @@ export function Study() {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [stats, setStats] = useState({ done: 0, correct: 0, again: 0 });
   const lastEntity = useRef<string | null>(null);
+  const [history, setHistory] = useState<Done[]>([]);
+  const undone = useRef(new Set<string>());
+  const [undoMsg, setUndoMsg] = useState<string | null>(null);
   const cardStart = useRef(performance.now());
   useEffect(() => { cardStart.current = performance.now(); }, [current]);
 
@@ -96,6 +103,8 @@ export function Study() {
         correct: outcome.correct,
       };
       enqueue(review);
+      setHistory((h) => [...h.slice(-49), { id: review.id, item: current, rating, correct: !!outcome.correct, name: catalog?.byId.get(current.entityId)?.name ?? current.entityId }]);
+      setUndoMsg(null);
       setStats((s) => ({ done: s.done + 1, correct: s.correct + (outcome.correct ? 1 : 0), again: s.again + (rating === 1 ? 1 : 0) }));
       lastEntity.current = current.entityId;
       const remaining = items.filter((x) => x !== current);
@@ -104,19 +113,63 @@ export function Study() {
       // Cards still in learning come back later in this session.
       void flush().then((results) => {
         const r = results.find((x) => x.key === review.key);
-        if (!r) return;
+        if (!r || undone.current.has(review.id)) return;
         const dueAt = new Date(r.dueAt).getTime();
         if (dueAt - Date.now() < 20 * 60_000) {
           setItems((list) => {
-            const next = [...(list ?? []), { ...current, isNew: false, notBefore: dueAt, fsrs: current.fsrs ? { ...current.fsrs, state: r.state } : { stability: 0, reps: 1, lapses: 0, state: r.state } }];
+            const next = [...(list ?? []), { ...current, isNew: false, notBefore: dueAt, fromReview: review.id, fsrs: current.fsrs ? { ...current.fsrs, state: r.state } : { stability: 0, reps: 1, lapses: 0, state: r.state } }];
             return next;
           });
         }
         qc.invalidateQueries({ queryKey: ["cards"] });
       });
     },
-    [current, outcome, items, pickNext, qc],
+    [current, outcome, items, pickNext, qc, catalog],
   );
+
+  /** Take back the last grade and show that card again. */
+  const undo = useCallback(async () => {
+    const last = history.at(-1);
+    if (!last) return;
+    setHistory((h) => h.slice(0, -1));
+    undone.current.add(last.id);
+    setStats((s) => ({ done: s.done - 1, correct: s.correct - (last.correct ? 1 : 0), again: s.again - (last.rating === 1 ? 1 : 0) }));
+    setItems((list) => [last.item, ...(list ?? []).filter((x) => x.fromReview !== last.id)]);
+    setCurrent(last.item);
+    setOutcome(null);
+    try {
+      await undoReview(last.id);
+      setUndoMsg(`Undid ${last.name} · ${CARD_TYPE_INFO[last.item.type].label} (${RATING_LABEL[last.rating]})`);
+    } catch (e) {
+      setUndoMsg(`Couldn't undo on the server: ${e instanceof Error ? e.message : e}`);
+    }
+    qc.invalidateQueries({ queryKey: ["cards"] });
+    qc.invalidateQueries({ queryKey: ["history"] });
+  }, [history, qc]);
+
+  // Cmd/Ctrl+Z = undo last review (but leave native undo alone while editing text).
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.key.toLowerCase() !== "z") return;
+      const t = e.target as HTMLInputElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA") && t.value) return;
+      e.preventDefault();
+      void undo();
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [undo]);
+
+  const undoBar = history.length > 0 || undoMsg ? (
+    <div className="mt-3 flex items-center justify-center gap-2 text-xs text-slate-500">
+      {undoMsg && <span>{undoMsg}</span>}
+      {history.length > 0 && (
+        <button className="btn btn-ghost px-2 py-1 text-xs" onClick={() => void undo()} title="Undo last review">
+          ↶ Undo {history.at(-1)!.name} ({RATING_LABEL[history.at(-1)!.rating]}) <span className="kbd">{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘Z" : "Ctrl+Z"}</span>
+        </button>
+      )}
+    </div>
+  ) : null;
 
   // If everything left is waiting on a learning step, re-render when the first one is ready.
   useEffect(() => {
@@ -146,6 +199,7 @@ export function Study() {
             <Link to="/" className="btn btn-primary">Dashboard</Link>
             <Link to="/explore" className="btn btn-outline">Explore the map</Link>
           </div>
+          {undoBar}
         </div>
       </Centered>
     );
@@ -187,6 +241,8 @@ export function Study() {
           onAnswer={setOutcome}
         />
       </div>
+
+      {undoBar}
 
       {!outcome && (
         <div className="mt-3 flex justify-center gap-2">

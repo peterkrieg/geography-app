@@ -17,6 +17,17 @@ let flushing: Promise<ReviewResult[]> | null = null;
 export function enqueue(r: PendingReview) { save([...load(), r]); }
 export const pendingCount = () => load().length;
 
+/**
+ * Take back a review. If it never left this device it's simply dropped; otherwise the server
+ * restores the card's previous state.
+ */
+export async function undoReview(id: string): Promise<void> {
+  if (flushing) await flushing.catch(() => {});
+  const q = load();
+  if (q.some((r) => r.id === id)) { save(q.filter((r) => r.id !== id)); return; }
+  await api("/reviews/undo", { method: "POST", json: { id } });
+}
+
 export function flush(): Promise<ReviewResult[]> {
   if (flushing) return flushing.then(() => flush());
   flushing = (async () => {

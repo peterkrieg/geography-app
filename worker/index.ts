@@ -138,7 +138,8 @@ app.post("/reviews", async (c) => {
         .first<{ fsrs: string }>();
       cache.set(r.key, row ? reviveCard(row.fsrs) : null);
     }
-    const prev = cache.get(r.key) ?? (scheduler.newCard({ now: new Date(r.reviewedAt) }) as FsrsCard);
+    const before = cache.get(r.key) ?? null;
+    const prev = before ?? (scheduler.newCard({ now: new Date(r.reviewedAt) }) as FsrsCard);
     const res = scheduler.review({ card: prev as never, grade: r.rating, now: new Date(r.reviewedAt) }); // ts-fsrs v6 card types are stricter than its runtime
     const card = res.card as FsrsCard;
     cache.set(r.key, card);
@@ -150,14 +151,53 @@ app.post("/reviews", async (c) => {
            lapses = excluded.lapses, stability = excluded.stability, fsrs = excluded.fsrs, updated_at = excluded.updated_at`,
       ).bind(userId, entityId, type, card.dueAt.getTime(), card.state, card.reps, card.lapses, card.stability, JSON.stringify(card), r.reviewedAt),
       db.prepare(
-        `INSERT OR IGNORE INTO review_log (id, user_id, entity_id, card_type, rating, prev_state, reviewed_at, duration_ms, answer, correct, source)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'app')`,
-      ).bind(r.id, userId, entityId, type, r.rating, prev.state, r.reviewedAt, r.durationMs ?? null, r.answer?.slice(0, 200) ?? null, r.correct == null ? null : r.correct ? 1 : 0),
+        `INSERT OR IGNORE INTO review_log (id, user_id, entity_id, card_type, rating, prev_state, reviewed_at, duration_ms, answer, correct, source, prev_fsrs)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'app', ?)`,
+      ).bind(
+        r.id, userId, entityId, type, r.rating, prev.state, r.reviewedAt, r.durationMs ?? null, r.answer?.slice(0, 200) ?? null,
+        r.correct == null ? null : r.correct ? 1 : 0, before ? JSON.stringify(before) : "new",
+      ),
     );
     out.push({ key: r.key, dueAt: card.dueAt.toISOString(), state: card.state });
   }
   if (stmts.length) await db.batch(stmts);
   return c.json({ cards: out });
+});
+
+/**
+ * Undo one review: put the card back exactly as it was and drop the log row. Only the card's
+ * most recent review can be undone, so repeated undos walk back in order.
+ */
+app.post("/reviews/undo", async (c) => {
+  const userId = c.get("userId");
+  const { id } = await c.req.json<{ id: string }>();
+  const db = c.env.DB;
+  const row = await db
+    .prepare("SELECT entity_id, card_type, reviewed_at, prev_fsrs FROM review_log WHERE user_id = ? AND id = ?")
+    .bind(userId, id)
+    .first<{ entity_id: string; card_type: string; reviewed_at: number; prev_fsrs: string | null }>();
+  if (!row) return c.json({ ok: true, missing: true });
+  if (!row.prev_fsrs) return c.json({ error: "This review can't be undone." }, 409);
+  const later = await db
+    .prepare("SELECT 1 FROM review_log WHERE user_id = ? AND entity_id = ? AND card_type = ? AND reviewed_at > ? LIMIT 1")
+    .bind(userId, row.entity_id, row.card_type, row.reviewed_at)
+    .first();
+  if (later) return c.json({ error: "Undo the later review of this card first." }, 409);
+
+  const stmts: D1PreparedStatement[] = [db.prepare("DELETE FROM review_log WHERE user_id = ? AND id = ?").bind(userId, id)];
+  if (row.prev_fsrs === "new") {
+    stmts.push(db.prepare("DELETE FROM card_state WHERE user_id = ? AND entity_id = ? AND card_type = ?").bind(userId, row.entity_id, row.card_type));
+  } else {
+    const card = reviveCard(row.prev_fsrs);
+    stmts.push(
+      db.prepare(
+        `UPDATE card_state SET due = ?, state = ?, reps = ?, lapses = ?, stability = ?, fsrs = ?, updated_at = ?
+         WHERE user_id = ? AND entity_id = ? AND card_type = ?`,
+      ).bind(card.dueAt.getTime(), card.state, card.reps, card.lapses, card.stability, row.prev_fsrs, card.lastReviewAt?.getTime() ?? Date.now(), userId, row.entity_id, row.card_type),
+    );
+  }
+  await db.batch(stmts);
+  return c.json({ ok: true });
 });
 
 // ------------------------------------------------------------------ progress + stats

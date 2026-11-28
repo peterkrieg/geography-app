@@ -105,6 +105,7 @@ export const reviewLog = sqliteTable(
     answer: text("answer"),
     correct: integer("correct", { mode: "boolean" }),
     source: text("source").notNull().default("app"), // app | anki
+    prevFsrs: text("prev_fsrs"), // card before this review ("new" if it had none), so it can be undone
   },
   (t) => [primaryKey({ columns: [t.userId, t.id] }), index("review_user_time_idx").on(t.userId, t.reviewedAt)],
 );
