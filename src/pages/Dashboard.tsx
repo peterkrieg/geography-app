@@ -5,13 +5,13 @@ import { api, tz, type CardRow, type QueueResponse, type Settings } from "../lib
 import { useCatalog } from "../lib/data";
 import { CARD_TYPE_INFO, hasCard, type CardType } from "../shared/cards";
 import { Flag } from "../components/Flag";
+import { ActivityCalendar } from "../components/ActivityCalendar";
 
 export function Dashboard({ name }: { name?: string }) {
   const { data: catalog } = useCatalog();
   const settings = useQuery({ queryKey: ["settings"], queryFn: () => api<Settings>("/settings") });
   const queue = useQuery({ queryKey: ["queue"], queryFn: () => api<QueueResponse>(`/study/queue?tz=${tz()}`), staleTime: 0 });
   const cards = useQuery({ queryKey: ["cards"], queryFn: () => api<{ cards: CardRow[] }>("/cards") });
-  const history = useQuery({ queryKey: ["history"], queryFn: () => api<{ days: { day: number; n: number; again: number }[] }>(`/stats/history?tz=${tz()}`) });
 
   const progress = useMemo(() => {
     if (!catalog || !settings.data || !cards.data) return [];
@@ -98,8 +98,7 @@ export function Dashboard({ name }: { name?: string }) {
       </div>
 
       <section className="card p-5">
-        <h2 className="mb-3 font-semibold">Activity</h2>
-        <Heatmap days={history.data?.days ?? []} />
+        <ActivityCalendar />
       </section>
     </div>
   );
@@ -108,25 +107,4 @@ export function Dashboard({ name }: { name?: string }) {
 function greeting() {
   const h = new Date().getHours();
   return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
-}
-
-function Heatmap({ days }: { days: { day: number; n: number }[] }) {
-  const weeks = 26;
-  const today = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60_000) / 86_400_000);
-  const counts = new Map(days.map((d) => [d.day, d.n]));
-  const start = today - weeks * 7 + 1 - ((new Date().getDay() + 6) % 7);
-  const cells = [];
-  let total = 0;
-  for (let d = start; d <= today; d++) {
-    const n = counts.get(d) ?? 0;
-    total += n;
-    const lvl = n === 0 ? 0 : n < 10 ? 1 : n < 30 ? 2 : n < 60 ? 3 : 4;
-    cells.push(<div key={d} title={`${new Date(d * 86_400_000).toISOString().slice(0, 10)}: ${n} reviews`} className={`h-3 w-3 rounded-[3px] ${["bg-slate-200 dark:bg-slate-800", "bg-cyan-200 dark:bg-cyan-900", "bg-cyan-400 dark:bg-cyan-700", "bg-cyan-600 dark:bg-cyan-500", "bg-cyan-800 dark:bg-cyan-300"][lvl]}`} />);
-  }
-  return (
-    <div>
-      <div className="grid grid-flow-col grid-rows-7 gap-[3px] overflow-x-auto pb-1" style={{ gridAutoColumns: "12px" }}>{cells}</div>
-      <p className="mt-2 text-xs text-slate-500">{total.toLocaleString()} reviews in the last {weeks} weeks</p>
-    </div>
-  );
 }

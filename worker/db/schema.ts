@@ -94,7 +94,7 @@ export const cardState = sqliteTable(
 export const reviewLog = sqliteTable(
   "review_log",
   {
-    id: text("id").primaryKey(), // client-generated, so retries are idempotent
+    id: text("id").notNull(), // client-generated, so retries are idempotent; unique per user
     userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
     entityId: text("entity_id").notNull(),
     cardType: text("card_type").notNull(),
@@ -106,7 +106,7 @@ export const reviewLog = sqliteTable(
     correct: integer("correct", { mode: "boolean" }),
     source: text("source").notNull().default("app"), // app | anki
   },
-  (t) => [index("review_user_time_idx").on(t.userId, t.reviewedAt)],
+  (t) => [primaryKey({ columns: [t.userId, t.id] }), index("review_user_time_idx").on(t.userId, t.reviewedAt)],
 );
 
 /** A user's own memory hook for one fact; overrides/augments the curated ones. */

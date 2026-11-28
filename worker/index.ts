@@ -119,7 +119,10 @@ app.post("/reviews", async (c) => {
 
   // Skip reviews already applied (client retries after a dropped response).
   const placeholders = valid.map(() => "?").join(",");
-  const existing = await db.prepare(`SELECT id FROM review_log WHERE id IN (${placeholders})`).bind(...valid.map((r) => r.id)).all<{ id: string }>();
+  const existing = await db
+    .prepare(`SELECT id FROM review_log WHERE user_id = ? AND id IN (${placeholders})`)
+    .bind(userId, ...valid.map((r) => r.id))
+    .all<{ id: string }>();
   const done = new Set(existing.results.map((r) => r.id));
   const todo = valid.filter((r) => !done.has(r.id));
 
@@ -167,16 +170,29 @@ app.get("/cards", async (c) => {
   return c.json({ cards: rows.results });
 });
 
+/**
+ * Reviews per local calendar day for one year (GitHub-style activity graph), plus every
+ * year that has any reviews. tz = Date#getTimezoneOffset() in minutes.
+ */
 app.get("/stats/history", async (c) => {
-  const tz = Number(c.req.query("tz") ?? 0);
-  const since = Date.now() - 366 * 86_400_000;
-  const rows = await c.env.DB.prepare(
-    `SELECT CAST((reviewed_at - ? * 60000) / 86400000 AS INTEGER) AS day, COUNT(*) AS n, SUM(rating = 1) AS again
-     FROM review_log WHERE user_id = ? AND reviewed_at >= ? GROUP BY day ORDER BY day`,
-  )
-    .bind(tz, c.get("userId"), since)
-    .all();
-  return c.json({ days: rows.results });
+  const tz = Math.round(Number(c.req.query("tz") ?? 0));
+  const year = Math.round(Number(c.req.query("year") ?? new Date().getUTCFullYear()));
+  const userId = c.get("userId");
+  // Local-time window for the year, as UTC ms.
+  const from = Date.UTC(year, 0, 1) + tz * 60_000;
+  const to = Date.UTC(year + 1, 0, 1) + tz * 60_000;
+  const localDay = `date((reviewed_at - ? * 60000) / 1000, 'unixepoch')`;
+  const [days, years] = await c.env.DB.batch([
+    c.env.DB.prepare(
+      `SELECT ${localDay} AS date, COUNT(*) AS n FROM review_log
+       WHERE user_id = ? AND reviewed_at >= ? AND reviewed_at < ? GROUP BY date ORDER BY date`,
+    ).bind(tz, userId, from, to),
+    c.env.DB.prepare(
+      `SELECT DISTINCT CAST(strftime('%Y', (reviewed_at - ? * 60000) / 1000, 'unixepoch') AS INTEGER) AS y
+       FROM review_log WHERE user_id = ? ORDER BY y DESC`,
+    ).bind(tz, userId),
+  ]);
+  return c.json({ year, days: days!.results, years: (years!.results as { y: number }[]).map((r) => r.y) });
 });
 
 // ------------------------------------------------------------------ personal memory hooks
