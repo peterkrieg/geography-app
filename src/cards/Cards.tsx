@@ -185,7 +185,7 @@ function CapitalCard({ country: c, catalog, world, revealed, onAnswer }: CardPro
         focusPad={0.6}
         unitClass={(p) => (isUnitOf(c, p) ? "target" : undefined)}
         markers={c.map.tiny ? [{ id: c.id, coord: c.map.label, className: "target" }] : []}
-        pins={revealed && cap.coord ? [{ coord: cap.coord, label: cap.answers[0] }] : []}
+        pins={revealed && cap.coord ? [{ coord: cap.coord, label: cap.answers[0], kind: "capital" }] : []}
       />
       <div className="mt-3 space-y-2">
         {!revealed ? (

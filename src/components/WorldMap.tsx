@@ -11,7 +11,17 @@ export interface UnitProps { u: string; n: string; e?: string; o?: string }
 type UnitFeature = Feature<Geometry, UnitProps>;
 
 export interface Marker { id: string; coord: [number, number]; className?: string; title?: string }
-export interface Pin { coord: [number, number]; label?: string; className?: string }
+/** A labelled point: "capital" draws a star, "city" a numbered dot (rank), default a plain dot. */
+export interface Pin { coord: [number, number]; label?: string; kind?: "capital" | "city"; rank?: number; className?: string }
+
+const STAR = (() => {
+  const pts: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 3.4 : 8, a = (Math.PI / 5) * i - Math.PI / 2;
+    pts.push(`${(r * Math.cos(a)).toFixed(2)},${(r * Math.sin(a)).toFixed(2)}`);
+  }
+  return `M${pts.join("L")}Z`;
+})();
 
 interface Props {
   world: Topology;
@@ -64,6 +74,24 @@ export function WorldMap({
     const g = gRef.current;
     if (!g) return;
     g.querySelectorAll<SVGCircleElement>("circle[data-r]").forEach((c) => c.setAttribute("r", String(Number(c.dataset.r) / k)));
+    // Pins are drawn in screen pixels inside a group that undoes the zoom scale.
+    const pinEls = [...g.querySelectorAll<SVGGElement>("g[data-pin]")];
+    pinEls.forEach((el) => el.setAttribute("transform", `translate(${el.dataset.x} ${el.dataset.y}) scale(${1 / k})`));
+    // Hide labels that would overlap a more important one (capital, then larger cities).
+    type R = { x0: number; y0: number; x1: number; y1: number };
+    const placed: R[] = [];
+    const hit = (a: R, b: R) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+    for (const el of pinEls.sort((a, b) => Number(a.dataset.prio) - Number(b.dataset.prio))) {
+      const sx = Number(el.dataset.x) * k, sy = Number(el.dataset.y) * k;
+      placed.push({ x0: sx - 7, y0: sy - 7, x1: sx + 7, y1: sy + 7 }); // the marker itself
+      const label = el.querySelector("text:last-of-type") as SVGTextElement | null;
+      if (!label || label.dataset.label === undefined) continue;
+      const b = label.getBBox();
+      const r = { x0: sx + b.x - 2, y0: sy + b.y - 1, x1: sx + b.x + b.width + 2, y1: sy + b.y + b.height + 1 };
+      const clash = placed.slice(0, -1).some((q) => hit(q, r));
+      label.style.visibility = clash ? "hidden" : "visible";
+      if (!clash) placed.push(r);
+    }
     g.querySelectorAll<SVGTextElement>("text[data-fs]").forEach((t) => {
       t.setAttribute("font-size", String(Number(t.dataset.fs) / k));
       t.setAttribute("dy", String(-9 / k));
@@ -159,14 +187,33 @@ export function WorldMap({
               </circle>
             );
           })}
-          {pins.map((pin, i) => {
+          {/* Cities first so the capital star draws on top */}
+          {[...pins].sort((a, b) => Number(a.kind === "capital") - Number(b.kind === "capital")).map((pin, i) => {
             const p = projection(pin.coord);
             if (!p) return null;
+            const halo = { paintOrder: "stroke", strokeWidth: 3, strokeLinejoin: "round" } as React.CSSProperties;
             return (
-              <g key={i} className={pin.className}>
-                <circle cx={p[0]} cy={p[1]} data-r={4} r={4} className="fill-slate-900 stroke-white dark:fill-white dark:stroke-slate-900" strokeWidth={0.6} style={{ vectorEffect: "non-scaling-stroke" }} />
+              <g key={i} data-pin data-x={p[0]} data-y={p[1]} data-prio={pin.kind === "capital" ? 0 : (pin.rank ?? 99)} transform={`translate(${p[0]} ${p[1]}) scale(${1 / kRef.current})`} className={`pointer-events-none ${pin.className ?? ""}`}>
+                {pin.kind === "capital" ? (
+                  <path d={STAR} fill="#dc2626" stroke="#fff" strokeWidth={1.4} strokeLinejoin="round" />
+                ) : pin.kind === "city" ? (
+                  <>
+                    <circle r={6.5} className="fill-cyan-700 stroke-white dark:fill-cyan-500 dark:stroke-slate-900" strokeWidth={1.2} />
+                    {pin.rank != null && <text y={2.6} textAnchor="middle" fontSize={8} className="fill-white font-bold">{pin.rank}</text>}
+                  </>
+                ) : (
+                  <circle r={4} className="fill-slate-900 stroke-white dark:fill-white dark:stroke-slate-900" strokeWidth={1} />
+                )}
                 {pin.label && (
-                  <text x={p[0]} y={p[1]} data-fs={12} fontSize={12} textAnchor="middle" className="fill-slate-900 font-semibold dark:fill-white" style={{ paintOrder: "stroke", stroke: "var(--color-land)", strokeWidth: 3, vectorEffect: "non-scaling-stroke" } as React.CSSProperties}>
+                  <text
+                    data-label
+                    x={pin.kind === "city" ? 9 : 0}
+                    y={pin.kind === "city" ? 3.5 : -11}
+                    textAnchor={pin.kind === "city" ? "start" : "middle"}
+                    fontSize={pin.kind === "city" ? 10.5 : 12.5}
+                    className={`${pin.kind === "city" ? "font-medium" : "font-bold"} fill-slate-900 stroke-white/90 dark:fill-white dark:stroke-slate-950/90`}
+                    style={halo}
+                  >
                     {pin.label}
                   </text>
                 )}

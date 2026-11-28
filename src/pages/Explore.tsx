@@ -7,6 +7,7 @@ import { WorldMap } from "../components/WorldMap";
 import { CountryFacts } from "../components/CountryFacts";
 import { Flag } from "../components/Flag";
 import { normalize } from "../lib/answer";
+import { countryPins } from "../lib/cities";
 
 export function Explore({ signedIn }: { signedIn: boolean }) {
   const { data: catalog } = useCatalog();
@@ -64,11 +65,11 @@ export function Explore({ signedIn }: { signedIn: boolean }) {
           showTitles
           focusUnits={selected?.map.units ?? []}
           focusKey={selected?.id ?? "world"}
-          focusPad={1.2}
+          focusPad={0.35}
           onUnitClick={(p) => { const id = p.e ?? p.o; if (id) select(id); }}
           onMarkerClick={(id) => select(id)}
           markers={catalog.countries.filter((c) => c.map.tiny).map((c) => ({ id: c.id, coord: c.map.label, title: c.name, className: c.id === selected?.id ? "target" : undefined }))}
-          pins={selected?.capital?.coord ? [{ coord: selected.capital.coord, label: selected.capital.answers[0] }] : []}
+          pins={selected ? countryPins(selected) : []}
           unitClass={(p) => {
             const id = p.e ?? p.o;
             if (selected && (p.e === selected.id || selected.map.units.includes(p.u))) return "target";

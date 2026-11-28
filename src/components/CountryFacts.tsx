@@ -3,6 +3,7 @@ import type { Catalog } from "../lib/data";
 import { fmtNum } from "../lib/data";
 import { Flag } from "./Flag";
 import { HookPanel } from "./HookPanel";
+import { isCapitalCity } from "../lib/cities";
 
 /** Everything we know about one country. Used in Explore and after answering a card. */
 export function CountryFacts({
@@ -48,15 +49,24 @@ export function CountryFacts({
         <div>
           <h3 className="mb-1.5 text-xs font-semibold tracking-wider text-slate-500 uppercase">Largest cities</h3>
           <ul className="space-y-1">
-            {c.cities.slice(0, compact ? 5 : 10).map((city) => (
+            {c.cities.slice(0, compact ? 5 : 10).map((city, i) => (
               <li key={city.name} className="flex items-center gap-2 text-sm">
-                <span className="w-32 shrink-0 truncate">{city.name}</span>
+                <span className="flex w-5 shrink-0 justify-center">
+                  {isCapitalCity(c, city) ? (
+                    <span className="text-base leading-none text-red-600" title="Capital">★</span>
+                  ) : i < 5 ? (
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-cyan-700 text-[9px] font-bold text-white dark:bg-cyan-500">{i + 1}</span>
+                  ) : (
+                    <span className="text-[10px] text-slate-400">{i + 1}</span>
+                  )}
+                </span>
+                <span className={`w-28 shrink-0 truncate ${isCapitalCity(c, city) ? "font-semibold" : ""}`}>{city.name}</span>
                 <span className="h-2 rounded-full bg-cyan-600/70" style={{ width: `${Math.max(2, (city.population / maxCity) * 60)}%` }} />
                 <span className="text-xs text-slate-500 tabular-nums">{fmtNum(city.population)}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-1 text-[11px] text-slate-400">City-proper populations from GeoNames.</p>
+          <p className="mt-1 text-[11px] text-slate-400"><span className="text-red-600">★</span> capital · numbered dots match the map. City-proper populations from GeoNames.</p>
         </div>
       )}
 
