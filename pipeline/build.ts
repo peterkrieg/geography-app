@@ -47,6 +47,7 @@ interface EntityOverride {
 }
 interface Overrides {
   entities: Record<string, EntityOverride>;
+  flagGroups?: string[][];
   languageNames?: Record<string, string>;
   dropLanguages?: string[];
 }
@@ -202,7 +203,7 @@ const byCountry = new Map(countries.map((c) => [c.id, c]));
 // Flag look-alikes: UG notes ("Moldova (wider, coat of arms with eagle), …") + overrides
 for (const c of countries) {
   const text = c.ug ? clean(ugSim.get(c.ug.name)) : undefined;
-  const sims: Country["flag"]["similar"] = [];
+  const sims: NonNullable<Country["flag"]>["similar"] = [];
   if (text) {
     for (const m of text.matchAll(/([^,(]+?)\s*\(([^)]*)\)/g)) {
       const id = ugNameToId.get(m[1]!.trim());
@@ -212,6 +213,14 @@ for (const c of countries) {
   }
   for (const id of ov(c.id).similarFlags ?? []) if (!sims.some((s) => s.id === id)) sims.push({ id });
   c.flag!.similar = sims;
+}
+// Curated look-alike groups: every member is similar to every other.
+for (const group of overrides.flagGroups ?? []) {
+  for (const id of group) {
+    const c = byCountry.get(id);
+    if (!c) { warn(`flagGroups: unknown entity ${id}`); continue; }
+    for (const other of group) if (other !== id && !c.flag!.similar.some((s) => s.id === other)) c.flag!.similar.push({ id: other });
+  }
 }
 // Make similarity symmetric so both flags in a pair quiz against each other.
 for (const c of countries)
@@ -265,7 +274,7 @@ const res = await mapshaper.applyCommands(
   `-i units.geojson -dissolve2 u -simplify weighted 6% keep-shapes -clean -o world.topo.json format=topojson quantization=100000`,
   { "units.geojson": ne },
 );
-const topo = JSON.parse(res["world.topo.json"].toString());
+const topo = JSON.parse(res["world.topo.json"]!.toString());
 const objName = Object.keys(topo.objects)[0]!;
 const geoms = topo.objects[objName].geometries as { properties: { u: string }; type: string }[];
 // Attach unit metadata to each shape

@@ -4,6 +4,7 @@ dist/
 data/raw/
 .dev.vars
 .dev.vars.*
+!.dev.vars.example
 .env
 .env.*
 *.local

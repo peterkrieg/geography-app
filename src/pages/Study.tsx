@@ -1,0 +1,198 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { api, tz, type QueueResponse, type Settings } from "../lib/api";
+import { useCatalog, useWorld } from "../lib/data";
+import { CARD_TYPE_INFO, parseKey, type CardType } from "../shared/cards";
+import { StudyCard } from "../cards/Cards";
+import { GradeButtons } from "../components/GradeButtons";
+import { HookPanel } from "../components/HookPanel";
+import { CountryFacts } from "../components/CountryFacts";
+import { suggestRating, type Outcome, type Rating } from "../lib/grading";
+import { enqueue, flush } from "../lib/outbox";
+
+interface Item {
+  key: string;
+  entityId: string;
+  type: CardType;
+  isNew: boolean;
+  fsrs: { stability: number; reps: number; lapses: number; state: number } | null;
+  notBefore: number;
+}
+
+/** Due cards first, with a new card mixed in every few reviews. */
+function buildSession(q: QueueResponse): Item[] {
+  const due: Item[] = q.due.map((d) => ({ key: d.key, ...parseKey(d.key), entityId: parseKey(d.key).entityId, isNew: false, fsrs: d.fsrs, notBefore: 0 }));
+  const fresh: Item[] = q.new.map((k) => ({ key: k, ...parseKey(k), entityId: parseKey(k).entityId, isNew: true, fsrs: null, notBefore: 0 }));
+  const out: Item[] = [];
+  let i = 0, j = 0;
+  while (i < due.length || j < fresh.length) {
+    for (let n = 0; n < 3 && i < due.length; n++) out.push(due[i++]!);
+    if (j < fresh.length) out.push(fresh[j++]!);
+  }
+  return out;
+}
+
+export function Study() {
+  const qc = useQueryClient();
+  const { data: catalog } = useCatalog();
+  const { data: world } = useWorld();
+  const settings = useQuery({ queryKey: ["settings"], queryFn: () => api<Settings>("/settings") });
+  const queue = useQuery({ queryKey: ["queue"], queryFn: () => api<QueueResponse>(`/study/queue?tz=${tz()}`), staleTime: 0, refetchOnWindowFocus: false });
+
+  const [items, setItems] = useState<Item[] | null>(null);
+  const [current, setCurrent] = useState<Item | null>(null);
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [stats, setStats] = useState({ done: 0, correct: 0, again: 0 });
+  const lastEntity = useRef<string | null>(null);
+  const [, tick] = useState(0);
+
+  useEffect(() => {
+    if (queue.data && catalog && items === null) setItems(buildSession(queue.data).filter((x) => catalog.byId.has(x.entityId)));
+  }, [queue.data, catalog, items]);
+
+  const pickNext = useCallback((list: Item[]) => {
+    const now = Date.now();
+    const ready = list.filter((x) => x.notBefore <= now);
+    // Avoid the same country twice in a row when there's a choice.
+    const pick = ready.find((x) => x.entityId !== lastEntity.current) ?? ready[0] ?? [...list].sort((a, b) => a.notBefore - b.notBefore)[0] ?? null;
+    setCurrent(pick);
+    setOutcome(null);
+  }, []);
+
+  useEffect(() => {
+    if (items && !current && items.length) pickNext(items);
+  }, [items, current, pickNext]);
+
+  const pool = useMemo(
+    () => (catalog && settings.data ? catalog.countries.filter((c) => settings.data!.packs.includes(c.pack)) : []),
+    [catalog, settings.data],
+  );
+
+  const grade = useCallback(
+    (rating: Rating) => {
+      if (!current || !outcome || !items) return;
+      const review = {
+        id: crypto.randomUUID(),
+        key: current.key,
+        rating,
+        reviewedAt: Date.now(),
+        durationMs: outcome.durationMs,
+        answer: outcome.answer,
+        correct: outcome.correct,
+      };
+      enqueue(review);
+      setStats((s) => ({ done: s.done + 1, correct: s.correct + (outcome.correct ? 1 : 0), again: s.again + (rating === 1 ? 1 : 0) }));
+      lastEntity.current = current.entityId;
+      const remaining = items.filter((x) => x !== current);
+      setItems(remaining);
+      pickNext(remaining);
+      // Cards still in learning come back later in this session.
+      void flush().then((results) => {
+        const r = results.find((x) => x.key === review.key);
+        if (!r) return;
+        const dueAt = new Date(r.dueAt).getTime();
+        if (dueAt - Date.now() < 20 * 60_000) {
+          setItems((list) => {
+            const next = [...(list ?? []), { ...current, isNew: false, notBefore: dueAt, fsrs: current.fsrs ? { ...current.fsrs, state: r.state } : { stability: 0, reps: 1, lapses: 0, state: r.state } }];
+            return next;
+          });
+        }
+        qc.invalidateQueries({ queryKey: ["cards"] });
+      });
+    },
+    [current, outcome, items, pickNext, qc],
+  );
+
+  // If everything left is waiting on a learning step, re-render when the first one is ready.
+  useEffect(() => {
+    if (!items?.length || current) return;
+    const wait = Math.max(0, Math.min(...items.map((x) => x.notBefore)) - Date.now());
+    const t = setTimeout(() => { tick((n) => n + 1); pickNext(items); }, Math.min(wait, 60_000));
+    return () => clearTimeout(t);
+  }, [items, current, pickNext]);
+
+  if (!catalog || !world || !settings.data || !queue.data || items === null) return <Centered>Loading…</Centered>;
+
+  if (!current) {
+    const waiting = items.length;
+    return (
+      <Centered>
+        <div className="card max-w-md p-8 text-center">
+          <div className="mb-2 text-4xl">🌍</div>
+          <h1 className="text-xl font-bold">{stats.done ? "Session complete" : "Nothing due right now"}</h1>
+          {stats.done > 0 && (
+            <p className="mt-2 text-slate-600 dark:text-slate-400">
+              {stats.done} reviews · {Math.round((stats.correct / stats.done) * 100)}% correct
+            </p>
+          )}
+          {waiting > 0 && <p className="mt-2 text-sm text-slate-500">{waiting} card{waiting > 1 ? "s" : ""} in learning will be back in a few minutes.</p>}
+          {queue.data.newRemaining === 0 && queue.data.newTotal > 0 && <p className="mt-2 text-sm text-slate-500">You've hit today's new-card limit. Change it in Settings.</p>}
+          <div className="mt-6 flex justify-center gap-2">
+            <Link to="/" className="btn btn-primary">Dashboard</Link>
+            <Link to="/explore" className="btn btn-outline">Explore the map</Link>
+          </div>
+        </div>
+      </Centered>
+    );
+  }
+
+  const country = catalog.byId.get(current.entityId)!;
+  const suggested = outcome ? suggestRating(outcome) : 3;
+  const counts = {
+    new: items.filter((x) => x.isNew).length,
+    learning: items.filter((x) => !x.isNew && x.fsrs && (x.fsrs.state === 1 || x.fsrs.state === 3)).length,
+    review: items.filter((x) => !x.isNew && x.fsrs && x.fsrs.state === 2).length,
+  };
+  const struggling = (current.fsrs?.lapses ?? 0) >= 3 && outcome && !outcome.correct;
+
+  return (
+    <div className="mx-auto max-w-3xl px-3 pt-3 pb-24 sm:px-4">
+      <div className="mb-3 flex items-center justify-between text-sm">
+        <Link to="/" className="btn btn-ghost px-2 py-1">✕ End</Link>
+        <div className="flex items-center gap-3 tabular-nums">
+          <span className="text-sky-600" title="New">{counts.new} new</span>
+          <span className="text-red-600" title="Learning">{counts.learning} learning</span>
+          <span className="text-green-600" title="Review">{counts.review} review</span>
+        </div>
+        <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-semibold dark:bg-slate-800">
+          {CARD_TYPE_INFO[current.type].label}{current.isNew ? " · new" : ""}
+        </span>
+      </div>
+
+      <div className="card p-4 sm:p-6">
+        <StudyCard
+          key={current.key + current.notBefore}
+          type={current.type}
+          country={country}
+          catalog={catalog}
+          world={world}
+          pool={pool}
+          fsrs={current.fsrs}
+          revealed={!!outcome}
+          onAnswer={setOutcome}
+        />
+      </div>
+
+      {outcome && (
+        <div className="mt-4 space-y-4">
+          <div className={`text-center text-lg font-bold ${outcome.correct ? "text-green-600" : outcome.partial ? "text-amber-600" : "text-red-600"}`}>
+            {outcome.correct ? (outcome.nearMiss ? "Correct (typo accepted)" : "Correct") : outcome.partial ? "Partly right" : "Not quite"}
+          </div>
+          <GradeButtons suggested={suggested} onGrade={grade} />
+          <div className="card space-y-4 p-4 sm:p-6">
+            <HookPanel country={country} fact={CARD_TYPE_INFO[current.type].fact} prompt={!!struggling} />
+            <details className="group">
+              <summary className="cursor-pointer text-sm font-medium text-slate-600 dark:text-slate-400">More about {country.name}</summary>
+              <div className="pt-3"><CountryFacts country={country} catalog={catalog} compact /></div>
+            </details>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Centered({ children }: { children: React.ReactNode }) {
+  return <div className="flex min-h-[60vh] items-center justify-center p-4 text-slate-500">{children}</div>;
+}

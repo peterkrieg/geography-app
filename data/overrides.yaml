@@ -228,3 +228,37 @@ entities:
   AFG:
     languages: { official: ["fa=Dari (Persian)", ps] }
     flagNote: "Shown: the Taliban's flag, the de facto national flag since 2021. The UN still seats the Islamic Republic's black-red-green tricolour."
+
+# Flag look-alike groups (symmetric; merged with Ultimate Geography's notes). Used to pick
+# convincing wrong answers in flag quizzes.
+flagGroups:
+  - [IND, NER, IRL, CIV]
+  - [IDN, MCO, POL, SGP]
+  - [TCD, ROU, AND, MDA]
+  - [NLD, LUX, PRY, HRV]
+  - [AUS, NZL, TUV]
+  - [IRL, CIV, ITA, MEX]
+  - [MLI, GIN, SEN, CMR]
+  - [GHA, BOL, LTU, ETH]
+  - [NOR, ISL, DNK, FIN, SWE, FRO]
+  - [RUS, SVN, SVK, SRB]
+  - [EGY, IRQ, SYR, YEM]
+  - [JOR, PSE, SDN, ESH]
+  - [KWT, ARE, PSE]
+  - [HUN, ITA, IRN, BGR, TJK]
+  - [DEU, BEL]
+  - [AUT, LVA, LBN]
+  - [COL, ECU, VEN]
+  - [SLV, NIC, HND, GTM]
+  - [ARG, URY, SLV]
+  - [HTI, LIE]
+  - [CZE, PHL]
+  - [TUR, TUN]
+  - [QAT, BHR]
+  - [UZB, KAZ, KGZ, TKM, TJK]
+  - [CRI, THA, PRK]
+  - [GAB, SLE, RWA]
+  - [FRA, NLD, RUS]
+  - [CUB, PRI]
+  - [KEN, SSD, MWI]
+  - [JPN, BGD, PLW]

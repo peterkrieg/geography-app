@@ -1,0 +1,4 @@
+BETTER_AUTH_SECRET=change-me-run-openssl-rand-base64-32
+BETTER_AUTH_URL=http://localhost:5173
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
