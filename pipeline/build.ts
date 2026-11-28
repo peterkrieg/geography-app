@@ -1,0 +1,485 @@
+/**
+ * Merges data/raw/* (from fetch.ts) with the hand-curated files in data/ into the
+ * files the app serves from public/data/. Prints and writes a change report.
+ *
+ *   data/entities.yaml   which entities exist (hand-maintained)
+ *   data/overrides.yaml  corrections and curated facts; always beats upstream
+ *   data/hooks.yaml      mnemonics / memory hooks
+ *
+ * Run: nub run data:build
+ */
+import { parse } from "yaml";
+import { mkdir, rm } from "node:fs/promises";
+import mapshaper from "mapshaper";
+import { optimize } from "svgo";
+import { neighbors as topoNeighbors } from "topojson-client";
+import { readText, readJson, write, exists } from "./lib/fs";
+import { pickCapitals, pickFlagFile, pickPopulation, pickAreaKm2, parsePoint, round } from "./lib/resolve";
+import { parseCsv } from "./lib/csv";
+import type { EntityDef } from "./lib/types";
+import type { Country, Hook, Fact } from "../src/shared/data-types";
+
+const RAW = "data/raw";
+const OUT = "public/data";
+
+const entities = parse(await readText("data/entities.yaml")) as EntityDef[];
+const overrides = (parse(await readText("data/overrides.yaml")) ?? {}) as Overrides;
+const hooksFile = (parse(await readText("data/hooks.yaml")) ?? {}) as Record<string, Partial<Record<Fact, HookInput[]>>>;
+const wd = await readJson(`${RAW}/wikidata.json`);
+const byId = new Map(entities.map((e) => [e.id, e]));
+const warnings: string[] = [];
+const warn = (m: string) => warnings.push(m);
+
+interface HookInput { kind: Hook["kind"]; text: string; }
+interface EntityOverride {
+  name?: string;
+  capital?: null | { answers: string[]; note?: string };
+  traps?: Record<string, string>; // wrong capital answer → explanation
+  languages?: { official?: string[]; note?: string };
+  flagFile?: string;
+  flagNote?: string;
+  similarFlags?: string[];
+  aliases?: string[];
+  population?: number;
+  note?: string;
+  cityAdmin1?: string; // GeoNames admin1 code (UK nations)
+  iso2?: string;
+}
+interface Overrides {
+  entities: Record<string, EntityOverride>;
+  languageNames?: Record<string, string>;
+  dropLanguages?: string[];
+}
+const ov = (id: string): EntityOverride => overrides.entities?.[id] ?? {};
+
+// ------------------------------------------------------------------ Wikidata basics
+const wdBase = new Map<string, Record<string, string>>(wd.base.map((r: any) => [r.c, r]));
+const firstBy = (rows: any[], key: string) => {
+  const m = new Map<string, any>();
+  for (const r of rows) if (!m.has(r.c)) m.set(r.c, r[key]);
+  return m;
+};
+const demonyms = firstBy(wd.demonyms, "demonym");
+const currencies = new Map<string, { name: string; code?: string }>();
+for (const r of wd.currencies) if (!currencies.has(r.c) || (r.code && !currencies.get(r.c)!.code)) currencies.set(r.c, { name: r.curLabel, code: r.code });
+
+// ------------------------------------------------------------------ World Bank population
+const wbPop = new Map<string, { value: number; year: number }>(
+  (await readJson<any[]>(`${RAW}/worldbank-population.json`)).map((r) => [r.iso3, r]),
+);
+
+// ------------------------------------------------------------------ CLDR languages
+const cldrTerr = (await readJson(`${RAW}/cldr/territoryInfo.json`)).supplemental.territoryInfo;
+const cldrNames = (await readJson(`${RAW}/cldr/languages.json`)).main.en.localeDisplayNames.languages;
+const langName = (code: string) => overrides.languageNames?.[code] ?? cldrNames[code] ?? cldrNames[code.split("_")[0]!] ?? code;
+function cldrLanguages(iso2: string) {
+  const lp = cldrTerr[iso2]?.languagePopulation as Record<string, { _officialStatus?: string; _populationPercent?: string }> | undefined;
+  if (!lp) return undefined;
+  const all = Object.entries(lp)
+    .map(([code, v]) => ({ code: code.split("_")[0]!, status: v._officialStatus, pct: Number(v._populationPercent ?? 0) }))
+    .filter((l) => !overrides.dropLanguages?.includes(l.code))
+    .filter((l, i, arr) => arr.findIndex((x) => x.code === l.code) === i); // bs + bs_Cyrl → bs
+  const official = all.filter((l) => l.status === "official" || l.status === "de_facto_official").sort((a, b) => b.pct - a.pct);
+  const spoken = all.filter((l) => !official.some((o) => o.code === l.code) && l.pct >= 20).sort((a, b) => b.pct - a.pct);
+  return { official, spoken };
+}
+
+// ------------------------------------------------------------------ Ultimate Geography
+const ugMain = parseCsv(await readText(`${RAW}/ug/main.csv`));
+const ugCol = async (file: string, col: string) =>
+  new Map(parseCsv(await readText(`${RAW}/ug/${file}.csv`)).map((r) => [r.country!, r[col]!]));
+const ugGuid = await ugCol("guid", "guid");
+const ugHint = await ugCol("capital_hint", "capital hint");
+const ugSim = await ugCol("flag_similarity", "flag similarity");
+const ugCountryInfo = await ugCol("country_info", "country info");
+const ugByIso2 = new Map(ugMain.filter((r) => r["region code"]).map((r) => [r["region code"]!.toUpperCase(), r.country!]));
+const UG_NAME_FOR: Record<string, string> = {
+  "GB-ENG": "England", "GB-SCT": "Scotland", "GB-WLS": "Wales", "GB-NIR": "Northern Ireland",
+  XKX: "Kosovo", PSE: "Palestine", ESH: "Western Sahara", FSM: "Federated States of Micronesia",
+};
+const ugNames = new Set(ugMain.map((r) => r.country!));
+const ugNameToId = new Map<string, string>();
+
+// ------------------------------------------------------------------ Assemble entity records
+const iso2Of = (e: EntityDef) => ov(e.id).iso2 ?? wdBase.get(e.qid)?.iso2;
+const countries: Country[] = [];
+for (const e of entities) {
+  const o = ov(e.id);
+  const base = wdBase.get(e.qid);
+  if (!base) warn(`${e.id}: missing from Wikidata results`);
+  const iso2 = iso2Of(e);
+
+  // Capital
+  let capital: Country["capital"] = null;
+  if (o.capital !== null) {
+    const cands = pickCapitals(wd.capitals, e.qid);
+    if (o.capital) {
+      capital = {
+        answers: o.capital.answers,
+        note: o.capital.note,
+        coord: cands.find((c) => c.name === o.capital!.answers[0])?.coord ?? cands[0]?.coord,
+      };
+      const upstream = cands.map((c) => c.name).sort().join("|");
+      if (cands.length && !cands.some((c) => o.capital!.answers.includes(c.name) || /^Q\d+$/.test(c.name)))
+        warn(`${e.id}: capital override ${o.capital.answers.join("/")} shares nothing with Wikidata (${upstream})`);
+    } else if (cands.length === 1) {
+      capital = { answers: [cands[0]!.name], coord: cands[0]!.coord };
+    } else if (cands.length > 1) {
+      warn(`${e.id}: ${cands.length} capitals in Wikidata (${cands.map((c) => c.name).join(", ")}); add an override`);
+      capital = { answers: cands.map((c) => c.name), coord: cands[0]!.coord };
+    } else {
+      warn(`${e.id}: no capital in Wikidata; set capital in overrides (or null)`);
+    }
+  }
+  if (capital && o.traps) capital.traps = o.traps;
+  if (capital && !capital.coord) warn(`${e.id}: capital ${capital.answers[0]} has no coordinates`);
+
+  // Languages
+  let languages: Country["languages"] = { official: [], spoken: [] };
+  const cl = iso2 ? cldrLanguages(iso2) : undefined;
+  if (o.languages?.official) {
+    languages.official = o.languages.official.map((entry) => {
+      const [code, display] = entry.split("=") as [string, string | undefined];
+      const pct = cl?.official.concat(cl.spoken).find((l) => l.code === code)?.pct;
+      return { code, name: display ?? langName(code), ...(pct ? { pct } : {}) };
+    });
+  } else if (cl) {
+    languages.official = cl.official.map((l) => ({ code: l.code, name: langName(l.code), pct: l.pct }));
+  }
+  if (cl) languages.spoken = cl.spoken.filter((l) => !languages.official.some((x) => x.code === l.code)).map((l) => ({ code: l.code, name: langName(l.code), pct: l.pct }));
+  if (o.languages?.note) languages.note = o.languages.note;
+  if (!languages.official.length) warn(`${e.id}: no official languages`);
+  if (languages.official.length > 4 && !o.languages) warn(`${e.id}: ${languages.official.length} official languages (${languages.official.map((l) => l.name).join(", ")}); consider an override`);
+
+  // Population: overrides > World Bank > Wikidata
+  const wb = wbPop.get(e.id);
+  const wdp = pickPopulation(wd.population, e.qid);
+  const population = o.population
+    ? { value: o.population, source: "override" as const }
+    : wb
+      ? { value: wb.value, year: wb.year, source: "World Bank" as const }
+      : wdp
+        ? { ...wdp, source: "Wikidata" as const }
+        : undefined;
+  if (!population) warn(`${e.id}: no population`);
+
+  // Ultimate Geography join (for hints, flag notes, and Anki import)
+  const ugName =
+    UG_NAME_FOR[e.id] ?? (iso2 ? ugByIso2.get(iso2) : undefined) ?? (ugNames.has(o.name ?? e.name) ? (o.name ?? e.name) : undefined);
+  if (ugName) ugNameToId.set(ugName, e.id);
+  else warn(`${e.id}: not found in Ultimate Geography`);
+
+  countries.push({
+    id: e.id,
+    qid: e.qid,
+    iso2,
+    name: o.name ?? e.name,
+    aliases: o.aliases ?? [],
+    pack: e.pack,
+    kind: e.kind,
+    parent: e.parent,
+    note: o.note ?? (ugName ? clean(ugCountryInfo.get(ugName)) : undefined),
+    region: "",
+    subregion: "",
+    capital,
+    capitalHint: ugName ? clean(ugHint.get(ugName)) : undefined,
+    languages,
+    population,
+    areaKm2: pickAreaKm2(wd.area, e.qid),
+    demonym: demonyms.get(e.qid),
+    currency: currencies.get(e.qid),
+    coord: parsePoint(base?.coord),
+    flag: { file: `flags/${e.id}.svg`, aspect: 1.5, source: "", similar: [], colors: [], note: o.flagNote },
+    map: { units: [], accept: [], label: [0, 0], bbox: [0, 0, 0, 0] },
+    neighbors: [],
+    cities: [],
+    hooks: {},
+    ug: ugName ? { name: ugName, guid: ugGuid.get(ugName) } : undefined,
+  });
+}
+const byCountry = new Map(countries.map((c) => [c.id, c]));
+
+// Flag look-alikes: UG notes ("Moldova (wider, coat of arms with eagle), …") + overrides
+for (const c of countries) {
+  const text = c.ug ? clean(ugSim.get(c.ug.name)) : undefined;
+  const sims: Country["flag"]["similar"] = [];
+  if (text) {
+    for (const m of text.matchAll(/([^,(]+?)\s*\(([^)]*)\)/g)) {
+      const id = ugNameToId.get(m[1]!.trim());
+      if (id) sims.push({ id, note: m[2]!.trim() });
+    }
+    if (!sims.length) c.flag!.note ??= text;
+  }
+  for (const id of ov(c.id).similarFlags ?? []) if (!sims.some((s) => s.id === id)) sims.push({ id });
+  c.flag!.similar = sims;
+}
+// Make similarity symmetric so both flags in a pair quiz against each other.
+for (const c of countries)
+  for (const s of c.flag!.similar) {
+    const other = byCountry.get(s.id);
+    if (other && !other.flag!.similar.some((x) => x.id === c.id)) other.flag!.similar.push({ id: c.id, note: s.note });
+  }
+
+// Hooks
+for (const [id, facts] of Object.entries(hooksFile)) {
+  const c = byCountry.get(id);
+  if (!c) { warn(`hooks.yaml: unknown entity ${id}`); continue; }
+  for (const [fact, list] of Object.entries(facts!)) c.hooks[fact as Fact] = list!.map((h) => ({ ...h, source: "curated" as const }));
+}
+
+// ------------------------------------------------------------------ Geometry
+console.log("Geometry…");
+const ne = await readJson(`${RAW}/ne/ne_10m_admin_0_map_units.geojson`);
+// Natural Earth ADM0 codes that differ from our ids
+const ADM0_ALIAS: Record<string, string> = { SDS: "SSD", PSX: "PSE", SAH: "ESH", KOS: "XKX", SOL: "SOM", CYN: "CYP", CNM: "CYP", KAB: "KAZ" };
+// Map units merged into one shape (no internal borders); everything else keeps its own unit.
+const DISSOLVE: Record<string, string> = {
+  BFR: "BEL", BWR: "BEL", BCR: "BEL", BHF: "BIH", BIS: "BIH", BHB: "BIH", GEG: "GEO", GEA: "GEO",
+  SRV: "SRB", SRS: "SRB", IRK: "IRQ", IRR: "IRQ", PNX: "PNG", PNB: "PNG", SOX: "SOM", SOP: "SOM", SOL: "SOM",
+  KNX: "KOR", KNZ: "PRK", SYU: "SYR", SYX: "SYR", ACA: "ATG", ACB: "ATG", CYN: "CYP", CNM: "CYP",
+  TZZ: "TZA", GAZ: "PSE", WEB: "PSE", NOW: "NOR", PRX: "PRT", FXX: "FRA", NLX: "NLD", KAB: "KAZ",
+  ENG: "GB-ENG", SCT: "GB-SCT", WLS: "GB-WLS", NIR: "GB-NIR", SDS: "SSD", SAH: "ESH", KOS: "XKX",
+};
+interface UnitInfo { id: string; name: string; entity: string | null; owner: string | null; continent: string; region: string; subregion: string; label: [number, number]; }
+const units = new Map<string, UnitInfo>();
+for (const f of ne.features) {
+  const p = f.properties;
+  const gu: string = p.GU_A3;
+  const id = DISSOLVE[gu] ?? gu;
+  const adm0 = ADM0_ALIAS[p.ADM0_A3] ?? p.ADM0_A3;
+  const entity = byId.has(id) ? id : null;
+  // owner: the entity this shape is legally part of (Martinique → France, England → UK, French Guiana → France)
+  const owner = byId.has(adm0) && adm0 !== entity ? adm0 : null;
+  if (!units.has(id)) {
+    units.set(id, {
+      id, entity, owner,
+      name: entity ? byCountry.get(entity)!.name : p.NAME_EN ?? p.NAME,
+      continent: p.CONTINENT, region: p.REGION_UN, subregion: p.SUBREGION,
+      label: [round(p.LABEL_X, 3), round(p.LABEL_Y, 3)],
+    });
+  }
+  f.properties = { u: id };
+}
+
+const res = await mapshaper.applyCommands(
+  `-i units.geojson -dissolve2 u -simplify weighted 6% keep-shapes -clean -o world.topo.json format=topojson quantization=100000`,
+  { "units.geojson": ne },
+);
+const topo = JSON.parse(res["world.topo.json"].toString());
+const objName = Object.keys(topo.objects)[0]!;
+const geoms = topo.objects[objName].geometries as { properties: { u: string }; type: string }[];
+// Attach unit metadata to each shape
+for (const g of geoms) {
+  const u = units.get(g.properties.u)!;
+  g.properties = { u: u.id, n: u.name, ...(u.entity ? { e: u.entity } : {}), ...(u.owner ? { o: u.owner } : {}) } as any;
+}
+topo.objects = { units: topo.objects[objName] };
+
+// Per-entity map info
+const { geoBounds, geoArea } = await import("d3-geo");
+const { feature } = await import("topojson-client");
+const fc = feature(topo, topo.objects.units) as unknown as GeoJSON.FeatureCollection;
+const featById = new Map(fc.features.map((f: any) => [f.properties.u, f]));
+for (const c of countries) {
+  const own = [...units.values()].filter((u) => u.entity === c.id).map((u) => u.id);
+  const constituents = countries.filter((x) => x.parent === c.id && x.kind === "constituent").map((x) => x.id);
+  // Clicking an integral part (Martinique, Azores, French Guiana) also counts as the parent.
+  const integral = [...units.values()].filter((u) => u.owner === c.id && !constituents.includes(u.id)).map((u) => u.id);
+  c.map.units = [...own, ...constituents];
+  c.map.accept = integral;
+  if (!c.map.units.length) { warn(`${c.id}: no map shape`); continue; }
+  const focus = c.map.units.map((u) => featById.get(u)).filter(Boolean);
+  const b = geoBounds({ type: "FeatureCollection", features: focus } as any);
+  c.map.bbox = [round(b[0][0], 2), round(b[0][1], 2), round(b[1][0], 2), round(b[1][1], 2)];
+  const u0 = units.get(c.map.units[0]!)!;
+  c.map.label = c.id === "GBR" ? [-2, 53.5] : u0.label;
+  c.region = u0.continent;
+  c.subregion = u0.subregion;
+  const areaSr = focus.reduce((s: number, f: any) => s + geoArea(f), 0);
+  c.map.tiny = areaSr * 6371 ** 2 < 3000; // km²: draw a clickable marker for microstates
+}
+
+// Neighbors from shared borders in the topology
+const nb = topoNeighbors(topo.objects.units.geometries as any);
+const unitEntity = (i: number) => {
+  const p = (geoms[i] as any).properties;
+  return p.e ?? p.o ?? null;
+};
+for (let i = 0; i < geoms.length; i++) {
+  const a = unitEntity(i);
+  if (!a) continue;
+  for (const j of nb[i]!) {
+    const b = unitEntity(j);
+    if (b && b !== a) {
+      const ca = byCountry.get(a)!, cb = byCountry.get(b)!;
+      if (!ca.neighbors.includes(b)) ca.neighbors.push(b);
+      if (!cb.neighbors.includes(a)) cb.neighbors.push(a);
+    }
+  }
+}
+// UK nations border each other; the UK itself borders Ireland via Northern Ireland.
+for (const c of countries) {
+  const kids = countries.filter((x) => x.parent === c.id && x.kind === "constituent");
+  for (const k of kids) for (const n of k.neighbors) if (!kids.some((x) => x.id === n) && n !== c.id && !c.neighbors.includes(n)) c.neighbors.push(n);
+}
+for (const c of countries) c.neighbors.sort();
+
+// ------------------------------------------------------------------ Cities (GeoNames)
+console.log("Cities…");
+const cityRows = (await readText(`${RAW}/cities15000.txt`)).split("\n");
+const citiesByIso2 = new Map<string, { name: string; pop: number; coord: [number, number]; admin1: string; capital: boolean }[]>();
+for (const line of cityRows) {
+  if (!line) continue;
+  const f = line.split("\t");
+  const code = f[7]!;
+  if (code === "PPLX" || code === "PPLH" || code === "PPLQ" || code === "PPLW") continue; // sections / historical / abandoned
+  const cc = f[8]!;
+  const list = citiesByIso2.get(cc) ?? [];
+  list.push({ name: f[1]!, pop: Number(f[14]), coord: [round(Number(f[5]), 3), round(Number(f[4]), 3)], admin1: f[10]!, capital: code === "PPLC" });
+  citiesByIso2.set(cc, list);
+}
+const UK_ADMIN1: Record<string, string> = { "GB-ENG": "ENG", "GB-SCT": "SCT", "GB-WLS": "WLS", "GB-NIR": "NIR" };
+for (const c of countries) {
+  const iso2 = c.id.startsWith("GB-") ? "GB" : c.iso2;
+  let list = iso2 ? citiesByIso2.get(iso2) ?? [] : [];
+  if (UK_ADMIN1[c.id]) list = list.filter((x) => x.admin1 === UK_ADMIN1[c.id]);
+  c.cities = [...list].sort((a, b) => b.pop - a.pop).slice(0, 10).map((x) => ({ name: x.name, population: x.pop, coord: x.coord }));
+  if (!c.cities.length) warn(`${c.id}: no cities`);
+}
+
+// ------------------------------------------------------------------ Flags
+console.log("Flags…");
+/** No official flag: these get no flag card. */
+const NO_FLAG = ["GB-NIR", "ESH"];
+const manifest = await readJson<Record<string, string>>(`${RAW}/flags/manifest.json`);
+await rm(`${OUT}/flags`, { recursive: true, force: true });
+await mkdir(`${OUT}/flags`, { recursive: true });
+for (const c of countries) {
+  const src = `${RAW}/flags/${c.id}.svg`;
+  if (!(await exists(src))) {
+    if (!NO_FLAG.includes(c.id)) warn(`${c.id}: flag file missing`);
+    c.flag = null;
+    continue;
+  }
+  const svg = await readText(src);
+  const { aspect, svg: out, colors } = normalizeSvg(svg, c.id);
+  c.flag!.aspect = round(aspect, 4);
+  c.flag!.colors = colors;
+  c.flag!.source = manifest[c.id] ?? "";
+  await write(`${OUT}/flags/${c.id}.svg`, out);
+}
+
+function normalizeSvg(svg: string, id: string) {
+  // width/height win over viewBox: many Commons flags stretch with preserveAspectRatio="none".
+  const root = svg.match(/<svg[^>]*>/)?.[0] ?? "";
+  const w = Number(root.match(/\swidth="([\d.]+)(px)?"/)?.[1]);
+  const h = Number(root.match(/\sheight="([\d.]+)(px)?"/)?.[1]);
+  const out = optimize(svg, {
+    multipass: true,
+    plugins: [{ name: "preset-default", params: { overrides: { cleanupIds: false } } }, "removeDimensions"],
+  }).data;
+  const vb = out.match(/viewBox="([-\d.e\s,]+)"/);
+  let aspect = 1.5;
+  if (w && h) aspect = w / h;
+  else if (vb) {
+    const [, , w, h] = vb[1]!.trim().split(/[\s,]+/).map(Number);
+    aspect = w! / h!;
+  } else warn(`${id}: flag has no viewBox`);
+  if (!vb) warn(`${id}: flag has no viewBox`);
+  return { aspect, svg: out, colors: flagColors(out) };
+}
+
+/**
+ * Rough colour signature used to pick convincing wrong answers in flag quizzes.
+ * Field colours almost always come first in the file; emblems come later, so only the
+ * first few fills count.
+ */
+function flagColors(svg: string): string[] {
+  const hexes = [...svg.matchAll(/(?:fill|stop-color)[=:]"?(#[0-9a-fA-F]{3,6}|white|red|blue|black|green|yellow)/g)].map((m) => m[1]!);
+  const named: Record<string, string> = { white: "#fff", red: "#f00", blue: "#00f", black: "#000", green: "#080", yellow: "#ff0" };
+  const buckets: string[] = [];
+  for (const raw of hexes.slice(0, 12)) {
+    const b = colorBucket(named[raw] ?? raw);
+    if (b && !buckets.includes(b)) buckets.push(b);
+  }
+  if (!/fill=/.test(svg.slice(0, 400)) && !buckets.includes("black")) buckets.unshift("black"); // default fill is black
+  return buckets.sort();
+}
+function colorBucket(hex: string): string | undefined {
+  let h = hex.slice(1);
+  if (h.length === 3) h = [...h].map((x) => x + x).join("");
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255) as [number, number, number];
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
+  if (l > 0.88) return "white";
+  if (l < 0.13) return "black";
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  if (s < 0.18) return l > 0.5 ? "white" : "black";
+  let hue = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  hue = (hue * 60 + 360) % 360;
+  if (hue < 18 || hue >= 330) return "red";
+  if (hue < 45) return "orange";
+  if (hue < 70) return "yellow";
+  if (hue < 165) return "green";
+  if (hue < 265) return "blue";
+  return "red"; // purples / maroons read as red on flags (Qatar, Latvia)
+}
+
+// ------------------------------------------------------------------ Write + change report
+const prevPath = `${OUT}/countries.json`;
+const prev: Country[] = (await exists(prevPath)) ? (await readJson<{ countries: Country[] }>(prevPath)).countries : [];
+const meta = {
+  builtAt: new Date().toISOString(),
+  wikidataFetchedAt: wd.fetchedAt,
+  sources: {
+    wikidata: "Wikidata (CC0)",
+    naturalEarth: "Natural Earth v5.1.2 (public domain)",
+    geonames: "GeoNames (CC BY 4.0)",
+    worldBank: "World Bank WDI SP.POP.TOTL (CC BY 4.0)",
+    cldr: "Unicode CLDR 49 (Unicode License)",
+    ultimateGeography: "Ultimate Geography v5.3 (public domain)",
+    flags: "Wikimedia Commons (mostly public domain; see flag.source)",
+  },
+};
+countries.sort((a, b) => a.name.localeCompare(b.name));
+await write(prevPath, JSON.stringify({ meta, countries }));
+await write(`${OUT}/world.topo.json`, JSON.stringify(topo));
+
+const report = changeReport(prev, countries);
+await write("data/CHANGES.md", report);
+await write("data/WARNINGS.txt", warnings.join("\n") + "\n");
+
+const topoKb = Math.round(JSON.stringify(topo).length / 1024);
+const ctyKb = Math.round(JSON.stringify({ meta, countries }).length / 1024);
+console.log(`\n${countries.length} entities · countries.json ${ctyKb} KB · world.topo.json ${topoKb} KB`);
+console.log(`${warnings.length} warnings → data/WARNINGS.txt`);
+console.log(report.split("\n").slice(0, 40).join("\n"));
+
+// ------------------------------------------------------------------ helpers
+function clean(s?: string) {
+  if (!s) return undefined;
+  const t = s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  return t || undefined;
+}
+
+/** Facts users are quizzed on need a human look before they change; the rest is informational. */
+function changeReport(before: Country[], after: Country[]) {
+  if (!before.length) return `# Data changes\n\nInitial build: ${after.length} entities.\n`;
+  const old = new Map(before.map((c) => [c.id, c]));
+  const quiz: string[] = [], info: string[] = [];
+  const s = (v: unknown) => JSON.stringify(v);
+  for (const c of after) {
+    const o = old.get(c.id);
+    if (!o) { quiz.push(`- **${c.name}**: new entity`); continue; }
+    const q = (label: string, a: unknown, b: unknown) => { if (s(a) !== s(b)) quiz.push(`- **${c.name}** ${label}: ${s(a)} → ${s(b)}`); };
+    q("capital", o.capital?.answers, c.capital?.answers);
+    q("official languages", o.languages.official.map((l) => l.code), c.languages.official.map((l) => l.code));
+    q("flag", o.flag?.source, c.flag?.source);
+    q("map units", o.map.units, c.map.units);
+    q("name", o.name, c.name);
+    const pa = o.population?.value ?? 0, pb = c.population?.value ?? 0;
+    if (pa && Math.abs(pb - pa) / pa > 0.005) info.push(`- ${c.name} population: ${pa.toLocaleString()} → ${pb.toLocaleString()}`);
+    if (s(o.cities.map((x) => x.name)) !== s(c.cities.map((x) => x.name))) info.push(`- ${c.name} top cities changed`);
+  }
+  for (const o of before) if (!after.some((c) => c.id === o.id)) quiz.push(`- **${o.name}**: removed`);
+  return `# Data changes\n\n## Quiz facts (review before merging): ${quiz.length}\n${quiz.join("\n") || "none"}\n\n## Informational: ${info.length}\n${info.join("\n") || "none"}\n`;
+}

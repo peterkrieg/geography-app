@@ -1,0 +1,230 @@
+# Hand-curated facts. These always win over upstream data (Wikidata, CLDR, World Bank).
+# The build warns when an override no longer overlaps upstream, so stale overrides get noticed.
+#
+# capital.answers  every accepted answer; the first is shown as "the" capital
+# traps            common wrong capital → why it's wrong (shown when that exact answer is typed)
+# languages.official  CLDR language codes; "code=Display name" renames for this country only
+# aliases          other accepted spellings when typing the country name
+
+languageNames:
+  zh: Chinese (Mandarin)
+  bn: Bengali
+  kl: Greenlandic
+  na: Nauruan
+  tvl: Tuvaluan
+  ny: Chichewa
+  swb: Comorian
+  crs: Seychellois Creole
+  rar: Cook Islands Māori
+  zgh: Berber (Tamazight)
+  cnr: Montenegrin
+  st: Sesotho
+  nso: Northern Sotho
+  ss: Swazi
+  nr: Southern Ndebele
+  nd: Northern Ndebele
+  fil: Filipino
+
+entities:
+  # ---------------------------------------------------------- multiple / unusual capitals
+  BEN:
+    capital: { answers: [Porto-Novo, Cotonou], note: "Porto-Novo is the official capital; Cotonou is the seat of government and largest city." }
+  BOL:
+    capital: { answers: [Sucre, La Paz], note: "Sucre is the constitutional capital; La Paz is the seat of government." }
+    languages: { official: [es, qu, ay], note: "Spanish and 36 indigenous languages are official." }
+  SWZ:
+    capital: { answers: [Mbabane, Lobamba], note: "Mbabane is the administrative capital; Lobamba is the royal and legislative capital." }
+  MYS:
+    capital: { answers: [Kuala Lumpur, Putrajaya], note: "Kuala Lumpur is the official capital; most government offices are in Putrajaya." }
+  PSE:
+    capital: { answers: [Ramallah, East Jerusalem], note: "East Jerusalem is the proclaimed capital; Ramallah is the administrative seat." }
+  ZAF:
+    capital: { answers: [Pretoria, Cape Town, Bloemfontein], note: "Three capitals: Pretoria (executive), Cape Town (legislative), Bloemfontein (judicial)." }
+    traps: { Johannesburg: "Johannesburg is the largest city but not a capital. South Africa has three: Pretoria, Cape Town, Bloemfontein." }
+    languages:
+      official: [zu, xh, af, en, nso, tn, st, ts, ss, ve, nr]
+      note: "12 official languages, including South African Sign Language. Zulu and Xhosa are the most spoken at home."
+  LKA:
+    capital: { answers: [Sri Jayawardenepura Kotte, Colombo, Kotte], note: "Sri Jayawardenepura Kotte is the legislative capital; Colombo is the executive and commercial capital." }
+  YEM:
+    capital: { answers: [Sanaa, Aden], note: "Sanaa is the constitutional capital (Houthi-controlled); the internationally recognised government has operated from Aden." }
+  NOR:
+    capital: { answers: [Oslo] }
+    languages: { official: [no=Norwegian], note: "Two written forms, Bokmål and Nynorsk. Sámi is official in some municipalities." }
+  GNQ:
+    capital: { answers: [Ciudad de la Paz, Malabo], note: "Malabo was the long-time capital; the government has been relocating to the purpose-built Ciudad de la Paz on the mainland. Both accepted." }
+  NLD:
+    iso2: NL
+    capital: { answers: [Amsterdam], note: "Amsterdam is the constitutional capital; the government, parliament and king work in The Hague." }
+    traps: { The Hague: "The Hague is the seat of government, but Amsterdam is the capital." }
+  NRU:
+    capital: { answers: [Yaren, Yaren District], note: "Nauru has no official capital; government offices are in Yaren." }
+  KIR:
+    capital: { answers: [South Tarawa, Tarawa] }
+  USA:
+    capital: { answers: ["Washington, D.C.", Washington, Washington DC, DC] }
+    traps: { New York: "New York is the largest city. The capital is Washington, D.C., a purpose-built federal district." , New York City: "New York is the largest city. The capital is Washington, D.C." }
+    aliases: [United States of America, USA, US, America]
+  HKG:
+    capital: null
+    languages: { official: ["zh=Chinese", en], note: "Cantonese is the everyday spoken language." }
+  MAC:
+    capital: null
+    languages: { official: ["zh=Chinese", pt], note: "Cantonese is the everyday spoken language." }
+  ESH:
+    capital: null
+    note: "Disputed territory, mostly administered by Morocco; claimed by the Sahrawi Arab Democratic Republic. Laayoune is the largest city."
+
+  # ---------------------------------------------------------- capital traps
+  AUS:
+    traps:
+      Sydney: "Canberra was purpose-built as a compromise between rivals Sydney and Melbourne."
+      Melbourne: "Melbourne was the temporary capital until 1927. Canberra was purpose-built as a compromise between Sydney and Melbourne."
+  CAN:
+    traps: { Toronto: "Toronto is the largest city. Ottawa was chosen partly as a compromise between English- and French-speaking Canada.", Montreal: "Montreal is the second-largest city. The capital is Ottawa." }
+  NZL:
+    traps: { Auckland: "Auckland is the largest city (and was the first capital). Wellington has been the capital since 1865." }
+  TUR:
+    traps: { Istanbul: "Istanbul is the largest city. Atatürk made Ankara the capital in 1923." }
+    aliases: [Türkiye, Turkiye]
+  BRA:
+    traps: { Rio de Janeiro: "Rio was the capital until 1960, when the planned city of Brasília replaced it.", São Paulo: "São Paulo is the largest city. The capital is the planned city of Brasília." }
+  CHE:
+    traps: { Zurich: "Zurich is the largest city. Bern is the 'federal city', the seat of government.", Geneva: "Geneva hosts UN agencies, but Bern is the seat of government." }
+    languages: { official: [de, fr, it, rm], note: "Romansh is official only for communicating with Romansh speakers." }
+  MAR:
+    traps: { Casablanca: "Casablanca is the largest city. The capital is Rabat." }
+    languages: { official: [ar, zgh], note: "French is widely used in business and government but is not official." }
+  PAK:
+    traps: { Karachi: "Karachi was the first capital and is the largest city. Islamabad was purpose-built as the capital in the 1960s." }
+  IND:
+    capital: { answers: [New Delhi, Delhi] }
+    traps: { Mumbai: "Mumbai is the financial capital and largest city. The capital is New Delhi." }
+  NGA:
+    traps: { Lagos: "Lagos was the capital until 1991, when it moved to the planned city of Abuja." }
+    languages: { official: [en], note: "Hausa, Yoruba and Igbo are the major national languages." }
+  TZA:
+    traps: { Dar es Salaam: "Dar es Salaam is the largest city and still hosts many offices, but Dodoma is the official capital." }
+  MMR:
+    traps: { Yangon: "Yangon (Rangoon) was the capital until 2005-06, when the government moved to purpose-built Naypyidaw.", Rangoon: "Yangon (Rangoon) was the capital until 2005-06. The capital is Naypyidaw." }
+    aliases: [Burma]
+  KAZ:
+    traps: { Almaty: "Almaty was the capital until 1997, when it moved to Astana.", Nur-Sultan: "Astana was called Nur-Sultan from 2019 to 2022. It's Astana again." }
+    capital: { answers: [Astana, Nur-Sultan] }
+    languages: { official: [kk, ru], note: "Kazakh is the state language; Russian is co-official." }
+  CIV:
+    traps: { Abidjan: "Abidjan is the economic capital and largest city, but Yamoussoukro is the official capital." }
+    aliases: [Côte d'Ivoire, Cote d'Ivoire]
+  VNM:
+    traps: { Ho Chi Minh City: "Ho Chi Minh City (Saigon) is the largest city. The capital is Hanoi.", Saigon: "Saigon is the largest city. The capital is Hanoi." }
+  CHN:
+    traps: { Shanghai: "Shanghai is the largest city. The capital is Beijing.", Hong Kong: "Hong Kong is a special administrative region. The capital is Beijing." }
+  ARE:
+    traps: { Dubai: "Dubai is the largest city. The capital is Abu Dhabi." }
+    aliases: [UAE, Emirates]
+  ECU:
+    traps: { Guayaquil: "Guayaquil is the largest city. The capital is Quito." }
+  CMR:
+    traps: { Douala: "Douala is the largest city and main port. The capital is Yaoundé." }
+  BLZ:
+    traps: { Belize City: "Belize City was the capital until a 1961 hurricane; the planned capital Belmopan replaced it." }
+  MWI:
+    traps: { Blantyre: "Blantyre is the commercial centre. The capital is Lilongwe." }
+  BDI:
+    traps: { Bujumbura: "Bujumbura was the capital until 2019, when it moved to Gitega." }
+  ISR:
+    capital: { answers: [Jerusalem], note: "Israel designates Jerusalem as its capital; its status is disputed and many embassies are in Tel Aviv." }
+    traps: { Tel Aviv: "Tel Aviv is the economic centre and hosts many embassies, but Israel's government sits in Jerusalem." }
+    languages: { official: [he], note: "Arabic has a 'special status'." }
+  SAU:
+    traps: { Jeddah: "Jeddah is the main port and second city. The capital is Riyadh.", Mecca: "Mecca is the holiest city in Islam. The capital is Riyadh." }
+  PLW:
+    traps: { Koror: "Koror was the capital until 2006; the government moved to Ngerulmud." }
+  GMB:
+    aliases: [The Gambia]
+  BHS:
+    aliases: [The Bahamas]
+  FSM:
+    aliases: [Federated States of Micronesia]
+  TLS:
+    aliases: [East Timor]
+  CZE:
+    aliases: [Czechia]
+  CPV:
+    aliases: [Cabo Verde]
+  MKD:
+    aliases: [Macedonia]
+  COD:
+    aliases: [DRC, DR Congo, Congo-Kinshasa, Zaire]
+    languages: { official: [fr], note: "Lingala, Kikongo, Swahili and Tshiluba are national languages." }
+  COG:
+    aliases: [Congo, Congo-Brazzaville, Republic of Congo]
+  GBR:
+    aliases: [UK, Britain, Great Britain]
+  KOR:
+    aliases: [Korea, Republic of Korea]
+  PRK:
+    aliases: [DPRK]
+  VAT:
+    aliases: [Vatican, Holy See]
+  STP:
+    aliases: [Sao Tome and Principe]
+  KNA:
+    aliases: [St Kitts and Nevis, St. Kitts and Nevis]
+  LCA:
+    aliases: [St Lucia, St. Lucia]
+  VCT:
+    aliases: [St Vincent and the Grenadines, St. Vincent and the Grenadines]
+  RUS:
+    aliases: [Russian Federation]
+  LAO:
+    aliases: [Lao PDR]
+  VIR:
+    aliases: [US Virgin Islands, U.S. Virgin Islands, USVI]
+  FLK:
+    aliases: [Falklands, Malvinas]
+
+  # ---------------------------------------------------------- languages
+  UKR:
+    languages: { official: [uk] }
+  LIE:
+    languages: { official: [de] }
+  MNE:
+    languages: { official: [cnr], note: "Serbian, Bosnian, Albanian and Croatian are also in official use." }
+  DZA:
+    languages: { official: [ar, zgh], note: "French is widely used but not official." }
+  TUN:
+    languages: { official: [ar], note: "French is widely used." }
+  SEN:
+    languages: { official: [fr], note: "Wolof is the most widely spoken language." }
+  ERI:
+    languages: { official: [ti, ar, en], note: "No official language; Tigrinya, Arabic and English are the working languages." }
+  ETH:
+    languages: { official: [am], note: "Amharic is the main federal working language; Oromo, Somali, Tigrinya and Afar were added as federal working languages in 2020." }
+  MDG:
+    languages: { official: [mg, fr] }
+  SYC:
+    languages: { official: [crs, en, fr] }
+  COM:
+    languages: { official: [swb, ar, fr] }
+  COK:
+    languages: { official: [en, rar] }
+  TWN:
+    languages: { official: [zh], note: "Mandarin is the main national language; Taiwanese Hokkien, Hakka and Formosan languages are also national languages." }
+  ZWE:
+    languages: { official: [sn, en, nd], note: "16 official languages; Shona, English and Ndebele are the most widely used." }
+  "GB-ENG":
+    languages: { official: [en] }
+  "GB-SCT":
+    languages: { official: [en, gd], note: "Scots is widely spoken but not official." }
+  "GB-WLS":
+    languages: { official: [cy, en] }
+  "GB-NIR":
+    languages: { official: [en, ga], note: "Ulster Scots is also recognised." }
+  MUS:
+    languages: { official: [en, fr], note: "No official language de jure; English and French are used by government. Mauritian Creole is the most spoken." }
+
+  # ---------------------------------------------------------- flags
+  AFG:
+    languages: { official: ["fa=Dari (Persian)", ps] }
+    flagNote: "Shown: the Taliban's flag, the de facto national flag since 2021. The UN still seats the Islamic Republic's black-red-green tricolour."

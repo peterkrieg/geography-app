@@ -1,0 +1,62 @@
+/** Shape of public/data/countries.json, shared by the pipeline, the app, and the worker. */
+export type Fact = "location" | "capital" | "flag" | "languages";
+export type Pack = "core" | "territories";
+
+export interface Hook {
+  kind: "shape" | "sequence" | "sound" | "trap" | "difference" | "family" | "rule" | "story";
+  text: string;
+  source: "curated" | "ai-draft" | "user";
+}
+
+export interface Language { code: string; name: string; pct?: number }
+
+export interface Country {
+  id: string; // ISO 3166-1 alpha-3 (XKX Kosovo, GB-ENG etc.). Card history is keyed on this.
+  qid: string;
+  iso2?: string;
+  name: string;
+  aliases: string[]; // other accepted spellings when typing the name
+  pack: Pack;
+  kind: string;
+  parent?: string;
+  note?: string;
+  region: string; // continent
+  subregion: string;
+  capital: null | {
+    answers: string[]; // every accepted answer; first is the primary
+    note?: string;
+    coord?: [number, number];
+    traps?: Record<string, string>; // common wrong answer → explanation
+  };
+  capitalHint?: string;
+  languages: { official: Language[]; spoken: Language[]; note?: string };
+  population?: { value: number; year?: number; source: "World Bank" | "Wikidata" | "override" };
+  areaKm2?: number;
+  demonym?: string;
+  currency?: { name: string; code?: string };
+  coord?: [number, number];
+  flag: null | {
+    file: string;
+    aspect: number; // width / height. Matters: Qatar, Nepal, Switzerland, Monaco vs Indonesia
+    source: string; // Wikimedia Commons file name
+    similar: { id: string; note?: string }[]; // look-alikes, with how to tell them apart
+    colors: string[]; // rough colour buckets, for choosing plausible wrong answers
+    note?: string;
+  };
+  map: {
+    units: string[]; // topology unit ids that ARE this entity
+    accept: string[]; // unit ids that also count when clicked (integral parts, e.g. Martinique → France)
+    label: [number, number];
+    bbox: [number, number, number, number]; // west, south, east, north
+    tiny?: boolean; // too small to click: draw a marker
+  };
+  neighbors: string[];
+  cities: { name: string; population: number; coord: [number, number] }[];
+  hooks: Partial<Record<Fact, Hook[]>>;
+  ug?: { name: string; guid?: string }; // Ultimate Geography note, for Anki import
+}
+
+export interface CountriesFile {
+  meta: { builtAt: string; wikidataFetchedAt: string; sources: Record<string, string> };
+  countries: Country[];
+}

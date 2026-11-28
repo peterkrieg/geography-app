@@ -1,0 +1,136 @@
+# Memory hooks, shown after a miss and when a card is first introduced.
+# kind: shape | sequence | sound | trap | difference | family | rule | story
+# Facts: location | capital | flag | languages
+# Starter set written by Claude — review and edit freely. Capital "traps" for specific
+# wrong answers live in overrides.yaml (they're keyed on the wrong answer).
+
+ITA:
+  location: [{ kind: shape, text: "A high-heeled boot kicking a ball (Sicily)." }]
+CHL:
+  location: [{ kind: shape, text: "A chili pepper: over 4,000 km long and rarely wider than 350 km, squeezed between the Andes and the Pacific." }]
+CUB:
+  location: [{ kind: shape, text: "A crocodile swimming west, its snout pointing at Mexico's Yucatán." }]
+GRC:
+  location: [{ kind: shape, text: "A hand reaching into the Mediterranean; the Peloponnese is the palm." }]
+NOR:
+  location: [{ kind: shape, text: "A spoon or ladle hanging over Sweden, handle running north to the Arctic." }]
+VNM:
+  location: [{ kind: shape, text: "An 'S' (or a carrying pole with a rice basket at each end: the Red River and Mekong deltas)." }]
+GMB:
+  location: [{ kind: shape, text: "A finger poking into Senegal along the Gambia River — Senegal surrounds it on three sides." }]
+LSO:
+  location: [{ kind: story, text: "Completely surrounded by South Africa — a kingdom in the mountains. Eswatini is the other small kingdom, on the eastern edge." }]
+SMR:
+  location: [{ kind: story, text: "A hilltop republic inside Italy, near Rimini on the Adriatic side. Vatican City is the other enclave, inside Rome." }]
+MWI:
+  location: [{ kind: shape, text: "A long thin country hugging Lake Malawi, wedged between Tanzania, Mozambique and Zambia." }]
+CHE:
+  flag: [{ kind: difference, text: "Square flag (1:1). Only Switzerland and Vatican City have square national flags." }]
+VAT:
+  flag: [{ kind: difference, text: "Square, yellow and white with the crossed keys of Saint Peter." }]
+NPL:
+  flag: [{ kind: difference, text: "The only non-rectangular national flag: two stacked pennants (moon above, sun below)." }]
+QAT:
+  flag: [{ kind: difference, text: "Maroon with a 9-point serrated white band, and very long (11:28). Bahrain is red with 5 points and shorter." }]
+BHR:
+  flag: [{ kind: difference, text: "Red with 5 white serrations (one for each pillar of Islam). Qatar's is maroon with 9." }]
+IDN:
+  flag: [{ kind: difference, text: "Red over white, 2:3. Monaco is identical but 4:5 (squarer). Poland is the reverse: white over red." }]
+MCO:
+  flag: [{ kind: difference, text: "Red over white, 4:5 — squarer than Indonesia's (2:3). Think 'Monaco is compact'." }]
+POL:
+  flag: [{ kind: difference, text: "White over red. Indonesia and Monaco are red over white." }]
+TCD:
+  flag: [{ kind: difference, text: "Blue-yellow-red vertical: essentially identical to Romania; Chad's blue is a touch darker." }]
+ROU:
+  flag: [{ kind: difference, text: "Blue-yellow-red vertical, lighter blue than Chad's. Andorra and Moldova add a coat of arms." }]
+IRL:
+  flag: [{ kind: difference, text: "Green-white-orange from the flagpole. Côte d'Ivoire is the mirror image: orange-white-green." }]
+CIV:
+  flag: [{ kind: difference, text: "Orange-white-green from the flagpole: Ireland reversed. Orange first = Ivory Coast." }]
+MLI:
+  flag: [{ kind: family, text: "Pan-African green-yellow-red, vertical. Guinea is the same colours reversed (red-yellow-green); Senegal adds a green star." }]
+GIN:
+  flag: [{ kind: family, text: "Red-yellow-green vertical: Mali reversed. Remember 'Guinea starts with red' (alphabet: G before M, red before green)." }]
+SEN:
+  flag: [{ kind: family, text: "Mali's green-yellow-red with a green star in the middle." }]
+GHA:
+  flag: [{ kind: family, text: "The first pan-African flag after independence (1957): red-gold-green horizontal with a black star." }]
+DNK:
+  flag: [{ kind: family, text: "The original Nordic cross (red with white). Sweden, Norway, Finland, Iceland and the Faroes all copied the off-centre cross." }]
+EGY:
+  flag: [{ kind: family, text: "Pan-Arab red-white-black with the gold Eagle of Saladin. Iraq has green script, Syria two green stars, Yemen is plain." }]
+YEM:
+  flag: [{ kind: family, text: "Plain red-white-black: the pan-Arab tricolour with no emblem." }]
+RUS:
+  flag: [{ kind: family, text: "White-blue-red, the pan-Slavic colours. Slovakia and Slovenia add coats of arms; Serbia is red-blue-white." }]
+SVK:
+  flag: [{ kind: difference, text: "White-blue-red with a coat of arms (double cross on three blue hills) near the hoist." }]
+SVN:
+  flag: [{ kind: difference, text: "White-blue-red with a coat of arms (Mount Triglav under three stars) in the upper hoist." }]
+NZL:
+  flag: [{ kind: difference, text: "Blue ensign with four RED stars (outlined in white). Australia's stars are white, and it has a seven-point Commonwealth Star." }]
+AUS:
+  flag: [{ kind: difference, text: "Blue ensign with white stars: the Southern Cross plus a big seven-pointed Commonwealth Star under the Union Jack." }]
+DZA:
+  flag: [{ kind: difference, text: "Green and white halves with a red crescent and star." }]
+HUN:
+  flag: [{ kind: difference, text: "Red-white-green horizontal (top to bottom). Italy is the same colours vertical; Bulgaria is white-green-red." }]
+BGR:
+  flag: [{ kind: difference, text: "White-green-red horizontal. Hungary is red-white-green." }]
+TZA:
+  flag: [{ kind: difference, text: "A yellow-edged black diagonal splits green (top) and blue (bottom): land, people and sea." }]
+ZWE:
+  flag: [{ kind: difference, text: "Seven horizontal stripes and a white triangle with the Zimbabwe Bird." }]
+SRB:
+  flag: [{ kind: difference, text: "Red-blue-white (Russia upside down) with the double-headed eagle." }]
+MAR:
+  flag: [{ kind: difference, text: "Red with a green five-pointed outline star (pentagram)." }]
+DOM:
+  flag: [{ kind: difference, text: "A white cross with blue and red quarters (alternating) and a coat of arms in the centre." }]
+PAN:
+  flag: [{ kind: difference, text: "Quartered: white with a blue star, red, blue, white with a red star." }]
+GTM:
+  location: [{ kind: sequence, text: "Central America, north to south: Guatemala, Belize, El Salvador, Honduras, Nicaragua, Costa Rica, Panama — 'Giant Bears Eat Hot Nachos Correctly, Please'." }]
+LTU:
+  location: [{ kind: sequence, text: "The Baltics, north to south, are alphabetical: Estonia, Latvia, Lithuania." }]
+EST:
+  location: [{ kind: sequence, text: "The Baltics, north to south, are alphabetical: Estonia, Latvia, Lithuania." }]
+LVA:
+  location: [{ kind: sequence, text: "The Baltics, north to south, are alphabetical: Estonia, Latvia, Lithuania. Latvia is in the middle." }]
+KNA:
+  location: [{ kind: sequence, text: "Lesser Antilles, north to south: St Kitts & Nevis, Antigua & Barbuda, Dominica, St Lucia, St Vincent, Grenada (Barbados sits east, Trinidad at the bottom)." }]
+ATG:
+  location: [{ kind: sequence, text: "Lesser Antilles, north to south: St Kitts & Nevis, Antigua & Barbuda, Dominica, St Lucia, St Vincent, Grenada." }]
+DMA:
+  location: [{ kind: sequence, text: "Between the two French islands: Guadeloupe to the north, Martinique to the south." }]
+LCA:
+  location: [{ kind: sequence, text: "Just south of Martinique; St Vincent is next south." }]
+VCT:
+  location: [{ kind: sequence, text: "South of St Lucia, with the Grenadines trailing toward Grenada." }]
+GRD:
+  location: [{ kind: sequence, text: "The southernmost of the Windward chain, just north of Trinidad & Tobago." }]
+BRB:
+  location: [{ kind: story, text: "The odd one out: east of the island chain, alone in the Atlantic." }]
+KAZ:
+  location: [{ kind: rule, text: "The five Central Asian -stans: Kazakhstan (huge, north), then Uzbekistan in the middle, Turkmenistan southwest, Kyrgyzstan and Tajikistan in the mountains to the east." }]
+TJK:
+  location: [{ kind: rule, text: "Tajikistan is the southern, mountainous one touching Afghanistan and China; Kyrgyzstan sits just north of it." }]
+KGZ:
+  location: [{ kind: rule, text: "Kyrgyzstan is north of Tajikistan, bordering Kazakhstan and China." }]
+BRA:
+  languages: [{ kind: rule, text: "Lusophone world: Portugal, Brazil, Angola, Mozambique, Guinea-Bissau, Cape Verde, São Tomé and Príncipe, Timor-Leste (and Equatorial Guinea)." }]
+AGO:
+  languages: [{ kind: rule, text: "Former Portuguese colony → Portuguese (like Mozambique, Guinea-Bissau, Cape Verde, São Tomé)." }]
+CMR:
+  languages: [{ kind: rule, text: "Split colonial history: French and British Cameroons merged, so both French and English are official." }]
+RWA:
+  languages: [{ kind: rule, text: "Belgian colony → French; switched education to English in 2008 and joined the Commonwealth. Kinyarwanda is spoken by nearly everyone." }]
+SUR:
+  languages: [{ kind: rule, text: "Former Dutch colony → Dutch, the only Dutch-speaking country in South America." }]
+GNQ:
+  languages: [{ kind: rule, text: "Former Spanish colony → Spanish, the only Spanish-speaking country in Africa (French and Portuguese were added later)." }]
+BLZ:
+  languages: [{ kind: rule, text: "Former British Honduras → English, the only English-official country in Central America." }]
+GUY:
+  languages: [{ kind: rule, text: "Former British Guiana → English, the only English-speaking country in South America." }]
