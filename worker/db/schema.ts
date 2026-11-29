@@ -107,7 +107,11 @@ export const reviewLog = sqliteTable(
     source: text("source").notNull().default("app"), // app | anki
     prevFsrs: text("prev_fsrs"), // card before this review ("new" if it had none), so it can be undone
   },
-  (t) => [primaryKey({ columns: [t.userId, t.id] }), index("review_user_time_idx").on(t.userId, t.reviewedAt)],
+  (t) => [
+    primaryKey({ columns: [t.userId, t.id] }),
+    index("review_user_time_idx").on(t.userId, t.reviewedAt),
+    index("review_card_idx").on(t.userId, t.entityId, t.cardType, t.reviewedAt),
+  ],
 );
 
 /** A user's own memory hook for one fact; overrides/augments the curated ones. */

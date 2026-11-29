@@ -1,0 +1,1 @@
+CREATE INDEX `review_card_idx` ON `review_log` (`user_id`,`entity_id`,`card_type`,`reviewed_at`);

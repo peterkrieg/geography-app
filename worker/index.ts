@@ -247,17 +247,20 @@ app.get("/stats/history", async (c) => {
   const from = Date.UTC(year, 0, 1) + tz * 60_000;
   const to = Date.UTC(year + 1, 0, 1) + tz * 60_000;
   const localDay = `date((reviewed_at - ? * 60000) / 1000, 'unixepoch')`;
-  const [days, years] = await c.env.DB.batch([
+  const [days, first, last] = await c.env.DB.batch([
     c.env.DB.prepare(
       `SELECT ${localDay} AS date, COUNT(*) AS n FROM review_log
        WHERE user_id = ? AND reviewed_at >= ? AND reviewed_at < ? GROUP BY date ORDER BY date`,
     ).bind(tz, userId, from, to),
-    c.env.DB.prepare(
-      `SELECT DISTINCT CAST(strftime('%Y', (reviewed_at - ? * 60000) / 1000, 'unixepoch') AS INTEGER) AS y
-       FROM review_log WHERE user_id = ? ORDER BY y DESC`,
-    ).bind(tz, userId),
+    // First and last review straight off the (user_id, reviewed_at) index: one row each, not every review.
+    c.env.DB.prepare("SELECT reviewed_at AS t FROM review_log WHERE user_id = ? ORDER BY reviewed_at ASC LIMIT 1").bind(userId),
+    c.env.DB.prepare("SELECT reviewed_at AS t FROM review_log WHERE user_id = ? ORDER BY reviewed_at DESC LIMIT 1").bind(userId),
   ]);
-  return c.json({ year, days: days!.results, years: (years!.results as { y: number }[]).map((r) => r.y) });
+  const lo = (first!.results[0] as { t: number } | undefined)?.t;
+  const hi = (last!.results[0] as { t: number } | undefined)?.t;
+  const yearOf = (ms: number) => new Date(ms - tz * 60_000).getUTCFullYear();
+  const span = lo == null || hi == null ? [] : Array.from({ length: yearOf(hi) - yearOf(lo) + 1 }, (_, i) => yearOf(hi) - i);
+  return c.json({ year, days: days!.results, years: span });
 });
 
 // ------------------------------------------------------------------ personal memory hooks
