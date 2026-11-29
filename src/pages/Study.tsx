@@ -184,7 +184,7 @@ export function Study() {
     <div className="mt-3 flex items-center justify-center gap-2 text-xs text-slate-500">
       {undoMsg && <span>{undoMsg}</span>}
       {history.length > 0 && (
-        <button className="btn btn-ghost px-2 py-1 text-xs" onClick={() => void undo()} title="Undo last review">
+        <button className="btn btn-ghost px-2 py-1 text-xs font-normal text-slate-500 dark:text-slate-400" onClick={() => void undo()} title="Undo last review">
           ↶ Undo {history.at(-1)!.kind === "retire" ? "retiring " : ""}{history.at(-1)!.name}{history.at(-1)!.kind === "review" ? ` (${RATING_LABEL[history.at(-1)!.rating]})` : ""} <span className="kbd">{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘Z" : "Ctrl+Z"}</span>
         </button>
       )}
@@ -266,13 +266,13 @@ export function Study() {
 
       {!outcome && (
         <div className="mt-3 flex justify-center gap-2">
-          <button className="btn btn-ghost text-slate-500" onClick={() => skip("unknown")}>
+          <button className="btn btn-ghost text-slate-500 dark:text-slate-400" onClick={() => skip("unknown")}>
             I don't know <span className="kbd">Esc</span>
           </button>
-          <button className="btn btn-ghost text-slate-500" onClick={() => skip("reveal")} title="Reveal the answer and grade yourself, like Anki">
+          <button className="btn btn-ghost text-slate-500 dark:text-slate-400" onClick={() => skip("reveal")} title="Reveal the answer and grade yourself, like Anki">
             Show answer
           </button>
-          <button className="btn btn-ghost text-slate-500" onClick={retire} title="Too easy: never show this card again (undo with ⌘Z, or bring it back in Settings)">
+          <button className="btn btn-ghost text-slate-500 dark:text-slate-400" onClick={retire} title="Too easy: never show this card again (undo with ⌘Z, or bring it back in Settings)">
             I know this ✓
           </button>
         </div>
@@ -287,8 +287,8 @@ export function Study() {
           </div>
           <GradeButtons suggested={suggested} onGrade={grade} />
           <div className="-mt-2 text-center">
-            <button className="btn btn-ghost px-2 py-1 text-xs text-slate-500" onClick={retire} title="Never show this card again (undo with ⌘Z, or bring it back in Settings)">
-              Too easy? Retire this card ✓
+            <button className="btn btn-ghost px-2 py-1 text-xs font-normal text-slate-500 dark:text-slate-400" onClick={retire} title="Never show this card again (undo with ⌘Z, or bring it back in Settings)">
+              Too easy? Retire this card
             </button>
           </div>
           <div className="card space-y-4 p-4 sm:p-6">
