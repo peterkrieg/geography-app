@@ -18,7 +18,12 @@ export interface CardProps {
   fsrs?: { stability: number; reps: number; lapses: number; state: number } | null;
   revealed: boolean;
   onAnswer: (o: Outcome) => void;
+  /** Flag options picked ahead of time (so their images can be preloaded). */
+  flagChoices?: Country[];
 }
+
+/** The four flags offered for "Which is the flag of X?", in display order. */
+export const pickFlagChoices = (c: Country, countries: Country[]) => shuffle([c, ...flagDistractors(c, countries, 3)]);
 
 export function StudyCard(props: CardProps & { type: CardType }) {
   switch (props.type) {
@@ -235,11 +240,11 @@ export function flagDistractors(c: Country, candidates: Country[], n: number): C
   return [...similar, ...scored].slice(0, n);
 }
 
-function FlagCard({ country: c, catalog, pool, fsrs, revealed, onAnswer }: CardProps) {
+function FlagCard({ country: c, catalog, pool, fsrs, revealed, onAnswer, flagChoices }: CardProps) {
   const elapsed = useTimer();
   // New and shaky cards: pick the flag among look-alikes. Once it's stable: recall the country from the flag.
   const mode = !fsrs || fsrs.stability < 7 ? "choose" : "recall";
-  const options = useMemo(() => shuffle([c, ...flagDistractors(c, catalog.countries, 3)]), [c, catalog]);
+  const options = useMemo(() => flagChoices ?? pickFlagChoices(c, catalog.countries), [c, catalog, flagChoices]);
   const [picked, setPicked] = useState<Country | null>(null);
   const [said, setSaid] = useState<{ text: string; other?: Country; correct: boolean } | null>(null);
   const names = useMemo(() => pool.map((x) => x.name).sort(), [pool]);

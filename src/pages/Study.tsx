@@ -4,7 +4,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, tz, type QueueResponse, type Settings } from "../lib/api";
 import { useCatalog, useWorld } from "../lib/data";
 import { CARD_TYPE_INFO, parseKey, type CardType } from "../shared/cards";
-import { StudyCard } from "../cards/Cards";
+import { StudyCard, pickFlagChoices } from "../cards/Cards";
+import { preloadImage } from "../lib/preload";
+import { flagUrl } from "../lib/data";
+import type { Country } from "../shared/data-types";
 import { GradeButtons } from "../components/GradeButtons";
 import { HookPanel } from "../components/HookPanel";
 import { CountryFacts } from "../components/CountryFacts";
@@ -110,6 +113,20 @@ export function Study() {
     if (items && !current && items.length) pickNext(items);
   }, [items, current, pickNext]);
 
+  // Get the next few cards ready: pick flag options now and preload every flag they'll show.
+  const flagChoices = useRef(new Map<string, Country[]>());
+  useEffect(() => {
+    if (!catalog || !items) return;
+    const upcoming = [...(current ? [current] : []), ...items.filter((x) => x !== current).slice(0, 10)];
+    for (const it of upcoming) {
+      const c = catalog.byId.get(it.entityId);
+      if (!c) continue;
+      preloadImage(flagUrl(c));
+      if (it.type === "flag" && !flagChoices.current.has(it.key)) flagChoices.current.set(it.key, pickFlagChoices(c, catalog.countries));
+      for (const x of flagChoices.current.get(it.key) ?? []) preloadImage(flagUrl(x));
+    }
+  }, [catalog, items, current]);
+
   const pool = useMemo(
     () => (catalog && settings.data ? catalog.countries.filter((c) => settings.data!.packs.includes(c.pack)) : []),
     [catalog, settings.data],
@@ -128,6 +145,7 @@ export function Study() {
         correct: outcome.correct,
       };
       enqueue(review);
+      flagChoices.current.delete(current.key); // if it comes back later this session, shuffle afresh
       setHistory((h) => [...h.slice(-49), { kind: "review", id: review.id, item: current, rating, correct: !!outcome.correct, name: catalog?.byId.get(current.entityId)?.name ?? current.entityId }]);
       setUndoMsg(null);
       setStats((s) => ({ done: s.done + 1, correct: s.correct + (outcome.correct ? 1 : 0), again: s.again + (rating === 1 ? 1 : 0) }));
@@ -285,6 +303,7 @@ export function Study() {
           fsrs={current.fsrs}
           revealed={!!outcome}
           onAnswer={setOutcome}
+          flagChoices={flagChoices.current.get(current.key)}
         />
       </div>
 

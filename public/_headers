@@ -1,0 +1,5 @@
+# Flags and pronunciation clips rarely change: let browsers use their copy without re-checking each time.
+/data/flags/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=604800
+/data/audio/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=604800
