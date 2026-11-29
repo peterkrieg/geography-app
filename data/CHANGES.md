@@ -1,7 +1,7 @@
 # Data changes
 
-## Quiz facts (review before merging): 1
-- **South Africa** most spoken languages: ["en"] → ["zu","en"]
+## Quiz facts (review before merging): 0
+none
 
 ## Informational: 0
 none

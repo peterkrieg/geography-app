@@ -576,6 +576,7 @@ const meta = {
     geonames: "GeoNames (CC BY 4.0)",
     worldBank: "World Bank WDI SP.POP.TOTL (CC BY 4.0)",
     cldr: "Unicode CLDR 49 (Unicode License)",
+    factbook: "CIA World Factbook, final 2026 edition (public domain)",
     ultimateGeography: "Ultimate Geography v5.3 (public domain)",
     flags: "Wikimedia Commons (mostly public domain; see flag.source)",
   },
