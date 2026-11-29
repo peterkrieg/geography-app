@@ -9,7 +9,7 @@ import { GradeButtons } from "../components/GradeButtons";
 import { HookPanel } from "../components/HookPanel";
 import { CountryFacts } from "../components/CountryFacts";
 import { RATING_LABEL, suggestRating, type Outcome, type Rating } from "../lib/grading";
-import { enqueue, flush, undoReview } from "../lib/outbox";
+import { enqueue, flush, pendingKeys, undoReview } from "../lib/outbox";
 
 interface Item {
   key: string;
@@ -42,16 +42,37 @@ export function Study() {
   const { data: catalog } = useCatalog();
   const { data: world } = useWorld();
   const settings = useQuery({ queryKey: ["settings"], queryFn: () => api<Settings>("/settings") });
-  const queue = useQuery({ queryKey: ["queue"], queryFn: () => api<QueueResponse>(`/study/queue?tz=${tz()}`), staleTime: 0, refetchOnWindowFocus: false });
+  // Always build a session from a fresh queue (never a cached one), after sending any reviews
+  // still in the outbox, and leave out cards whose review hasn't reached the server yet.
+  const [sessionId] = useState(() => Date.now());
+  const queue = useQuery({
+    queryKey: ["study-queue", sessionId],
+    queryFn: async () => {
+      await flush();
+      const q = await api<QueueResponse>(`/study/queue?tz=${tz()}`);
+      const pending = pendingKeys();
+      return { ...q, due: q.due.filter((d) => !pending.has(d.key)), new: q.new.filter((k) => !pending.has(k)) };
+    },
+    staleTime: Infinity,
+    gcTime: 0,
+    refetchOnWindowFocus: false,
+  });
 
   const [items, setItems] = useState<Item[] | null>(null);
   const [current, setCurrent] = useState<Item | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [stats, setStats] = useState({ done: 0, correct: 0, again: 0 });
-  const lastEntity = useRef<string | null>(null);
+  /** Countries shown most recently (newest last), so the same one doesn't come up again right away. */
+  const recent = useRef<string[]>([]);
+  const markShown = (entityId: string) => { recent.current = [...recent.current.filter((e) => e !== entityId), entityId].slice(-4); };
   const [history, setHistory] = useState<Done[]>([]);
   const undone = useRef(new Set<string>());
   const [undoMsg, setUndoMsg] = useState<string | null>(null);
+  useEffect(() => {
+    if (!undoMsg) return;
+    const t = setTimeout(() => setUndoMsg(null), 3000);
+    return () => clearTimeout(t);
+  }, [undoMsg]);
   const cardStart = useRef(performance.now());
   useEffect(() => { cardStart.current = performance.now(); }, [current]);
 
@@ -75,8 +96,12 @@ export function Study() {
   const pickNext = useCallback((list: Item[]) => {
     const now = Date.now();
     const ready = list.filter((x) => x.notBefore <= now);
-    // Avoid the same country twice in a row when there's a choice.
-    const pick = ready.find((x) => x.entityId !== lastEntity.current) ?? ready[0] ?? [...list].sort((a, b) => a.notBefore - b.notBefore)[0] ?? null;
+    // Avoid any of the last few countries when there's a choice, and never the same one twice in a row.
+    const last = recent.current.at(-1);
+    const pick =
+      ready.find((x) => !recent.current.includes(x.entityId)) ??
+      ready.find((x) => x.entityId !== last) ??
+      ready[0] ?? [...list].sort((a, b) => a.notBefore - b.notBefore)[0] ?? null;
     setCurrent(pick);
     setOutcome(null);
   }, []);
@@ -106,7 +131,7 @@ export function Study() {
       setHistory((h) => [...h.slice(-49), { kind: "review", id: review.id, item: current, rating, correct: !!outcome.correct, name: catalog?.byId.get(current.entityId)?.name ?? current.entityId }]);
       setUndoMsg(null);
       setStats((s) => ({ done: s.done + 1, correct: s.correct + (outcome.correct ? 1 : 0), again: s.again + (rating === 1 ? 1 : 0) }));
-      lastEntity.current = current.entityId;
+      markShown(current.entityId);
       const remaining = items.filter((x) => x !== current);
       setItems(remaining);
       pickNext(remaining);
@@ -117,7 +142,7 @@ export function Study() {
         const dueAt = new Date(r.dueAt).getTime();
         if (dueAt - Date.now() < 20 * 60_000) {
           setItems((list) => {
-            const next = [...(list ?? []), { ...current, isNew: false, notBefore: dueAt, fromReview: review.id, fsrs: current.fsrs ? { ...current.fsrs, state: r.state } : { stability: 0, reps: 1, lapses: 0, state: r.state } }];
+            const next = [...(list ?? []).filter((x) => x.key !== current.key), { ...current, isNew: false, notBefore: dueAt, fromReview: review.id, fsrs: current.fsrs ? { ...current.fsrs, state: r.state } : { stability: 0, reps: 1, lapses: 0, state: r.state } }];
             return next;
           });
         }
@@ -133,7 +158,7 @@ export function Study() {
     const name = catalog?.byId.get(current.entityId)?.name ?? current.entityId;
     setHistory((h) => [...h.slice(-49), { kind: "retire", id: crypto.randomUUID(), item: current, rating: 4, correct: true, name }]);
     setUndoMsg(`Retired ${name} · ${CARD_TYPE_INFO[current.type].label}. Bring it back any time in Settings.`);
-    lastEntity.current = current.entityId;
+    markShown(current.entityId);
     const remaining = items.filter((x) => x.key !== current.key);
     setItems(remaining);
     pickNext(remaining);
@@ -180,16 +205,19 @@ export function Study() {
     return () => window.removeEventListener("keydown", h);
   }, [undo]);
 
-  const undoBar = history.length > 0 || undoMsg ? (
-    <div className="mt-3 flex items-center justify-center gap-2 text-xs text-slate-500">
-      {undoMsg && <span>{undoMsg}</span>}
-      {history.length > 0 && (
-        <button className="btn btn-ghost px-2 py-1 text-xs font-normal text-slate-500 dark:text-slate-400" onClick={() => void undo()} title="Undo last review">
-          ↶ Undo {history.at(-1)!.kind === "retire" ? "retiring " : ""}{history.at(-1)!.name}{history.at(-1)!.kind === "review" ? ` (${RATING_LABEL[history.at(-1)!.rating]})` : ""} <span className="kbd">{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘Z" : "Ctrl+Z"}</span>
-        </button>
-      )}
+  const mod = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl+";
+  /** Brief confirmation after undo/retire, out of the way of the card. */
+  const toast = undoMsg ? (
+    <div role="status" className="fixed bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-lg bg-slate-800 px-3 py-1.5 text-xs text-white shadow-lg dark:bg-slate-700">
+      {undoMsg}
     </div>
   ) : null;
+  const shortcuts = (revealed: boolean) => (
+    <p className="mt-6 hidden text-center text-[11px] text-slate-400 sm:block dark:text-slate-500">
+      {revealed ? <>↵ accept suggested grade · 1–4 pick a grade</> : <>Esc I don't know</>}
+      {history.length > 0 && <> · {mod}Z undo last</>}
+    </p>
+  );
 
   // If everything left is waiting on a learning step, re-render when the first one is ready.
   useEffect(() => {
@@ -219,7 +247,7 @@ export function Study() {
             <Link to="/" className="btn btn-primary">Dashboard</Link>
             <Link to="/explore" className="btn btn-outline">Explore the map</Link>
           </div>
-          {undoBar}
+          {toast}
         </div>
       </Centered>
     );
@@ -262,8 +290,6 @@ export function Study() {
         />
       </div>
 
-      {undoBar}
-
       {!outcome && (
         <div className="mt-3 flex justify-center gap-2">
           <button className="btn btn-ghost text-slate-500 dark:text-slate-400" onClick={() => skip("unknown")}>
@@ -300,6 +326,9 @@ export function Study() {
           </div>
         </div>
       )}
+
+      {shortcuts(!!outcome)}
+      {toast}
     </div>
   );
 }

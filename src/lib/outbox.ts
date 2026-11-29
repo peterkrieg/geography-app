@@ -16,6 +16,8 @@ let flushing: Promise<ReviewResult[]> | null = null;
 
 export function enqueue(r: PendingReview) { save([...load(), r]); }
 export const pendingCount = () => load().length;
+/** Card keys with a review still waiting to be sent. */
+export const pendingKeys = () => new Set(load().map((r) => r.key));
 
 /**
  * Take back a review. If it never left this device it's simply dropped; otherwise the server
