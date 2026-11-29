@@ -8,7 +8,7 @@ export const CARD_TYPE_INFO: Record<CardType, { label: string; prompt: string; f
   identify: { label: "Identify", prompt: "Name the highlighted country", fact: "location" },
   capital: { label: "Capital", prompt: "Name the capital", fact: "capital" },
   flag: { label: "Flag", prompt: "Match the flag", fact: "flag" },
-  languages: { label: "Languages", prompt: "Pick the official languages", fact: "languages" },
+  languages: { label: "Languages", prompt: "Pick the languages most people speak", fact: "languages" },
 };
 
 export const DEFAULT_SETTINGS = {
@@ -34,7 +34,7 @@ export function hasCard(c: Country, type: CardType): boolean {
     case "flag":
       return c.flag !== null;
     case "languages":
-      return c.languages.official.length > 0;
+      return c.languages.answers.length > 0;
   }
 }
 

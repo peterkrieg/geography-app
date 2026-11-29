@@ -5,6 +5,7 @@ import type { CardType } from "../shared/cards";
 import type { Catalog } from "../lib/data";
 import type { Outcome } from "../lib/grading";
 import { WorldMap, type Marker, type UnitProps } from "../components/WorldMap";
+import { LanguageList } from "../components/LanguageList";
 import { AnswerInput } from "../components/AnswerInput";
 import { Flag } from "../components/Flag";
 import { countryNames, findCountry, findTrap, matchAnswer, normalize } from "../lib/answer";
@@ -337,28 +338,32 @@ const COMMON = ["en", "fr", "es", "ar", "pt", "ru", "de", "zh", "sw", "it", "nl"
 
 function LanguagesCard({ country: c, catalog, revealed, onAnswer }: CardProps) {
   const elapsed = useTimer();
-  const official = c.languages.official;
-  // Countries with many official languages: quiz the three most spoken.
-  const quiz = official.length > 4 ? [...official].sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0)).slice(0, 3) : official;
+  const L = c.languages;
+  const nameOf = (code: string) => L.spoken.find((l) => l.code === code)?.name ?? L.official.find((l) => l.code === code)?.name ?? code;
+  const quiz = L.answers.map((code) => ({ code, name: nameOf(code) }));
   const options = useMemo(() => {
     const names = new Map<string, string>();
-    const add = (code: string, name: string) => { if (!official.some((o) => o.code === code) && !names.has(code)) names.set(code, name); };
+    const add = (code: string, name: string) => { if (!L.answers.includes(code) && !names.has(code) && !code.startsWith("x-")) names.set(code, name); };
+    // Best traps first: this country's other notable languages (English in Pakistan, Pashto, Sindhi…).
+    for (const l of L.spoken) if ((l.speakers ?? 0) >= 5 || l.status === "official") add(l.code, l.name);
     const neighbors = c.neighbors.map((id) => catalog.byId.get(id)).filter(Boolean) as Country[];
     const region = catalog.countries.filter((x) => x.subregion === c.subregion && x.id !== c.id);
-    for (const x of shuffle([...neighbors, ...region])) for (const l of x.languages.official) add(l.code, l.name);
-    const nameOf = (code: string) => catalog.countries.flatMap((x) => x.languages.official).find((l) => l.code === code)?.name ?? code;
-    for (const code of shuffle(COMMON)) add(code, nameOf(code));
-    const want = Math.min(9, Math.max(6, quiz.length + 4));
-    const distractors = [...names.entries()].slice(0, want - quiz.length).map(([code, name]) => ({ code, name }));
-    return shuffle([...quiz.map((l) => ({ code: l.code, name: l.name })), ...distractors]);
+    for (const x of shuffle([...neighbors, ...region])) for (const code of x.languages.answers) add(code, x.languages.spoken.find((l) => l.code === code)?.name ?? code);
+    const anyName = (code: string) => catalog.countries.flatMap((x) => x.languages.spoken).find((l) => l.code === code)?.name ?? code;
+    for (const code of shuffle(COMMON)) add(code, anyName(code));
+    const own = [...names.entries()].filter(([code]) => L.spoken.some((l) => l.code === code)).slice(0, 3);
+    const rest = shuffle([...names.entries()].filter(([code]) => !own.some(([o]) => o === code)));
+    const want = Math.min(8, Math.max(6, quiz.length + 4));
+    const distractors = [...own, ...rest].slice(0, want - quiz.length).map(([code, name]) => ({ code, name }));
+    return shuffle([...quiz, ...distractors]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [c.id]);
   const [sel, setSel] = useState<string[]>([]);
 
   const check = () => {
     if (revealed) return;
-    const right = sel.filter((s) => quiz.some((q) => q.code === s));
-    const wrong = sel.filter((s) => !quiz.some((q) => q.code === s));
+    const right = sel.filter((s) => L.answers.includes(s));
+    const wrong = sel.filter((s) => !L.answers.includes(s));
     const correct = wrong.length === 0 && right.length === quiz.length;
     const partial = !correct && wrong.length === 0 && right.length > 0;
     onAnswer({ correct, partial, answer: sel.join(","), durationMs: elapsed() });
@@ -366,14 +371,14 @@ function LanguagesCard({ country: c, catalog, revealed, onAnswer }: CardProps) {
 
   return (
     <div>
-      <Prompt kicker={quiz.length < official.length ? `Main official languages (${quiz.length} of ${official.length})` : "Official language(s) of"} sub={kindNote(c, catalog.byId)}>
+      <Prompt kicker="Most spoken language(s) in" sub={kindNote(c, catalog.byId)}>
         <span className="inline-flex items-center gap-3">{c.name} <Flag country={c} height={28} /></span>
       </Prompt>
-      <p className="mb-3 text-sm text-slate-500">Select all that apply.</p>
+      <p className="mb-3 text-sm text-slate-500">Languages more than half the people speak (or the most spoken one). Select all that apply.</p>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => {
           const on = sel.includes(o.code);
-          const isRight = quiz.some((q) => q.code === o.code);
+          const isRight = L.answers.includes(o.code);
           const cls = !revealed
             ? on ? "border-cyan-600 bg-cyan-50 text-cyan-900 dark:bg-cyan-950 dark:text-cyan-100" : "hover:border-slate-400"
             : isRight && on ? "border-green-600 bg-green-50 text-green-900 dark:bg-green-950 dark:text-green-100"
@@ -394,10 +399,9 @@ function LanguagesCard({ country: c, catalog, revealed, onAnswer }: CardProps) {
       {!revealed ? (
         <button className="btn btn-primary mt-4" disabled={!sel.length} onClick={check}>Check <span className="kbd border-white/30 bg-white/10 text-white">↵</span></button>
       ) : (
-        <div className="mt-3 space-y-1 text-sm">
-          <p>Official: <b>{official.map((l) => l.name).join(", ")}</b></p>
-          {c.languages.spoken.length > 0 && <p className="text-slate-500">Also widely spoken: {c.languages.spoken.map((l) => l.name).join(", ")}</p>}
-          {c.languages.note && <p className="text-slate-500">{c.languages.note}</p>}
+        <div className="mt-5 space-y-2">
+          <LanguageList country={c} limit={6} />
+          {L.note && <p className="text-sm text-slate-500">{L.note}</p>}
         </div>
       )}
       <EnterKey disabled={revealed || !sel.length} onEnter={check} />

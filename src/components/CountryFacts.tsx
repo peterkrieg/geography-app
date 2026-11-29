@@ -4,6 +4,7 @@ import { fmtNum } from "../lib/data";
 import { Flag } from "./Flag";
 import { HookPanel } from "./HookPanel";
 import { isCapitalCity } from "../lib/cities";
+import { LanguageList } from "./LanguageList";
 
 /** Everything we know about one country. Used in Explore and after answering a card. */
 export function CountryFacts({
@@ -38,12 +39,13 @@ export function CountryFacts({
         <Stat label="Capital" value={c.capital ? c.capital.answers.slice(0, c.capital.answers.length > 2 ? 3 : 2).join(" / ") : "—"} />
         <Stat label="Population" value={fmtNum(c.population?.value)} sub={c.population?.year ? `${c.population.year} · ${c.population.source}` : undefined} />
         <Stat label="Area" value={c.areaKm2 ? `${c.areaKm2.toLocaleString()} km²` : "—"} />
-        <Stat label={c.languages.official.length > 1 ? "Official languages" : "Official language"} value={c.languages.official.map((l) => l.name).join(", ") || "—"} wide />
         {c.currency && <Stat label="Currency" value={`${c.currency.name}${c.currency.code ? ` (${c.currency.code})` : ""}`} />}
         {c.demonym && <Stat label="Demonym" value={c.demonym} />}
       </dl>
       {c.capital?.note && <p className="text-xs text-slate-500">{c.capital.note}</p>}
-      {c.languages.note && <p className="text-xs text-slate-500">{c.languages.note}</p>}
+
+      <LanguageList country={c} />
+      {c.languages.note && <p className="-mt-2 text-xs text-slate-500">{c.languages.note}</p>}
 
       {c.cities.length > 0 && (
         <div>

@@ -10,6 +10,18 @@ export interface Hook {
 
 export interface Language { code: string; name: string; pct?: number }
 
+export interface SpokenLanguage {
+  code: string;
+  name: string;
+  /** % of the population who speak it at all, first or second language (Unicode CLDR). */
+  speakers?: number;
+  /** % for whom it's the mother tongue / main home language (CIA World Factbook, census-based). */
+  native?: number;
+  status?: "official" | "regional";
+  /** Widely spoken but only as a foreign/school language here (e.g. English in Germany). */
+  foreign?: boolean;
+}
+
 export interface Country {
   id: string; // ISO 3166-1 alpha-3 (XKX Kosovo, GB-ENG etc.). Card history is keyed on this.
   qid: string;
@@ -29,7 +41,16 @@ export interface Country {
     traps?: Record<string, string>; // common wrong answer → explanation
   };
   capitalHint?: string;
-  languages: { official: Language[]; spoken: Language[]; note?: string };
+  languages: {
+    official: Language[];
+    /** Everything notable that's spoken, most widely spoken first. */
+    spoken: SpokenLanguage[];
+    /** Quiz answer: languages at least half the population speaks (or the single most spoken). Codes. */
+    answers: string[];
+    /** What the Factbook's "native" figures measure, e.g. "population by mother tongue". */
+    nativeBasis?: string;
+    note?: string;
+  };
   population?: { value: number; year?: number; source: "World Bank" | "Wikidata" | "override" };
   areaKm2?: number;
   demonym?: string;

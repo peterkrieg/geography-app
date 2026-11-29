@@ -17,7 +17,7 @@ import { readText, readJson, write, exists } from "./lib/fs";
 import { pickCapitals, pickFlagFile, pickPopulation, pickAreaKm2, parsePoint, round } from "./lib/resolve";
 import { parseCsv } from "./lib/csv";
 import type { EntityDef } from "./lib/types";
-import type { Country, Hook, Fact } from "../src/shared/data-types";
+import type { Country, Hook, Fact, Language, SpokenLanguage } from "../src/shared/data-types";
 
 const RAW = "data/raw";
 const OUT = "public/data";
@@ -35,7 +35,7 @@ interface EntityOverride {
   name?: string;
   capital?: null | { answers: string[]; note?: string };
   traps?: Record<string, string>; // wrong capital answer → explanation
-  languages?: { official?: string[]; note?: string };
+  languages?: { official?: string[]; answers?: string[]; note?: string };
   flagFile?: string;
   flagNote?: string;
   similarFlags?: string[];
@@ -72,7 +72,10 @@ const wbPop = new Map<string, { value: number; year: number }>(
 // ------------------------------------------------------------------ CLDR languages
 const cldrTerr = (await readJson(`${RAW}/cldr/territoryInfo.json`)).supplemental.territoryInfo;
 const cldrNames = (await readJson(`${RAW}/cldr/languages.json`)).main.en.localeDisplayNames.languages;
-const langName = (code: string) => overrides.languageNames?.[code] ?? cldrNames[code] ?? cldrNames[code.split("_")[0]!] ?? code;
+// ISO 639-3 names from Wikidata, for the many smaller languages CLDR has no English name for.
+const iso639Names: Record<string, string> = (await exists(`${RAW}/iso639-names.json`)) ? await readJson(`${RAW}/iso639-names.json`) : {};
+const langName = (code: string) =>
+  overrides.languageNames?.[code] ?? cldrNames[code] ?? cldrNames[code.split("_")[0]!] ?? iso639Names[code] ?? code;
 function cldrLanguages(iso2: string) {
   const lp = cldrTerr[iso2]?.languagePopulation as Record<string, { _officialStatus?: string; _populationPercent?: string }> | undefined;
   if (!lp) return undefined;
@@ -81,8 +84,132 @@ function cldrLanguages(iso2: string) {
     .filter((l) => !overrides.dropLanguages?.includes(l.code))
     .filter((l, i, arr) => arr.findIndex((x) => x.code === l.code) === i); // bs + bs_Cyrl → bs
   const official = all.filter((l) => l.status === "official" || l.status === "de_facto_official").sort((a, b) => b.pct - a.pct);
-  const spoken = all.filter((l) => !official.some((o) => o.code === l.code) && l.pct >= 20).sort((a, b) => b.pct - a.pct);
-  return { official, spoken };
+  return { official, all: lp };
+}
+
+/**
+ * Dialects and script variants that count as speaking the main language for "what do people
+ * speak here": Moroccan Arabic is Arabic, Swiss German is German, Western Panjabi is Punjabi.
+ */
+const LANG_MERGE: Record<string, string> = {
+  pnb: "pa", lah: "pa", gsw: "de", bar: "de", aln: "sq", als: "sq", nb: "no", nn: "no", zdj: "swb", wni: "swb", wlc: "swb", swb: "swb", ary: "ar", arz: "ar", apc: "ar", ajp: "ar", aeb: "ar", arq: "ar", ayl: "ar", acm: "ar",
+  ars: "ar", afb: "ar", apd: "ar", acq: "ar", shu: "ar", abv: "ar", acx: "ar", ssh: "ar", pga: "ar", mey: "ar",
+};
+/** World languages that are often widely spoken only because they're taught in school. */
+const SCHOOL_LANGS = new Set(["en", "fr", "de", "es", "ru", "pt", "it", "ar", "zh"]);
+const STATUS_RANK: Record<string, number> = { official: 3, de_facto_official: 3, official_regional: 2, official_minority: 1 };
+
+/** Factbook language names that CLDR spells differently. */
+const FB_ALIAS: Record<string, string> = {
+  punjabi: "pa", pashto: "ps", pashtu: "ps", balochi: "bal", baluchi: "bal", saraiki: "skr", hindko: "hno", brahui: "brh",
+  kiswahili: "sw", swahili: "sw", tagalog: "fil", filipino: "fil", bisaya: "ceb", binisaya: "ceb", cebuano: "ceb",
+  hiligaynon: "hil", ilonggo: "hil", ilocano: "ilo", bikol: "bik", bicol: "bik", farsi: "fa", persian: "fa", dari: "fa",
+  mandarin: "zh", "standard chinese": "zh", putonghua: "zh", cantonese: "yue", "serbo-croatian": "sh", tamazight: "zgh",
+  berber: "zgh", sesotho: "st", setswana: "tn", isizulu: "zu", isixhosa: "xh", sepedi: "nso", afrikaans: "af",
+  "irish (gaelic or gaeilge)": "ga", irish: "ga", greenlandic: "kl", luxembourgish: "lb", kyrgyz: "ky", kirghiz: "ky",
+  turkmen: "tk", uzbek: "uz", kazakh: "kk", tajik: "tg", russian: "ru", ukrainian: "uk", belarusian: "be",
+  creole: "ht", "haitian creole": "ht", "french creole": "ht", bislama: "bi", "tok pisin": "tpi", sango: "sg",
+  "seychellois creole": "crs", "mauritian creole": "mfe", "cape verdean creole": "kea", fijian: "fj", hindustani: "hif",
+  castilian: "es", "castilian spanish": "es", moldovan: "ro", slovene: "sl", chewa: "ny", tigrigna: "ti", xitsonga: "ts",
+  maithali: "mai", nauruan: "na", "tetun prasa": "tet", "tetun terik": "tet", peuhl: "ff", asante: "ak", fante: "ak",
+  sonrhai: "ses", romani: "rom", tonga: "toi", lomwe: "ngl", ndau: "ndc", chuwabo: "chw", malinke: "emk", dogon: "dts",
+  samoan: "sm", tongan: "to", maltese: "mt", amharic: "am", oromo: "om", tigrinya: "ti", somali: "so", sinhala: "si",
+  sinhalese: "si", dzongkha: "dz", nepali: "ne", maithili: "mai", bhojpuri: "bho", bengali: "bn", bangla: "bn",
+  odia: "or", oriya: "or", kinyarwanda: "rw", kirundi: "rn", chichewa: "ny", nyanja: "ny", shona: "sn", ndebele: "nd",
+};
+const cldrByName = new Map<string, string>(Object.entries(cldrNames as Record<string, string>).map(([code, name]) => [name.toLowerCase(), code]));
+
+const factbook = (await exists(`${RAW}/factbook-languages.json`)) ? await readJson<Record<string, { text: string; note?: string }>>(`${RAW}/factbook-languages.json`) : {};
+
+/** Mother-tongue shares from the Factbook's free text, e.g. "Punjabi 38.8%, Pashto (alternate name, Pashtu) 18.2%, …". */
+function factbookNative(id: string): { shares: { code: string; name: string; pct: number }[]; native: boolean; basis?: string } {
+  const fb = factbook[id];
+  if (!fb) return { shares: [], native: false };
+  const text = fb.text.replace(/<[^>]+>/g, "");
+  const items: string[] = [];
+  let depth = 0, cur = "";
+  for (const ch of text) {
+    if (ch === "(") depth++;
+    if (ch === ")") depth--;
+    if ((ch === "," || ch === ";") && depth === 0) { items.push(cur); cur = ""; } else cur += ch;
+  }
+  items.push(cur);
+  const shares: { code: string; name: string; pct: number }[] = [];
+  for (const raw of items) {
+    const item = raw.trim();
+    // Figures inside brackets ("official, spoken by approximately 37.7%…") aren't a share of the whole.
+    const m = item.replace(/\([^)]*\)/g, " ").match(/^(.+?)\s+(?:less than\s+)?(\d+(?:\.\d+)?)%/i);
+    if (!m) continue;
+    let name = m[1]!.trim();
+    if (/\b(and|only|other|unspecified|none|no response|languages|multilingual)\b/i.test(name)) continue;
+    name = name.split(/\/| or /)[0]!.trim();
+    const key = name.toLowerCase();
+    const code = FB_ALIAS[key] ?? cldrByName.get(key) ?? `x-${key.replace(/[^a-z]+/g, "-")}`;
+    shares.push({ code: LANG_MERGE[code] ?? code, name, pct: Number(m[2]) });
+  }
+  const basis = (fb.note ?? "").replace(/<[^>]+>/g, "").match(/data represent ([^;.]+)/i)?.[1]?.trim();
+  // Some countries' figures are "can speak it" (they add up to well over 100%), not mother tongue.
+  const total = shares.reduce((n, x) => n + x.pct, 0);
+  const native = basis && /mother|native|first language|home|household/i.test(basis) ? true
+    : basis && /speak|spoken|understand/i.test(basis) ? false
+    : total <= 105;
+  return { shares, native, ...(basis ? { basis } : {}) };
+}
+
+/** Ranked list of what's spoken, plus the quiz answer. */
+function spokenLanguages(id: string, iso2: string | undefined, official: Language[], override?: string[]) {
+  // The UK nations have no ISO code of their own: use the UK's figures.
+  const lp = cldrLanguages(iso2 ?? (id.startsWith("GB-") ? "GB" : ""))?.all;
+  const merged = new Map<string, { speakers: number; rank: number }>();
+  for (const [raw, v] of Object.entries(lp ?? {})) {
+    const base = raw.split("_")[0]!;
+    if (overrides.dropLanguages?.includes(base)) continue;
+    const code = LANG_MERGE[base] ?? base;
+    const cur = merged.get(code) ?? { speakers: 0, rank: 0 };
+    merged.set(code, { speakers: Math.max(cur.speakers, Number(v._populationPercent ?? 0)), rank: Math.max(cur.rank, STATUS_RANK[v._officialStatus ?? ""] ?? 0) });
+  }
+  for (const o of official) if (!merged.has(o.code)) merged.set(o.code, { speakers: o.pct ?? 0, rank: 3 });
+  for (const o of official) merged.get(o.code)!.rank = Math.max(merged.get(o.code)!.rank, 3);
+
+  const fb = factbookNative(id);
+  const basis = fb.native ? fb.basis : undefined;
+  const nativeOf = new Map<string, number>();
+  for (const s of fb.shares) {
+    if (fb.native) nativeOf.set(s.code, (nativeOf.get(s.code) ?? 0) + s.pct);
+    else if (merged.has(s.code)) merged.get(s.code)!.speakers = Math.max(merged.get(s.code)!.speakers, s.pct); // a census "speaks it" figure
+  }
+  // Native speakers obviously speak it: CLDR sometimes lags the census.
+  for (const [code, n] of nativeOf) if (merged.has(code)) merged.get(code)!.speakers = Math.max(merged.get(code)!.speakers, n);
+  const shares = fb.native ? fb.shares : [];
+
+  const list: SpokenLanguage[] = [];
+  for (const [code, v] of merged) {
+    const native = nativeOf.get(code);
+    if (v.speakers < 3 && v.rank < 2 && (native ?? 0) < 3) continue;
+    const foreign = SCHOOL_LANGS.has(code) && v.rank < 2 && (native ?? 0) < 10;
+    list.push({
+      code, name: official.find((o) => o.code === code)?.name ?? langName(code),
+      ...(v.speakers ? { speakers: v.speakers } : {}), ...(native ? { native } : {}),
+      ...(v.rank >= 3 ? { status: "official" as const } : v.rank === 2 ? { status: "regional" as const } : {}),
+      ...(foreign ? { foreign: true } : {}),
+    });
+  }
+  // Factbook languages CLDR doesn't list for this country.
+  for (const s of shares) if (s.pct >= 3 && !merged.has(s.code)) list.push({ code: s.code, name: s.code.startsWith("x-") ? s.name : langName(s.code), native: nativeOf.get(s.code)! });
+  list.sort((a, b) => (b.speakers ?? b.native ?? 0) - (a.speakers ?? a.native ?? 0));
+
+  const candidates = list.filter((l) => !l.foreign && l.speakers != null);
+  let answers = candidates.filter((l) => l.speakers! > 50).map((l) => l.code);
+  if (!answers.length && candidates[0]) answers = [candidates[0].code];
+  if (override) {
+    answers = override.map((e) => e.split("=")[0]!);
+    for (const entry of override) {
+      const [code, display] = entry.split("=") as [string, string | undefined];
+      if (!list.some((l) => l.code === code)) list.push({ code, name: display ?? langName(code) });
+      else if (display) list.find((l) => l.code === code)!.name = display;
+    }
+  }
+  return { spoken: list.slice(0, 10).concat(list.slice(10).filter((l) => answers.includes(l.code) || l.status)), answers, basis };
 }
 
 // ------------------------------------------------------------------ Ultimate Geography
@@ -136,18 +263,22 @@ for (const e of entities) {
   if (capital && !capital.coord) warn(`${e.id}: capital ${capital.answers[0]} has no coordinates`);
 
   // Languages
-  let languages: Country["languages"] = { official: [], spoken: [] };
+  let languages: Country["languages"] = { official: [], spoken: [], answers: [] };
   const cl = iso2 ? cldrLanguages(iso2) : undefined;
   if (o.languages?.official) {
     languages.official = o.languages.official.map((entry) => {
       const [code, display] = entry.split("=") as [string, string | undefined];
-      const pct = cl?.official.concat(cl.spoken).find((l) => l.code === code)?.pct;
+      const pct = Number(Object.entries(cl?.all ?? {}).find(([k]) => k.split("_")[0] === code)?.[1]._populationPercent ?? 0);
       return { code, name: display ?? langName(code), ...(pct ? { pct } : {}) };
     });
   } else if (cl) {
     languages.official = cl.official.map((l) => ({ code: l.code, name: langName(l.code), pct: l.pct }));
   }
-  if (cl) languages.spoken = cl.spoken.filter((l) => !languages.official.some((x) => x.code === l.code)).map((l) => ({ code: l.code, name: langName(l.code), pct: l.pct }));
+  const sp = spokenLanguages(e.id, iso2, languages.official, o.languages?.answers);
+  languages.spoken = sp.spoken;
+  languages.answers = sp.answers;
+  if (sp.basis) languages.nativeBasis = sp.basis;
+  if (!languages.answers.length) warn(`${e.id}: no most-spoken language`);
   if (o.languages?.note) languages.note = o.languages.note;
   if (!languages.official.length) warn(`${e.id}: no official languages`);
   if (languages.official.length > 4 && !o.languages) warn(`${e.id}: ${languages.official.length} official languages (${languages.official.map((l) => l.name).join(", ")}); consider an override`);
@@ -482,6 +613,7 @@ function changeReport(before: Country[], after: Country[]) {
     const q = (label: string, a: unknown, b: unknown) => { if (s(a) !== s(b)) quiz.push(`- **${c.name}** ${label}: ${s(a)} → ${s(b)}`); };
     q("capital", o.capital?.answers, c.capital?.answers);
     q("official languages", o.languages.official.map((l) => l.code), c.languages.official.map((l) => l.code));
+    q("most spoken languages", o.languages.answers, c.languages.answers);
     q("flag", o.flag?.source, c.flag?.source);
     q("map units", o.map.units, c.map.units);
     q("name", o.name, c.name);

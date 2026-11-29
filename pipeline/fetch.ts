@@ -8,6 +8,7 @@
  *   GeoNames dump        cities with population >= 15k (for "top cities")
  *   World Bank API       population (authoritative where available)
  *   Unicode CLDR         official / de facto languages per territory, with speaker percentages
+ *   CIA World Factbook   mother-tongue shares per country (final edition, Feb 2026; public domain / CC0)
  *   Ultimate Geography   public-domain capital hints and flag-similarity notes (pinned release)
  *   Wikimedia Commons    flag SVGs (file names come from Wikidata)
  */
@@ -22,6 +23,8 @@ const RAW = "data/raw";
 const NE_VERSION = "v5.1.2";
 const UG_VERSION = "v5.3";
 const CLDR_VERSION = "49.0.0";
+// The CIA retired the Factbook on 2026-02-04; this pins the community JSON mirror's final data.
+const FACTBOOK_SHA = "144d6977b2b01ac1cbd220de754c0a005616760b";
 
 const entities = parse(await readText("data/entities.yaml")) as EntityDef[];
 const only = process.argv.slice(2); // optional: limit to named sources
@@ -76,6 +79,15 @@ if (want("wikidata")) {
   await write(`${RAW}/wikidata.json`, JSON.stringify({ fetchedAt: new Date().toISOString(), ...out }, null, 1));
 }
 
+// ---------------------------------------------------------------- Language names
+// English names for ISO 639-3 codes: CLDR only names the larger languages.
+if (want("langnames")) {
+  console.log("Language names…");
+  const rows = await sparql(`SELECT ?code (SAMPLE(?l) AS ?name) WHERE { ?lang wdt:P220 ?code ; rdfs:label ?l . FILTER(LANG(?l) = "en") } GROUP BY ?code`);
+  await write(`${RAW}/iso639-names.json`, JSON.stringify(Object.fromEntries(rows.map((r) => [r.code!.value, r.name!.value]))));
+  console.log(`  ${rows.length} names`);
+}
+
 // ---------------------------------------------------------------- Natural Earth
 if (want("naturalearth")) {
   console.log(`Natural Earth ${NE_VERSION}…`);
@@ -122,6 +134,29 @@ if (want("cldr")) {
 }
 
 // ---------------------------------------------------------------- Ultimate Geography
+// ---------------------------------------------------------------- CIA World Factbook (languages)
+if (want("factbook")) {
+  console.log("World Factbook…");
+  // Factbook files are named by GEC (≈ FIPS 10-4) code, which Wikidata has as P901.
+  const values = entities.map((e) => `wd:${e.qid}`).join(" ");
+  const gec = new Map<string, string>();
+  for (const r of await sparql(`SELECT ?c ?gec WHERE { VALUES ?c { ${values} } ?c wdt:P901 ?gec }`)) gec.set(qid(r.c!.value), r.gec!.value.toLowerCase());
+  const tree = (await (await fetch(`https://api.github.com/repos/factbook/factbook.json/git/trees/${FACTBOOK_SHA}?recursive=1`, { headers: { "User-Agent": USER_AGENT } })).json()) as { tree: { path: string }[] };
+  const pathOf = new Map(tree.tree.filter((t) => /^[a-z-]+\/[a-z]{2}\.json$/.test(t.path)).map((t) => [t.path.slice(-7, -5), t.path]));
+  const out: Record<string, { text: string; note?: string }> = {};
+  for (const e of entities) {
+    const path = pathOf.get(gec.get(e.qid) ?? "");
+    if (!path) continue;
+    const res = await fetch(`https://raw.githubusercontent.com/factbook/factbook.json/${FACTBOOK_SHA}/${path}`, { headers: { "User-Agent": USER_AGENT } });
+    if (!res.ok) continue;
+    const langs = ((await res.json()) as any)["People and Society"]?.Languages;
+    const text = langs?.Languages?.text ?? langs?.text;
+    if (text) out[e.id] = { text, ...(typeof langs?.note === "string" ? { note: langs.note } : {}) };
+  }
+  await write(`${RAW}/factbook-languages.json`, JSON.stringify(out, null, 1));
+  console.log(`  ${Object.keys(out).length} countries with language data`);
+}
+
 if (want("ug")) {
   console.log(`Ultimate Geography ${UG_VERSION}…`);
   await mkdir(`${RAW}/ug`, { recursive: true });

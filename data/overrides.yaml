@@ -26,6 +26,8 @@ languageNames:
   fil: Filipino
 
 entities:
+  DJI:
+    languages: { answers: [so] }
   # ---------------------------------------------------------- multiple / unusual capitals
   BEN:
     capital: { answers: [Porto-Novo, Cotonou], note: "Porto-Novo is the official capital; Cotonou is the seat of government and largest city." }
@@ -43,6 +45,8 @@ entities:
     traps: { Johannesburg: "Johannesburg is the largest city but not a capital. South Africa has three: Pretoria, Cape Town, Bloemfontein." }
     languages:
       official: [zu, xh, af, en, nso, tn, st, ts, ss, ve, nr]
+      # Zulu is the biggest home language (~25%) and understood by about half; English is the lingua franca.
+      answers: [zu, en]
       note: "12 official languages, including South African Sign Language. Zulu and Xhosa are the most spoken at home."
   LKA:
     capital: { answers: [Sri Jayawardenepura Kotte, Colombo, Kotte], note: "Sri Jayawardenepura Kotte is the legislative capital; Colombo is the executive and commercial capital." }
@@ -102,7 +106,8 @@ entities:
     traps: { Mumbai: "Mumbai is the financial capital and largest city. The capital is New Delhi." }
   NGA:
     traps: { Lagos: "Lagos was the capital until 1991, when it moved to the planned city of Abuja." }
-    languages: { official: [en], note: "Hausa, Yoruba and Igbo are the major national languages." }
+    # CLDR has Nigerian Pidgin at 21%; most estimates put its speakers (largely second-language) at 75-120 million.
+    languages: { official: [en], answers: [en, pcm], note: "Nigerian Pidgin is the everyday lingua franca. Hausa (north), Yoruba (south-west) and Igbo (south-east) are the big regional languages." }
   TZA:
     traps: { Dar es Salaam: "Dar es Salaam is the largest city and still hosts many offices, but Dodoma is the official capital." }
   MMR:
@@ -206,7 +211,7 @@ entities:
   SYC:
     languages: { official: [crs, en, fr] }
   COM:
-    languages: { official: [swb, ar, fr] }
+    languages: { answers: [swb],  official: [swb, ar, fr] }
   COK:
     languages: { official: [en, rar] }
   TWN:
