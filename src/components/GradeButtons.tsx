@@ -7,7 +7,9 @@ export function GradeButtons({ suggested, onGrade }: { suggested: Rating; onGrad
     const h = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.tagName === "TEXTAREA") return;
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onGrade(suggested); }
-      else if (["1", "2", "3", "4"].includes(e.key)) onGrade(Number(e.key) as Rating);
+      // preventDefault: grading mounts the next card synchronously and focuses its answer box,
+      // so without it the browser would type this digit into that box.
+      else if (["1", "2", "3", "4"].includes(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); onGrade(Number(e.key) as Rating); }
     };
     // Let the keypress that submitted the answer finish first.
     const t = setTimeout(() => window.addEventListener("keydown", h), 150);
