@@ -166,7 +166,9 @@ function spokenLanguages(id: string, iso2: string | undefined, official: Languag
     if (overrides.dropLanguages?.includes(base)) continue;
     const code = LANG_MERGE[base] ?? base;
     const cur = merged.get(code) ?? { speakers: 0, rank: 0 };
-    merged.set(code, { speakers: Math.max(cur.speakers, Number(v._populationPercent ?? 0)), rank: Math.max(cur.rank, STATUS_RANK[v._officialStatus ?? ""] ?? 0) });
+    // "Official" comes only from the country's official list (which overrides can correct), never CLDR alone.
+    const r = (STATUS_RANK[v._officialStatus ?? ""] ?? 0) >= 3 ? 0 : (STATUS_RANK[v._officialStatus ?? ""] ?? 0);
+    merged.set(code, { speakers: Math.max(cur.speakers, Number(v._populationPercent ?? 0)), rank: Math.max(cur.rank, r) });
   }
   for (const o of official) if (!merged.has(o.code)) merged.set(o.code, { speakers: o.pct ?? 0, rank: 3 });
   for (const o of official) merged.get(o.code)!.rank = Math.max(merged.get(o.code)!.rank, 3);
@@ -482,29 +484,33 @@ const usStates: { name: string; km2: number; pop: number }[] = (await exists(`${
 const usCities = (await readText(`${RAW}/cities15000.txt`)).split("\n").map((l) => l.split("\t"))
   .filter((f) => f[8] === "US" && f[7] !== "PPLX" && Number(f[14]) >= 100_000).map((f) => ({ name: f[1]!, v: Number(f[14]) })); // only cities people have heard of
 const SMALL_AREAS = [{ name: "Washington, D.C.", km2: 177 }, { name: "Manhattan", km2: 59 }, { name: "Central Park", km2: 3.41 }];
-const times = (r: number) => (r >= 1.75 ? `${r < 10 ? (Math.round(r * 2) / 2).toString() : Math.round(r).toLocaleString()}×` : "");
+const nearest = <T extends { v: number }>(value: number, xs: T[]) => [...xs].sort((a, b) => Math.abs(Math.log(value / a.v)) - Math.abs(Math.log(value / b.v)))[0]!;
 function compareTo(value: number, refs: { name: string; v: number }[], big: string, small: { name: string; v: number }[]): { ref: string; ratio: number } | undefined {
   if (!refs.length || !value) return;
-  const close = [...refs].sort((a, b) => Math.abs(Math.log(value / a.v)) - Math.abs(Math.log(value / b.v)))[0]!;
-  if (Math.abs(Math.log(value / close.v)) <= Math.log(1.25)) return { ref: close.name, ratio: 1 };
   const max = Math.max(...refs.map((r) => r.v)), min = Math.min(...refs.map((r) => r.v));
   if (value > max) { const ref = refs.find((r) => r.name === big)!; return { ref: ref.name, ratio: value / ref.v }; }
   if (value < min) {
     if (!small.length) return;
-    const near = [...small].sort((a, b) => Math.abs(Math.log(value / a.v)) - Math.abs(Math.log(value / b.v)))[0]!;
+    const near = nearest(value, small);
     if (Math.abs(Math.log(value / near.v)) > Math.log(3) && near.v > 1000) return; // nothing familiar nearby: say nothing
     return { ref: near.name, ratio: value / near.v };
   }
-  // In range but not close to any one state: say "between", rounded to the nearest familiar multiple.
-  const below = refs.filter((r) => r.v < value).sort((a, b) => b.v - a.v)[0]!;
-  return { ref: below.name, ratio: value / below.v };
+  const near = nearest(value, refs);
+  return { ref: near.name, ratio: value / near.v };
 }
-const describe = (cmp: { ref: string; ratio: number } | undefined, what: "size" | "people") =>
-  !cmp ? undefined
-  : cmp.ratio < 0.6 ? (what === "size" ? `About ${Math.max(1, Math.round(100 * cmp.ratio))}% the size of ${cmp.ref}` : undefined)
-  : times(cmp.ratio) ? (what === "size" ? `About ${times(cmp.ratio)} the size of ${cmp.ref}` : `About ${times(cmp.ratio)} as many people as ${cmp.ref}`)
-  : cmp.ratio >= 1.25 ? (what === "size" ? `A bit bigger than ${cmp.ref}` : `A few more people than ${cmp.ref}`)
-  : what === "size" ? `About the size of ${cmp.ref}` : `About as many people as ${cmp.ref}`;
+/** Honest wording: "about the same" only within ±7%, otherwise a real percentage or multiple. */
+function describe(cmp: { ref: string; ratio: number } | undefined, what: "size" | "people") {
+  if (!cmp) return;
+  const { ref, ratio: r } = cmp;
+  const size = what === "size";
+  const pct = (x: number) => { const p = Math.abs(x - 1) * 100; return p < 30 ? Math.round(p / 5) * 5 : Math.round(p / 10) * 10; };
+  if (Math.abs(r - 1) <= 0.07) return size ? `About the size of ${ref}` : `About as many people as ${ref}`;
+  if (r > 1 && r < 1.75) return size ? `About ${pct(r)}% bigger than ${ref}` : `About ${pct(r)}% more people than ${ref}`;
+  if (r < 1 && r > 0.6) return size ? `About ${pct(r)}% smaller than ${ref}` : `About ${pct(r)}% fewer people than ${ref}`;
+  if (r >= 1.75) { const m = r < 10 ? (Math.round(r * 2) / 2).toString() : Math.round(r).toLocaleString(); return size ? `About ${m}× the size of ${ref}` : `About ${m}× as many people as ${ref}`; }
+  const share = Math.max(1, Math.round(100 * r));
+  return size ? `About ${share}% the size of ${ref}` : `About ${share}% as many people as ${ref}`;
+}
 
 const factRows = (await exists(`${RAW}/facts.json`)) ? await readJson<any[]>(`${RAW}/facts.json`) : [];
 for (const c of countries) {
@@ -531,6 +537,28 @@ for (const c of countries) {
   const lines = crosses(c.map.units.map((u) => featById.get(u)).filter(Boolean) as any[]);
   if (lines.length) facts.crosses = lines;
   if (Object.keys(facts).length) c.facts = facts;
+}
+
+// History: the Factbook's "Background" paragraphs and independence date.
+const fbHistory = (await exists(`${RAW}/factbook-history.json`)) ? await readJson<Record<string, { background?: string; independence?: string }>>(`${RAW}/factbook-history.json`) : {};
+/** Acronyms that stay in caps; every other all-caps word in Factbook prose is a surname ("Abdelmadjid TEBBOUNE"). */
+const ACRONYMS = new Set(("NATO OPEC AIDS ANZAC ANZUS ASEAN AQIM ASSK CEPA COFA COVID ECOWAS EUFOR FARC FIFA FRELIMO FUNCINPEC HAMAS HKSAR ISIS JCPOA KANU MONUSCO MORENA " +
+  "NAFTA NARC OECD OPBAT RENAMO SWAPO UNITA UMNO UNMIK UNMO UNSC USMCA USSR MPLA SFOR SFRY TPLF TRNC TTPI DPRK CNMI EDSA EEBC ABOP LTTE NCPO WWII CNRD CNSP GDP MEC").split(" "));
+const SHORT_NAMES = new Set("ABE HUN DAW KYI SUN SEN POL POT ROH IBN SAN OLI SUU ABD ALI BEN BIN BIO BOM COR DOE DOS FOX KIM MAO MIN MOI VAZ WIN".split(" "));
+function factbookProse(html: string): string[] {
+  const paras = html.replace(/<\/p>\s*<p>|<br\s*\/?>\s*<br\s*\/?>/g, "\n\n").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
+    .split(/\n\n+/).map((x) => x.replace(/\s+/g, " ").replace(/ -- /g, " — ").trim()).filter(Boolean);
+  const title = (w: string) => w[0] + w.slice(1).toLowerCase();
+  return paras.map((p) => p.replace(/(?<![\p{L}])[\p{Lu}]{3,}(?![\p{L}])/gu, (w) =>
+    (w.length >= 4 ? !ACRONYMS.has(w) && /[AEIOUYÖÜ]/.test(w) : SHORT_NAMES.has(w)) ? title(w) : w));
+}
+for (const c of countries) {
+  const h = fbHistory[c.id];
+  if (!h) continue;
+  const paras = h.background ? factbookProse(h.background) : [];
+  // Skip "no official date of independence: 486 …" lists; the background covers those.
+  const ind = h.independence && !/^no official/i.test(h.independence) ? h.independence.split(";")[0]!.replace(/\(([^)]*)$/, "($1)").replace(/\(from ([^)]+)\)/, "from $1").replace(/\s+/g, " ").trim() : undefined;
+  if (paras.length || ind) c.history = { paragraphs: paras, ...(ind ? { independence: ind } : {}) };
 }
 
 // Neighbors from shared borders in the topology

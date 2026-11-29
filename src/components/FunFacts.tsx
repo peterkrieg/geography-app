@@ -45,8 +45,6 @@ export function FunFacts({ country: c, catalog }: { country: Country; catalog: C
       <b>{f.nativeLanguages.total.toLocaleString()}</b> living languages native here{f.nativeLanguages.endangered > 0 && <>, {f.nativeLanguages.endangered.toLocaleString()} of them endangered</>}
     </span>]);
   if (f.drives) rows.push(["🚗", <>Drives on the <b>{f.drives}</b></>]);
-  if (f.anthem) rows.push(["🎵", <>Anthem: <i>{f.anthem}</i></>]);
-  if (f.callingCode || f.tld) rows.push(["📞", <>{f.callingCode && <>Dialling code {f.callingCode}</>}{f.callingCode && f.tld && " · "}{f.tld && <>web domain {f.tld}</>}</>]);
   if (!rows.length) return null;
 
   return (

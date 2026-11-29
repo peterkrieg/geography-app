@@ -7,6 +7,7 @@ import { isCapitalCity } from "../lib/cities";
 import { LanguageList } from "./LanguageList";
 import { Say } from "./Say";
 import { FunFacts } from "./FunFacts";
+import { History } from "./History";
 import { WorldMap } from "./WorldMap";
 import { useWorld } from "../lib/data";
 import { countryPins } from "../lib/cities";
@@ -42,6 +43,16 @@ export function CountryFacts({
           </div>
         </div>
       )}
+      {compact && (
+        // The "More about X" summary already names the country; still show its flag.
+        <div className="flex items-center gap-3">
+          <Flag country={c} height={48} />
+          <p className="text-sm text-slate-500">
+            {c.subregion}
+            {parent && <> · {c.kind === "constituent" ? "part of" : "territory of"} {parent.name}</>}
+          </p>
+        </div>
+      )}
       {showMap && world && c.map.units.length > 0 && (
         <WorldMap
           world={world}
@@ -62,11 +73,14 @@ export function CountryFacts({
         <Stat label="Area" value={c.areaKm2 ? `${c.areaKm2.toLocaleString()} km²` : "—"} />
         {c.currency && <Stat label="Currency" value={`${c.currency.name}${c.currency.code ? ` (${c.currency.code})` : ""}`} />}
         {c.demonym && <Stat label="Demonym" value={c.demonym} />}
+        {c.history?.independence && <Stat label="Independence" value={c.history.independence.replace(/^(.*?\d{4})\s*(.*)$/, "$1")} sub={c.history.independence.replace(/^.*?\d{4}\s*/, "").replace(/^\((.*)\)$/, "$1") || undefined} />}
       </dl>
       {c.capital && c.pron?.capital && (
         <p className="-mt-2 inline-flex items-center gap-1 text-xs text-slate-500">How to say {c.capital.answers[0]}: <Say pron={c.pron.capital} name={c.capital.answers[0]!} /></p>
       )}
       {c.capital?.note && <p className="text-xs text-slate-500">{c.capital.note}</p>}
+
+      <History country={c} />
 
       <FunFacts country={c} catalog={catalog} />
 

@@ -179,16 +179,21 @@ if (want("factbook")) {
   const tree = (await (await fetch(`https://api.github.com/repos/factbook/factbook.json/git/trees/${FACTBOOK_SHA}?recursive=1`, { headers: { "User-Agent": USER_AGENT } })).json()) as { tree: { path: string }[] };
   const pathOf = new Map(tree.tree.filter((t) => /^[a-z-]+\/[a-z]{2}\.json$/.test(t.path)).map((t) => [t.path.slice(-7, -5), t.path]));
   const out: Record<string, { text: string; note?: string }> = {};
+  const history: Record<string, { background?: string; independence?: string }> = {};
   for (const e of entities) {
     const path = pathOf.get(gec.get(e.qid) ?? "");
     if (!path) continue;
     const res = await fetch(`https://raw.githubusercontent.com/factbook/factbook.json/${FACTBOOK_SHA}/${path}`, { headers: { "User-Agent": USER_AGENT } });
     if (!res.ok) continue;
-    const langs = ((await res.json()) as any)["People and Society"]?.Languages;
+    const doc = (await res.json()) as any;
+    const background = doc.Introduction?.Background?.text, independence = doc.Government?.Independence?.text;
+    if (background || independence) history[e.id] = { background, independence };
+    const langs = doc["People and Society"]?.Languages;
     const text = langs?.Languages?.text ?? langs?.text;
     if (text) out[e.id] = { text, ...(typeof langs?.note === "string" ? { note: langs.note } : {}) };
   }
   await write(`${RAW}/factbook-languages.json`, JSON.stringify(out, null, 1));
+  await write(`${RAW}/factbook-history.json`, JSON.stringify(history, null, 1));
   console.log(`  ${Object.keys(out).length} countries with language data`);
 }
 

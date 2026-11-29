@@ -36,7 +36,8 @@ const get = async (url: string, tries = 3): Promise<Response> => {
   for (let i = 1; ; i++) {
     const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
     if (res.ok || i >= tries || (res.status !== 429 && res.status < 500)) return res;
-    await sleep(2000 * i);
+    // Wikimedia's file servers throttle bursts: honour Retry-After, else back off steadily.
+    await sleep(Math.max(Number(res.headers.get("retry-after") ?? 0) * 1000, 10_000 * i));
   }
 };
 /** JSON from a Wikimedia API, backing off when throttled ("You are making too many requests"). */
@@ -130,7 +131,9 @@ async function transcode(url: string, key: string): Promise<string | undefined> 
   const ext = new URL(url).pathname.split(".").pop()!.toLowerCase();
   const raw = `${RAW}/${key}.${ext}`;
   if (!(await exists(raw))) {
-    const res = await get(url, 5);
+    // upload.wikimedia.org blocks bursts for 10 minutes even at one file per 4 s; go slow.
+    if (url.includes("upload.wikimedia.org")) await sleep(20_000);
+    const res = await get(url, 8);
     if (!res.ok || /text|html|json/.test(res.headers.get("content-type") ?? "")) { console.warn(`  skip ${key}: ${res.status} ${res.headers.get("content-type")}`); return; }
     await write(raw, res);
   }

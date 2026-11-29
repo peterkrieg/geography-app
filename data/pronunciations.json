@@ -1,0 +1,3050 @@
+{
+ "AFG": {
+  "name": {
+   "ipa": "/æfˈɡænᵻstæn/",
+   "audio": "afg-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Afghanistan"
+  },
+  "capital": {
+   "respell": "KAH-bəl",
+   "ipa": "/ˈkɑːbəl/",
+   "audio": "afg-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Kabul"
+  }
+ },
+ "ALB": {
+  "name": {
+   "respell": "a(w)l-BAY-nee-ə",
+   "ipa": "/ælˈbeɪniə/",
+   "audio": "alb-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Albania"
+  },
+  "capital": {
+   "respell": "tih-RAH-nə",
+   "ipa": "/tɪˈrɑːnə/",
+   "audio": "alb-capital.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Tirana"
+  }
+ },
+ "DZA": {
+  "name": {
+   "respell": "al-JEER-ee-ə",
+   "ipa": "/ælˈdʒɪəriə/",
+   "audio": "dza-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Algeria"
+  },
+  "capital": {
+   "respell": "al-JEERZ",
+   "ipa": "/ælˈdʒɪərz/",
+   "audio": "dza-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Algiers"
+  }
+ },
+ "ASM": {
+  "name": {
+   "audio": "asm-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "American Samoa"
+  },
+  "capital": {
+   "respell": "PAHNG-(g)oh PAHNG-(g)oh",
+   "ipa": "/ˈpɑːŋ(ɡ)oʊ_ˈpɑːŋ(ɡ)oʊ/",
+   "audio": "asm-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY 4.0, via Wikimedia Commons",
+   "text": "Pago Pago"
+  }
+ },
+ "AND": {
+  "name": {
+   "respell": "an-DOR-ə",
+   "ipa": "/ænˈdɔːrə/",
+   "audio": "and-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Andorra"
+  },
+  "capital": {
+   "respell": "an-DOR-ə lə VAY-yə",
+   "ipa": "/ænˌdɔːrə_lə_ˈveɪjə/",
+   "audio": "and-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Andorra la Vella"
+  }
+ },
+ "AGO": {
+  "name": {
+   "respell": "an-GOH-lə",
+   "ipa": "/ænˈɡoʊlə/",
+   "audio": "ago-name.mp3",
+   "credit": "Speaker: HalleeTravelsToEveryCountry\nRecorder: HalleeTravelsToEveryCountry, CC BY 4.0, via Wikimedia Commons",
+   "text": "Angola"
+  },
+  "capital": {
+   "audio": "ago-capital.mp3",
+   "credit": "Speaker: Sumxr\nRecorder: Sumxr, CC0, via Wikimedia Commons",
+   "text": "Luanda"
+  }
+ },
+ "ATG": {
+  "name": {
+   "ipa": "/ænˈtiːɡə...bɑːrˈbjuːdə/",
+   "audio": "atg-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Antigua and Barbuda"
+  },
+  "capital": {
+   "audio": "atg-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "St. John's"
+  }
+ },
+ "ARG": {
+  "name": {
+   "audio": "arg-name.mp3",
+   "credit": "Speaker: PinkberryMoloko\nRecorder: PinkberryMoloko, CC0, via Wikimedia Commons",
+   "text": "Argentina"
+  },
+  "capital": {
+   "respell": "BWAY-nəs AIR-eez",
+   "ipa": "/ˌbweɪnəs_ˈɛəriːz/",
+   "audio": "arg-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Buenos Aires"
+  }
+ },
+ "ARM": {
+  "name": {
+   "respell": "ar-MEE-nee-ə",
+   "ipa": "/ɑrˈmiːniə/",
+   "audio": "arm-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Armenia"
+  },
+  "capital": {
+   "respell": "YERR-ə-VAN",
+   "ipa": "/ˌjɛrəˈvæn/",
+   "audio": "arm-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Yerevan"
+  }
+ },
+ "ABW": {
+  "name": {
+   "respell": "ə-ROO-bə",
+   "ipa": "/əˈruːbə/",
+   "audio": "abw-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Aruba"
+  },
+  "capital": {
+   "respell": "orr-AN-yə-staht",
+   "ipa": "/ɒˈrænjəstɑːt/",
+   "text": "Oranjestad"
+  }
+ },
+ "AUS": {
+  "name": {
+   "audio": "aus-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Australia"
+  },
+  "capital": {
+   "respell": "KAN-brə",
+   "ipa": "/ˈkænbrə/",
+   "audio": "aus-capital.mp3",
+   "credit": "Simeon Higgs User:TehKewl1, Public domain, via Wikimedia Commons",
+   "text": "Canberra"
+  }
+ },
+ "AUT": {
+  "name": {
+   "respell": "OST-ree-ə",
+   "ipa": "/ˈɒstriə/",
+   "audio": "aut-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Austria"
+  },
+  "capital": {
+   "respell": "vee-EN-ə",
+   "ipa": "/viˈɛnə/",
+   "audio": "aut-capital.mp3",
+   "credit": "K6ka, CC0, via Wikimedia Commons",
+   "text": "Vienna"
+  }
+ },
+ "AZE": {
+  "name": {
+   "respell": "AZ-ər-by-JA(H)N",
+   "ipa": "/ˌæzərbaɪˈdʒɑːn/",
+   "audio": "aze-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Azerbaijan"
+  },
+  "capital": {
+   "ipa": "/bɑːˈkuː/",
+   "audio": "aze-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Baku"
+  }
+ },
+ "BHS": {
+  "name": {
+   "respell": "bə-HAH-məz",
+   "ipa": "/bə.ˈhɑː.məz/",
+   "audio": "bhs-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Bahamas"
+  },
+  "capital": {
+   "respell": "NASS-aw",
+   "ipa": "/ˈnæsɔː/",
+   "audio": "bhs-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Nassau"
+  }
+ },
+ "BHR": {
+  "name": {
+   "respell": "bah-RAYN",
+   "ipa": "/bɑːˈreɪn/",
+   "audio": "bhr-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Bahrain"
+  },
+  "capital": {
+   "audio": "bhr-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Manama"
+  }
+ },
+ "BGD": {
+  "name": {
+   "ipa": "/%baeNgl@\"dES/",
+   "audio": "bgd-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "Bangladesh"
+  },
+  "capital": {
+   "respell": "DAH-kə",
+   "ipa": "/ˈdɑːkə/",
+   "audio": "bgd-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Dhaka"
+  }
+ },
+ "BRB": {
+  "name": {
+   "respell": "bah-BAY-doss",
+   "ipa": "/bɑːrˈbeɪdɒs/",
+   "audio": "brb-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Barbados"
+  },
+  "capital": {
+   "audio": "brb-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Bridgetown"
+  }
+ },
+ "BLR": {
+  "name": {
+   "respell": "BEL-ə-ROOSS",
+   "ipa": "/ˌbɛləˈruːs/",
+   "audio": "blr-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Belarus"
+  },
+  "capital": {
+   "audio": "blr-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Minsk"
+  }
+ },
+ "BEL": {
+  "name": {
+   "audio": "bel-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Belgium"
+  },
+  "capital": {
+   "audio": "bel-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Brussels"
+  }
+ },
+ "BLZ": {
+  "name": {
+   "respell": "bil-EEZ",
+   "ipa": "/bɪ.ˈliːz/",
+   "audio": "blz-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Belize"
+  },
+  "capital": {
+   "ipa": "/ˌbɛlmoʊˈpɑːn/",
+   "audio": "blz-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Belmopan"
+  }
+ },
+ "BEN": {
+  "name": {
+   "respell": "ben-EEN",
+   "ipa": "/bɛˈniːn/",
+   "audio": "ben-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Benin"
+  }
+ },
+ "BMU": {
+  "name": {
+   "ipa": "/bərˈmjuːdə/",
+   "audio": "bmu-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Bermuda"
+  },
+  "capital": {
+   "audio": "bmu-capital.mp3",
+   "credit": "Speaker: Simplificationalizer\nRecorder: Simplificationalizer, CC0, via Wikimedia Commons",
+   "text": "Hamilton"
+  }
+ },
+ "BTN": {
+  "name": {
+   "respell": "boo-TAHN",
+   "ipa": "/buːˈtɑːn/",
+   "audio": "btn-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Bhutan"
+  },
+  "capital": {
+   "respell": "tim-POOH",
+   "ipa": "/tɪmˈpuː/",
+   "text": "Thimphu"
+  }
+ },
+ "BOL": {
+  "name": {
+   "ipa": "/bəˈlɪviə/",
+   "audio": "bol-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Bolivia"
+  },
+  "capital": {
+   "audio": "bol-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Sucre"
+  }
+ },
+ "BIH": {
+  "name": {
+   "respell": "BOZ-nee-ə ... HAIRT-sə-goh-VEE-nə-,  HURT--, -gə--",
+   "ipa": "/ˈbɒzniə...ˌhɛərtsəɡoʊˈviːnə/",
+   "audio": "bih-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Bosnia and Herzegovina"
+  },
+  "capital": {
+   "respell": "SARR-ə-YAY-voh",
+   "ipa": "/ˌsærəˈjeɪvoʊ/",
+   "audio": "bih-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Sarajevo"
+  }
+ },
+ "BWA": {
+  "name": {
+   "respell": "bot-SWAH-nə",
+   "ipa": "/bɒtˈswɑːnə/",
+   "audio": "bwa-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "Botswana"
+  },
+  "capital": {
+   "respell": "GAB-ə-ROH-nee-, HAB--",
+   "ipa": "/ˌɡæbəˈroʊni/",
+   "audio": "bwa-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC0, via Wikimedia Commons",
+   "text": "Gaborone"
+  }
+ },
+ "BRA": {
+  "name": {
+   "audio": "bra-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Brazil"
+  },
+  "capital": {
+   "respell": "brə-ZIL-ee-ə",
+   "ipa": "/brəˈzɪliə/",
+   "audio": "bra-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Brasília"
+  }
+ },
+ "BRN": {
+  "name": {
+   "respell": "broo-NY",
+   "ipa": "/bruːˈnaɪ/",
+   "audio": "brn-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Brunei"
+  },
+  "capital": {
+   "respell": "BAHN-dahr sə-REE Bə-GAH-wahn",
+   "audio": "brn-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Bandar Seri Begawan"
+  }
+ },
+ "BGR": {
+  "name": {
+   "ipa": "/bʌlˈɡɛəriə/",
+   "audio": "bgr-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Bulgaria"
+  },
+  "capital": {
+   "respell": "SOH-fee-ə-, SOF---, soh-FEE-yə",
+   "ipa": "/ˈsoʊfiə/",
+   "audio": "bgr-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Sofia"
+  }
+ },
+ "BFA": {
+  "name": {
+   "respell": "bur-KEE-nə FASS-oh",
+   "ipa": "/bɜːrˌkiːnə_ˈfæsoʊ/",
+   "audio": "bfa-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Burkina Faso"
+  },
+  "capital": {
+   "ipa": "/ˌwɑːɡəˈduːɡuː/",
+   "audio": "bfa-capital.mp3",
+   "credit": "Paul2520, CC0, via Wikimedia Commons",
+   "text": "Ouagadougou"
+  }
+ },
+ "BDI": {
+  "name": {
+   "respell": "bə-RUUN-dee",
+   "ipa": "/bəˈrʊndi/",
+   "audio": "bdi-name.mp3",
+   "credit": "Speaker: Liyah26\nRecorder: Liyah26, CC BY 4.0, via Wikimedia Commons",
+   "text": "Burundi"
+  }
+ },
+ "KHM": {
+  "name": {
+   "ipa": "/kæmˈboʊdiə/",
+   "audio": "khm-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Cambodia"
+  },
+  "capital": {
+   "ipa": "/pəˌnɒm_ˈpɛn/",
+   "audio": "khm-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Phnom Penh"
+  }
+ },
+ "CMR": {
+  "name": {
+   "respell": "KAM-ə-ROON",
+   "ipa": "/ˌkæməˈruːn/",
+   "audio": "cmr-name.mp3",
+   "credit": "Speaker: Rachlel\nRecorder: Rachlel, CC0, via Wikimedia Commons",
+   "text": "Cameroon"
+  },
+  "capital": {
+   "ipa": "/jɑːˈʊndeɪ/",
+   "respell": "YAH-OON-DAY",
+   "audio": "cmr-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Yaoundé"
+  }
+ },
+ "CAN": {
+  "name": {
+   "audio": "can-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Canada"
+  },
+  "capital": {
+   "ipa": "/ˈɒtəwə/",
+   "audio": "can-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Ottawa"
+  }
+ },
+ "CPV": {
+  "name": {
+   "respell": "VURD",
+   "ipa": "/vɜrd/",
+   "audio": "cpv-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Cape Verde"
+  },
+  "capital": {
+   "audio": "cpv-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Praia"
+  }
+ },
+ "CYM": {
+  "name": {
+   "ipa": "/ˈkeɪmən/",
+   "audio": "cym-name.mp3",
+   "credit": "Speaker: PerfectSoundWhatever\nRecorder: PerfectSoundWhatever, CC0, via Wikimedia Commons",
+   "text": "Cayman Islands"
+  }
+ },
+ "CAF": {
+  "name": {
+   "audio": "caf-name.mp3",
+   "credit": "Steve Shives, CC0, via Wikimedia Commons",
+   "text": "Central African Republic"
+  },
+  "capital": {
+   "audio": "caf-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Bangui"
+  }
+ },
+ "TCD": {
+  "name": {
+   "respell": "CHAD",
+   "ipa": "/tʃæd/",
+   "audio": "tcd-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Chad"
+  },
+  "capital": {
+   "respell": "ən-jah-MAY-nə",
+   "ipa": "/əndʒɑːˈmeɪnə/",
+   "audio": "tcd-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "N'Djamena"
+  }
+ },
+ "CHL": {
+  "name": {
+   "respell": "CHIL-ee",
+   "ipa": "/ˈtʃɪli/",
+   "audio": "chl-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Chile"
+  },
+  "capital": {
+   "respell": "SAN-tee-AH-goh",
+   "ipa": "/ˌsæntiˈɑːɡoʊ/",
+   "audio": "chl-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Santiago"
+  }
+ },
+ "CHN": {
+  "name": {
+   "audio": "chn-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "China"
+  },
+  "capital": {
+   "respell": "bay-JING",
+   "ipa": "/beɪˈdʒɪŋ/",
+   "audio": "chn-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Beijing"
+  }
+ },
+ "COL": {
+  "name": {
+   "respell": "kə-LUM-bee-ə",
+   "ipa": "/kəˈlʌmbiə/",
+   "audio": "col-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Colombia"
+  },
+  "capital": {
+   "ipa": "/ˌboʊɡəˈtɑː/",
+   "audio": "col-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Bogotá"
+  }
+ },
+ "COM": {
+  "name": {
+   "respell": "KOM-ə-rohz",
+   "ipa": "/ˈkɒməroʊz/",
+   "audio": "com-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Comoros"
+  },
+  "capital": {
+   "audio": "com-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Moroni"
+  }
+ },
+ "COK": {
+  "name": {
+   "audio": "cok-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Cook Islands"
+  }
+ },
+ "CRI": {
+  "name": {
+   "ipa": "/ˌkɒstə_ˈriːkə/",
+   "audio": "cri-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Costa Rica"
+  },
+  "capital": {
+   "audio": "cri-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "San José"
+  }
+ },
+ "HRV": {
+  "name": {
+   "respell": "kroh-AY-shə",
+   "ipa": "/kroʊˈeɪʃə/",
+   "audio": "hrv-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Croatia"
+  },
+  "capital": {
+   "respell": "ZAH-greb",
+   "ipa": "/ˈzɑːɡrɛb/",
+   "audio": "hrv-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Zagreb"
+  }
+ },
+ "CUB": {
+  "name": {
+   "respell": "KEW-bə",
+   "ipa": "/ˈkjuːbə/",
+   "audio": "cub-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Cuba"
+  },
+  "capital": {
+   "respell": "hə-VAN-ə",
+   "ipa": "/həˈvænə/",
+   "audio": "cub-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Havana"
+  }
+ },
+ "CUW": {
+  "name": {
+   "respell": "KURE-ə-soh-, KURE-ə-sow-, kure-ə-SOH-, kure-ə-SOW",
+   "ipa": "/ˈkjʊərəsoʊ/",
+   "audio": "cuw-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Curaçao"
+  },
+  "capital": {
+   "respell": "WIL-əm-staht-, VIL--",
+   "ipa": "/ˈwɪləmstɑːt/",
+   "text": "Willemstad"
+  }
+ },
+ "CYP": {
+  "name": {
+   "respell": "SYPE-rəs",
+   "ipa": "/ˈsaɪprəs/",
+   "audio": "cyp-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Cyprus"
+  },
+  "capital": {
+   "respell": "nik-ə-SEE-ə",
+   "ipa": "/ˌnɪkəˈsiːə/",
+   "audio": "cyp-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Nicosia"
+  }
+ },
+ "CZE": {
+  "name": {
+   "respell": "CHEK",
+   "ipa": "/tʃɛk/",
+   "audio": "cze-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Czech Republic"
+  },
+  "capital": {
+   "respell": "PRAHG",
+   "ipa": "/ˈprɑːɡ/",
+   "audio": "cze-capital.mp3",
+   "credit": "Speaker: Zazollo\nRecorder: Zazollo, CC0, via Wikimedia Commons",
+   "text": "Prague"
+  }
+ },
+ "COD": {
+  "name": {
+   "audio": "cod-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "Democratic Republic of the Congo"
+  },
+  "capital": {
+   "ipa": "/kɪnˈʃɑːsə/",
+   "audio": "cod-capital.mp3",
+   "credit": "Paul2520, CC BY 4.0, via Wikimedia Commons",
+   "text": "Kinshasa"
+  }
+ },
+ "DNK": {
+  "name": {
+   "audio": "dnk-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Denmark"
+  },
+  "capital": {
+   "respell": "KOH-pən-HAY-gən-, -HAH--",
+   "ipa": "/ˌkoʊpənˈheɪɡən/",
+   "audio": "dnk-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Copenhagen"
+  }
+ },
+ "DJI": {
+  "name": {
+   "respell": "jih-BOO-tee",
+   "ipa": "/dʒᵻˈbuːti/",
+   "audio": "dji-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "Djibouti"
+  },
+  "capital": {
+   "audio": "dji-capital.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "Djibouti"
+  }
+ },
+ "DMA": {
+  "name": {
+   "respell": "dom-in-EE-kə",
+   "ipa": "/ˌdɒmɪˈniːkən/",
+   "audio": "dma-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Dominica"
+  },
+  "capital": {
+   "ipa": "/ɹəʊˈzəʊ/",
+   "audio": "dma-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Roseau"
+  }
+ },
+ "DOM": {
+  "name": {
+   "respell": "də-MIN-ik-ən",
+   "ipa": "/dəˈmɪnᵻkən/",
+   "audio": "dom-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Dominican Republic"
+  },
+  "capital": {
+   "respell": "SAN-toh də-MING-goh",
+   "ipa": "/ˌsæntoʊ_dəˈmɪŋɡoʊ/",
+   "audio": "dom-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Santo Domingo"
+  }
+ },
+ "ECU": {
+  "name": {
+   "respell": "EK-wə-dor",
+   "ipa": "/ˈɛkwədɔːr/",
+   "audio": "ecu-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Ecuador"
+  },
+  "capital": {
+   "audio": "ecu-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Quito"
+  }
+ },
+ "EGY": {
+  "name": {
+   "audio": "egy-name.mp3",
+   "credit": "No machine-readable author provided. Muke assumed (based on copyright claims)., Public domain, via Wikimedia Commons",
+   "text": "Egypt"
+  },
+  "capital": {
+   "respell": "KY-roh",
+   "ipa": "/ˈkaɪroʊ/",
+   "audio": "egy-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Cairo"
+  }
+ },
+ "SLV": {
+  "name": {
+   "ipa": "/ɛl_ˈsælvədɔr/",
+   "audio": "slv-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "El Salvador"
+  },
+  "capital": {
+   "audio": "slv-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "San Salvador"
+  }
+ },
+ "GB-ENG": {
+  "name": {
+   "audio": "gb-eng-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "England"
+  },
+  "capital": {
+   "respell": "LUN-dən",
+   "ipa": "/ˈlʌndən/",
+   "audio": "gb-eng-capital.mp3",
+   "credit": "The Voice of Hassocks, Public domain, via Wikimedia Commons",
+   "text": "London"
+  }
+ },
+ "GNQ": {
+  "name": {
+   "audio": "gnq-name.mp3",
+   "credit": "Speaker: HalleeTravelsToEveryCountry\nRecorder: HalleeTravelsToEveryCountry, CC BY 4.0, via Wikimedia Commons",
+   "text": "Equatorial Guinea"
+  }
+ },
+ "ERI": {
+  "name": {
+   "respell": "ERR-ih-TREE-ə",
+   "ipa": "/ˌɛrᵻˈtriːə/",
+   "audio": "eri-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "Eritrea"
+  },
+  "capital": {
+   "respell": "əs-MAHR-ə",
+   "ipa": "/æsˈmɑːɹə/",
+   "audio": "eri-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Asmara"
+  }
+ },
+ "EST": {
+  "name": {
+   "respell": "ess-TOH-nee-ə",
+   "ipa": "/ɛsˈtoʊniə/",
+   "audio": "est-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Estonia"
+  },
+  "capital": {
+   "respell": "TAL-in",
+   "ipa": "/ˈtælɪn/",
+   "audio": "est-capital.mp3",
+   "credit": "Paul2520, CC0, via Wikimedia Commons",
+   "text": "Tallinn"
+  }
+ },
+ "SWZ": {
+  "name": {
+   "respell": "ESS-wah-TEE-nee",
+   "ipa": "/ˌɛswɑːˈtiːni/",
+   "audio": "swz-name.mp3",
+   "credit": "Paul2520, CC0, via Wikimedia Commons",
+   "text": "Eswatini"
+  },
+  "capital": {
+   "ipa": "/ˌʌmbɑːˈbɑːneɪ/",
+   "respell": "ehm-bah-BAH-nay",
+   "audio": "swz-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Mbabane"
+  }
+ },
+ "ETH": {
+  "name": {
+   "audio": "eth-name.mp3",
+   "credit": "Speaker: Pavani916\nRecorder: Pavani916, CC0, via Wikimedia Commons",
+   "text": "Ethiopia"
+  },
+  "capital": {
+   "respell": "AD-iss AB-ə-bə",
+   "ipa": "/ˌædɪs_ˈæbəbə/",
+   "audio": "eth-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Addis Ababa"
+  }
+ },
+ "FLK": {
+  "name": {
+   "ipa": "/ˈfɔː(l)klənd/",
+   "audio": "flk-name.mp3",
+   "credit": "Speaker: Persent101\nRecorder: Persent101, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Falkland Islands"
+  },
+  "capital": {
+   "audio": "flk-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Stanley"
+  }
+ },
+ "FRO": {
+  "name": {
+   "respell": "FAIR-oh",
+   "ipa": "/ˈfɛəɹoʊ/",
+   "audio": "fro-name.mp3",
+   "credit": "Speaker: PerfectSoundWhatever\nRecorder: PerfectSoundWhatever, CC0, via Wikimedia Commons",
+   "text": "Faroe Islands"
+  }
+ },
+ "FJI": {
+  "name": {
+   "respell": "FEE-jee",
+   "ipa": "/ˈfiːdʒi/",
+   "audio": "fji-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Fiji"
+  },
+  "capital": {
+   "respell": "SOO-vuh",
+   "audio": "fji-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Suva"
+  }
+ },
+ "FIN": {
+  "name": {
+   "audio": "fin-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Finland"
+  },
+  "capital": {
+   "respell": "HEL-sing-kee",
+   "ipa": "/ˈhɛlsɪŋki/",
+   "audio": "fin-capital.mp3",
+   "credit": "Sylvanmoon, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Helsinki"
+  }
+ },
+ "FRA": {
+  "name": {
+   "audio": "fra-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "France"
+  },
+  "capital": {
+   "respell": "PARR-iss",
+   "ipa": "/ˈpærɪs/",
+   "audio": "fra-capital.mp3",
+   "credit": "Dvortygirl, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Paris"
+  }
+ },
+ "GUF": {
+  "name": {
+   "ipa": "/ɡiˈɑːnə/",
+   "audio": "guf-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC0, via Wikimedia Commons",
+   "text": "French Guiana"
+  },
+  "capital": {
+   "ipa": "/keɪˈɛn/",
+   "audio": "guf-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Cayenne"
+  }
+ },
+ "PYF": {
+  "name": {
+   "respell": "POL-ih-NEE-zhə",
+   "ipa": "/ˌpɒlᵻˈniːʒə/",
+   "audio": "pyf-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "French Polynesia"
+  }
+ },
+ "GAB": {
+  "name": {
+   "respell": "gə-BON",
+   "ipa": "/ɡəˈbɒn/",
+   "audio": "gab-name.mp3",
+   "credit": "Speaker: HalleeTravelsToEveryCountry\nRecorder: HalleeTravelsToEveryCountry, CC BY 4.0, via Wikimedia Commons",
+   "text": "Gabon"
+  },
+  "capital": {
+   "ipa": "/ˈlɪbrəˌvɪl/",
+   "text": "Libreville"
+  }
+ },
+ "GMB": {
+  "name": {
+   "audio": "gmb-name.mp3",
+   "credit": "Nosferattus, CC0, via Wikimedia Commons",
+   "text": "Gambia"
+  },
+  "capital": {
+   "ipa": "/bænˈdʒuːl/",
+   "audio": "gmb-capital.mp3",
+   "credit": "Speaker: Eilidhmax\nRecorder: Eilidhmax, CC BY 4.0, via Wikimedia Commons",
+   "text": "Banjul"
+  }
+ },
+ "GEO": {
+  "name": {
+   "audio": "geo-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Georgia"
+  },
+  "capital": {
+   "respell": "tə-bil-EE-see-, tə-BIL-iss-ee",
+   "ipa": "/təbɪˈliːsi/",
+   "audio": "geo-capital.mp3",
+   "credit": "Asheiou, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Tbilisi"
+  }
+ },
+ "DEU": {
+  "name": {
+   "audio": "deu-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Germany"
+  },
+  "capital": {
+   "respell": "bur-LIN",
+   "ipa": "/bɜːrˈlɪn/",
+   "audio": "deu-capital.mp3",
+   "credit": "Speaker: Zazollo\nRecorder: Zazollo, CC0, via Wikimedia Commons",
+   "text": "Berlin"
+  }
+ },
+ "GHA": {
+  "name": {
+   "respell": "GAH-nə",
+   "ipa": "/ˈɡɑːnə/",
+   "audio": "gha-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Ghana"
+  },
+  "capital": {
+   "respell": "ə-KRAH",
+   "ipa": "/əˈkrɑː/",
+   "audio": "gha-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Accra"
+  }
+ },
+ "GIB": {
+  "name": {
+   "respell": "jih-BRAWL-tər-, BROL-",
+   "ipa": "/dʒɪˈbrɔːltər/",
+   "audio": "gib-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Gibraltar"
+  },
+  "capital": {
+   "respell": "jih-BRAWL-tər-, BROL-",
+   "ipa": "/dʒɪˈbrɔːltər/",
+   "audio": "gib-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Gibraltar"
+  }
+ },
+ "GRC": {
+  "name": {
+   "audio": "grc-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Greece"
+  },
+  "capital": {
+   "respell": "ATH-inz",
+   "ipa": "/ˈæθɪnz/",
+   "audio": "grc-capital.mp3",
+   "credit": "Speaker: Flame, not lame\nRecorder: Flame, not lame, CC0, via Wikimedia Commons",
+   "text": "Athens"
+  }
+ },
+ "GRL": {
+  "name": {
+   "audio": "grl-name.mp3",
+   "credit": "Sylvanmoon, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Greenland"
+  },
+  "capital": {
+   "audio": "grl-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Nuuk"
+  }
+ },
+ "GRD": {
+  "name": {
+   "respell": "grə-NAY-də",
+   "ipa": "/ɡrəˈneɪdə/",
+   "audio": "grd-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Grenada"
+  }
+ },
+ "GUM": {
+  "name": {
+   "respell": "GWAHM",
+   "ipa": "/ɡwɑːm/",
+   "audio": "gum-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Guam"
+  },
+  "capital": {
+   "respell": "hə-GAHT-nyə",
+   "ipa": "/həˈɡɑːtnjə/",
+   "text": "Hagåtña"
+  }
+ },
+ "GTM": {
+  "name": {
+   "respell": "GWAH-tə-MAH-lə",
+   "ipa": "/ˌɡwɑːtəˈmɑːlə/",
+   "audio": "gtm-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Guatemala"
+  }
+ },
+ "GIN": {
+  "name": {
+   "respell": "GHIN-ee",
+   "ipa": "/ˈɡɪni/",
+   "audio": "gin-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Guinea"
+  },
+  "capital": {
+   "respell": "KON-ə-kree",
+   "ipa": "/ˈkɒnəkɹi/",
+   "audio": "gin-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Conakry"
+  }
+ },
+ "GNB": {
+  "name": {
+   "ipa": "/ˌɡɪni_bᵻˈsaʊ/",
+   "audio": "gnb-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Guinea-Bissau"
+  },
+  "capital": {
+   "ipa": "/bɪˈsaʊ/",
+   "text": "Bissau"
+  }
+ },
+ "GUY": {
+  "name": {
+   "audio": "guy-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Guyana"
+  },
+  "capital": {
+   "audio": "guy-capital.mp3",
+   "credit": "Speaker: Eilidhmax\nRecorder: Eilidhmax, CC BY 4.0, via Wikimedia Commons",
+   "text": "Georgetown"
+  }
+ },
+ "HTI": {
+  "name": {
+   "respell": "HAY-tee",
+   "ipa": "/ˈheɪti/",
+   "audio": "hti-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Haiti"
+  },
+  "capital": {
+   "respell": "PORT oh PRINSS",
+   "ipa": "/ˌpɔrt_oʊ_ˈprɪns/",
+   "audio": "hti-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Port-au-Prince"
+  }
+ },
+ "HND": {
+  "name": {
+   "ipa": "/hɒnˈdjʊərəs/",
+   "audio": "hnd-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Honduras"
+  },
+  "capital": {
+   "ipa": "/tɛˌɡuːsᵻˈɡælpə/",
+   "audio": "hnd-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Tegucigalpa"
+  }
+ },
+ "HKG": {
+  "name": {
+   "ipa": "/'hQNkQN/",
+   "audio": "hkg-name.mp3",
+   "credit": "K6ka, CC0, via Wikimedia Commons",
+   "text": "Hong Kong"
+  }
+ },
+ "HUN": {
+  "name": {
+   "audio": "hun-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Hungary"
+  },
+  "capital": {
+   "respell": "BEW-də-PEST-, BOO--, BUU--, -pest",
+   "ipa": "/ˌb(j)uːdəˈpɛst/",
+   "audio": "hun-capital.mp3",
+   "credit": "BirdHopper, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Budapest"
+  }
+ },
+ "ISL": {
+  "name": {
+   "audio": "isl-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Iceland"
+  },
+  "capital": {
+   "respell": "RAYK-yə-vik-, -veek",
+   "ipa": "/ˈreɪkjəvɪk/",
+   "audio": "isl-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Reykjavík"
+  }
+ },
+ "IND": {
+  "name": {
+   "audio": "ind-name.mp3",
+   "credit": "Speaker: PinkberryMoloko\nRecorder: PinkberryMoloko, CC0, via Wikimedia Commons",
+   "text": "India"
+  },
+  "capital": {
+   "ipa": "/ˈnjuː_ˈdɛ.li/",
+   "text": "New Delhi"
+  }
+ },
+ "IDN": {
+  "name": {
+   "respell": "IN-də-NEE-zee-ə-, --zhə",
+   "ipa": "/ˌɪndəˈniːziə/",
+   "audio": "idn-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Indonesia"
+  },
+  "capital": {
+   "respell": "jə-KAR-tə",
+   "ipa": "/dʒəˈkɑrtə/",
+   "audio": "idn-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Jakarta"
+  }
+ },
+ "IRN": {
+  "name": {
+   "respell": "ih-RAHN",
+   "ipa": "/ɪ.ˈrɑːn/",
+   "audio": "irn-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Iran"
+  },
+  "capital": {
+   "respell": "terr-A(H)N-, tay-RA(H)N",
+   "ipa": "/tɛˈræn/",
+   "text": "Tehran"
+  }
+ },
+ "IRQ": {
+  "name": {
+   "respell": "ih-RAHK",
+   "audio": "irq-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Iraq"
+  },
+  "capital": {
+   "respell": "BAG-dad",
+   "ipa": "/ˈbægdæd/",
+   "audio": "irq-capital.mp3",
+   "credit": "Speaker: Arlo Barnes\nRecorder: Arlo Barnes, CC0, via Wikimedia Commons",
+   "text": "Baghdad"
+  }
+ },
+ "IRL": {
+  "name": {
+   "audio": "irl-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Ireland"
+  },
+  "capital": {
+   "respell": "DUB-lin",
+   "ipa": "/ˈdʌblᵻn/",
+   "audio": "irl-capital.mp3",
+   "credit": "Paul2520, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Dublin"
+  }
+ },
+ "ISR": {
+  "name": {
+   "ipa": "/ˈɪzriəl/",
+   "audio": "isr-name.mp3",
+   "credit": "Speaker: Liyah26\nRecorder: Liyah26, CC BY 4.0, via Wikimedia Commons",
+   "text": "Israel"
+  },
+  "capital": {
+   "respell": "jə-ROO-sə-ləm-, --zə--",
+   "ipa": "/dʒəˈruːsələm/",
+   "audio": "isr-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Jerusalem"
+  }
+ },
+ "ITA": {
+  "name": {
+   "audio": "ita-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Italy"
+  },
+  "capital": {
+   "respell": "ROHM",
+   "ipa": "/roʊm/",
+   "audio": "ita-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Rome"
+  }
+ },
+ "CIV": {
+  "name": {
+   "respell": "KOHT dee-VWAR",
+   "ipa": "/ˌkoʊt_diːˈvwɑːr/",
+   "audio": "civ-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Ivory Coast"
+  },
+  "capital": {
+   "ipa": "/ˌjæmʊˈsuːkroʊ/",
+   "respell": "yah-moo-SOO-kroh",
+   "audio": "civ-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Yamoussoukro"
+  }
+ },
+ "JAM": {
+  "name": {
+   "respell": "jə-MAY-kə",
+   "ipa": "/dʒəˈmeɪkə/",
+   "audio": "jam-name.mp3",
+   "credit": "Neskaya, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Jamaica"
+  },
+  "capital": {
+   "audio": "jam-capital.mp3",
+   "credit": "Speaker: ManjiroLL\nRecorder: ManjiroLL, CC0, via Wikimedia Commons",
+   "text": "Kingston"
+  }
+ },
+ "JPN": {
+  "name": {
+   "audio": "jpn-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Japan"
+  },
+  "capital": {
+   "ipa": "/'toʊkioʊ/",
+   "audio": "jpn-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Tokyo"
+  }
+ },
+ "JOR": {
+  "name": {
+   "audio": "jor-name.mp3",
+   "credit": "unknown, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Jordan"
+  },
+  "capital": {
+   "respell": "ə-MAHN",
+   "ipa": "/əˈmɑːn/",
+   "audio": "jor-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Amman"
+  }
+ },
+ "KAZ": {
+  "name": {
+   "audio": "kaz-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Kazakhstan"
+  },
+  "capital": {
+   "respell": "ə-STAH-nə",
+   "ipa": "/əˈstɑːnə/",
+   "audio": "kaz-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Astana"
+  }
+ },
+ "KEN": {
+  "name": {
+   "ipa": "/ˈkɛnjə/",
+   "audio": "ken-name.mp3",
+   "credit": "Speaker: Pavani916\nRecorder: Pavani916, CC0, via Wikimedia Commons",
+   "text": "Kenya"
+  },
+  "capital": {
+   "respell": "ny-ROH-bee",
+   "ipa": "/naɪˈroʊbi/",
+   "audio": "ken-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Nairobi"
+  }
+ },
+ "KIR": {
+  "name": {
+   "ipa": "/ˌkɪr.ə.ˈbɑːt.i/",
+   "audio": "kir-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Kiribati"
+  }
+ },
+ "XKX": {
+  "name": {
+   "respell": "KOSS-ə-voh",
+   "ipa": "/ˈkɒsəvəʊ/",
+   "audio": "xkx-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Kosovo"
+  },
+  "capital": {
+   "respell": "PREE-shtin-ə-, prish-TEE-nə",
+   "ipa": "/ˈpriːʃtɪnə/",
+   "audio": "xkx-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Pristina"
+  }
+ },
+ "KWT": {
+  "name": {
+   "ipa": "/kʊˈweɪt/",
+   "audio": "kwt-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Kuwait"
+  },
+  "capital": {
+   "ipa": "/kʊˈweɪt/",
+   "audio": "kwt-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC0, via Wikimedia Commons",
+   "text": "Kuwait City"
+  }
+ },
+ "KGZ": {
+  "name": {
+   "respell": "KUR-gih-STAHN-, KEER--",
+   "ipa": "/ˌkɜːr.gɪˈstæn/",
+   "audio": "kgz-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Kyrgyzstan"
+  },
+  "capital": {
+   "audio": "kgz-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Bishkek"
+  }
+ },
+ "LAO": {
+  "name": {
+   "respell": "LOWSS-, LAH-ohss-, LAH-oss-, LAY-oss",
+   "ipa": "/laʊs/",
+   "audio": "lao-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Laos"
+  },
+  "capital": {
+   "respell": "vee-EN-tee-AHN",
+   "ipa": "/vi/",
+   "audio": "lao-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Vientiane"
+  }
+ },
+ "LVA": {
+  "name": {
+   "respell": "LAT-vee-ə",
+   "ipa": "/ˈlætviə/",
+   "audio": "lva-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Latvia"
+  },
+  "capital": {
+   "respell": "REE-gə",
+   "ipa": "/ˈriːgə/",
+   "audio": "lva-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Riga"
+  }
+ },
+ "LBN": {
+  "name": {
+   "respell": "LEB-ə-non-, -nən",
+   "ipa": "/ˈlɛbənɒn/",
+   "audio": "lbn-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Lebanon"
+  },
+  "capital": {
+   "respell": "bay-ROOT",
+   "ipa": "/beɪˈru:t/",
+   "audio": "lbn-capital.mp3",
+   "credit": "Paul2520, CC0, via Wikimedia Commons",
+   "text": "Beirut"
+  }
+ },
+ "LSO": {
+  "name": {
+   "respell": "lih-SOO-too",
+   "ipa": "/lɪˈsuːtuː/",
+   "audio": "lso-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Lesotho"
+  }
+ },
+ "LBR": {
+  "name": {
+   "ipa": "/laɪˈbɪəɹiə/",
+   "audio": "lbr-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Liberia"
+  },
+  "capital": {
+   "ipa": "/mənˈroʊviə/",
+   "audio": "lbr-capital.mp3",
+   "credit": "Paul2520, CC BY 4.0, via Wikimedia Commons",
+   "text": "Monrovia"
+  }
+ },
+ "LBY": {
+  "name": {
+   "respell": "LIB-ee-ə",
+   "ipa": "/ˈlɪbiə/",
+   "audio": "lby-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Libya"
+  },
+  "capital": {
+   "respell": "TRIP-əl-ee",
+   "ipa": "/ˈtrɪpəli/",
+   "audio": "lby-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Tripoli"
+  }
+ },
+ "LIE": {
+  "name": {
+   "respell": "LIK-tən-stine",
+   "ipa": "/ˈlɪktənstaɪn/",
+   "audio": "lie-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Liechtenstein"
+  },
+  "capital": {
+   "ipa": "/fɑːˈduːts/",
+   "audio": "lie-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Vaduz"
+  }
+ },
+ "LTU": {
+  "name": {
+   "respell": "LITH-ew-AY-nee-ə",
+   "ipa": "/ˌlɪθjuˈeɪniə/",
+   "audio": "ltu-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Lithuania"
+  },
+  "capital": {
+   "respell": "VIL-nee-əs",
+   "ipa": "/ˈvɪlniəs/",
+   "audio": "ltu-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Vilnius"
+  }
+ },
+ "LUX": {
+  "name": {
+   "respell": "LUK-səm-burg",
+   "ipa": "/ˈlʌksəmbɜːrɡ/",
+   "audio": "lux-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Luxembourg"
+  },
+  "capital": {
+   "ipa": "/ˈlʌksəmˌbɜːrɡ/",
+   "audio": "lux-capital.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Luxembourg"
+  }
+ },
+ "MAC": {
+  "name": {
+   "ipa": "/məˈkaʊ/",
+   "audio": "mac-name.mp3",
+   "credit": "K6ka, CC0, via Wikimedia Commons",
+   "text": "Macau"
+  }
+ },
+ "MDG": {
+  "name": {
+   "audio": "mdg-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Madagascar"
+  },
+  "capital": {
+   "audio": "mdg-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Antananarivo"
+  }
+ },
+ "MWI": {
+  "name": {
+   "ipa": "/məˈlɑːwi/",
+   "audio": "mwi-name.mp3",
+   "credit": "Speaker: Wodencafe\nRecorder: Wodencafe, CC0, via Wikimedia Commons",
+   "text": "Malawi"
+  },
+  "capital": {
+   "ipa": "/lɪˈlɒŋweɪ/",
+   "audio": "mwi-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Lilongwe"
+  }
+ },
+ "MYS": {
+  "name": {
+   "respell": "mə-LAY-zee-ə",
+   "ipa": "/məˈleɪziə/",
+   "audio": "mys-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Malaysia"
+  },
+  "capital": {
+   "respell": "KWAH-lə LUUM-poor-, -pər",
+   "ipa": "/ˌkwɑːlə_ˈlʊmpʊər/",
+   "audio": "mys-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Kuala Lumpur"
+  }
+ },
+ "MDV": {
+  "name": {
+   "respell": "MAWL-deevz",
+   "ipa": "/ˈmɔːldivz/",
+   "audio": "mdv-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Maldives"
+  },
+  "capital": {
+   "ipa": "/ˈmɑːleɪ/",
+   "audio": "mdv-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Malé"
+  }
+ },
+ "MLI": {
+  "name": {
+   "ipa": "/ˈmɑːli/",
+   "audio": "mli-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Mali"
+  },
+  "capital": {
+   "respell": "BAM-ə-KOH",
+   "ipa": "/ˌbæməˈkoʊ/",
+   "audio": "mli-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Bamako"
+  }
+ },
+ "MLT": {
+  "name": {
+   "respell": "MOL-tə",
+   "ipa": "/ˈmɒltə/",
+   "audio": "mlt-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Malta"
+  },
+  "capital": {
+   "ipa": "/vəˈlɛtə/",
+   "audio": "mlt-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Valletta"
+  }
+ },
+ "MHL": {
+  "name": {
+   "ipa": "/ˈmɑrʃəl_ˈaɪləndz/",
+   "audio": "mhl-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Marshall Islands"
+  },
+  "capital": {
+   "respell": "MAJ-ər-oh",
+   "ipa": "/ˈmædʒəroʊ/",
+   "text": "Majuro"
+  }
+ },
+ "MRT": {
+  "name": {
+   "ipa": "/ˌmɒrᵻˈteɪniə/",
+   "audio": "mrt-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Mauritania"
+  },
+  "capital": {
+   "respell": "nwa(h)k-SHOT",
+   "ipa": "/nwækˈʃɒt/",
+   "audio": "mrt-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Nouakchott"
+  }
+ },
+ "MUS": {
+  "name": {
+   "respell": "mər-ISH-(ee-)-əs-, mor--",
+   "ipa": "/məˈrɪʃ(i)əs/",
+   "audio": "mus-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Mauritius"
+  }
+ },
+ "MEX": {
+  "name": {
+   "audio": "mex-name.mp3",
+   "credit": "Speaker: Liyah26\nRecorder: Liyah26, CC BY 4.0, via Wikimedia Commons",
+   "text": "Mexico"
+  },
+  "capital": {
+   "audio": "mex-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Mexico City"
+  }
+ },
+ "FSM": {
+  "name": {
+   "ipa": "/ˌmaɪkroʊˈniːʒə/",
+   "audio": "fsm-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Micronesia"
+  },
+  "capital": {
+   "ipa": "/ˈpælᵻkɪər/",
+   "text": "Palikir"
+  }
+ },
+ "MDA": {
+  "name": {
+   "respell": "mol-DOH-və",
+   "ipa": "/mɒlˈdoʊvə/",
+   "audio": "mda-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Moldova"
+  },
+  "capital": {
+   "respell": "KIH-shih-NOW",
+   "ipa": "/ˌkɪʃɪˈnaʊ/",
+   "audio": "mda-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Chișinău"
+  }
+ },
+ "MCO": {
+  "name": {
+   "respell": "MON-ə-koh",
+   "ipa": "/ˈmɒ.nə.koʊ/",
+   "audio": "mco-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Monaco"
+  },
+  "capital": {
+   "respell": "MON-ə-koh",
+   "ipa": "/ˈmɒ.nə.koʊ/",
+   "audio": "mco-capital.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Monaco"
+  }
+ },
+ "MNG": {
+  "name": {
+   "respell": "mong-GOH-lee-ə",
+   "ipa": "/mɒŋˈɡoʊliə/",
+   "audio": "mng-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Mongolia"
+  },
+  "capital": {
+   "ipa": "/ʊˈlɑːn_ˈbɑːtər/",
+   "audio": "mng-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Ulaanbaatar"
+  }
+ },
+ "MNE": {
+  "name": {
+   "audio": "mne-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Montenegro"
+  },
+  "capital": {
+   "respell": "PAWD-gawr-reet-sah",
+   "audio": "mne-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Podgorica"
+  }
+ },
+ "MAR": {
+  "name": {
+   "ipa": "/məˈrɒkoʊ/",
+   "audio": "mar-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Morocco"
+  },
+  "capital": {
+   "ipa": "/rəˈbɑːt/",
+   "audio": "mar-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Rabat"
+  }
+ },
+ "MOZ": {
+  "name": {
+   "ipa": "/ˌmoʊzæmˈbiːk/",
+   "audio": "moz-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Mozambique"
+  },
+  "capital": {
+   "audio": "moz-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Maputo"
+  }
+ },
+ "MMR": {
+  "name": {
+   "respell": "MEE-ahn-mahr",
+   "audio": "mmr-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Myanmar"
+  },
+  "capital": {
+   "respell": "NAYP-yid-aw",
+   "ipa": "/ˈneɪpjɪdɔː/",
+   "audio": "mmr-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Naypyidaw"
+  }
+ },
+ "NAM": {
+  "name": {
+   "respell": "nə-MIH-bee-ə",
+   "ipa": "/nə.ˈmɪ.bi.ə/",
+   "audio": "nam-name.mp3",
+   "credit": "K6ka, CC0, via Wikimedia Commons",
+   "text": "Namibia"
+  },
+  "capital": {
+   "ipa": "/ˈwɪndhʊk/",
+   "respell": "VIHNT-HOOK",
+   "audio": "nam-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Windhoek"
+  }
+ },
+ "NRU": {
+  "name": {
+   "respell": "nah-OO-roo",
+   "ipa": "/nɑːˈuːruː/",
+   "audio": "nru-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Nauru"
+  }
+ },
+ "NPL": {
+  "name": {
+   "respell": "nih-PAWL",
+   "ipa": "/nɪˈpɔːl/",
+   "audio": "npl-name.mp3",
+   "credit": "Speaker: Wodencafe\nRecorder: Wodencafe, CC0, via Wikimedia Commons",
+   "text": "Nepal"
+  },
+  "capital": {
+   "ipa": "/ˌkætmænˈduː/",
+   "audio": "npl-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Kathmandu"
+  }
+ },
+ "NLD": {
+  "name": {
+   "audio": "nld-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Netherlands"
+  },
+  "capital": {
+   "respell": "AM-stər-dam",
+   "ipa": "/ˈæmstərdæm/",
+   "audio": "nld-capital.mp3",
+   "credit": "unknown, Public domain, via Wikimedia Commons",
+   "text": "Amsterdam"
+  }
+ },
+ "NCL": {
+  "name": {
+   "respell": "KAL-ih-DOH-nee-ə",
+   "ipa": "/ˌkælᵻˈdoʊniə/",
+   "audio": "ncl-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "New Caledonia"
+  },
+  "capital": {
+   "respell": "noo-MAY-uh",
+   "text": "Nouméa"
+  }
+ },
+ "NZL": {
+  "name": {
+   "audio": "nzl-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "New Zealand"
+  },
+  "capital": {
+   "respell": "WEL-ing-tən",
+   "ipa": "/ˈwɛlɪŋtən/",
+   "audio": "nzl-capital.mp3",
+   "credit": "Commander Keane, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Wellington"
+  }
+ },
+ "NIC": {
+  "name": {
+   "ipa": "/ˌnɪkəˈrɑːɡwə/",
+   "audio": "nic-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Nicaragua"
+  }
+ },
+ "NER": {
+  "name": {
+   "respell": "nee-ZHAIR-, NY-jər",
+   "ipa": "/niːˈʒɛər/",
+   "audio": "ner-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Niger"
+  },
+  "capital": {
+   "audio": "ner-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Niamey"
+  }
+ },
+ "NGA": {
+  "name": {
+   "respell": "ny-JEER-ee-ə",
+   "ipa": "/naɪˈdʒɪəriə/",
+   "audio": "nga-name.mp3",
+   "credit": "DroEsperanto, Public domain, via Wikimedia Commons",
+   "text": "Nigeria"
+  },
+  "capital": {
+   "ipa": "/əˈbuːdʒə/",
+   "respell": "ah BOO jah",
+   "audio": "nga-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Abuja"
+  }
+ },
+ "NIU": {
+  "name": {
+   "respell": "NYOO-ay",
+   "ipa": "/ˈnjuː.eɪ/",
+   "audio": "niu-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Niue"
+  }
+ },
+ "PRK": {
+  "name": {
+   "audio": "prk-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "North Korea"
+  },
+  "capital": {
+   "ipa": "/pjɒŋˈjæŋ/",
+   "respell": "P'YUNG-yahng",
+   "audio": "prk-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Pyongyang"
+  }
+ },
+ "MKD": {
+  "name": {
+   "respell": "MASS-ih-DOH-nee-ə",
+   "ipa": "/ˌmæsɪˈdoʊniə/",
+   "audio": "mkd-name.mp3",
+   "credit": "Speaker: Liyah26\nRecorder: Liyah26, CC BY 4.0, via Wikimedia Commons",
+   "text": "North Macedonia"
+  },
+  "capital": {
+   "respell": "SKOP-yay",
+   "ipa": "/ˈskɒpjeɪ/",
+   "audio": "mkd-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Skopje"
+  }
+ },
+ "GB-NIR": {
+  "name": {
+   "audio": "gb-nir-name.mp3",
+   "credit": "Paul2520, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Northern Ireland"
+  },
+  "capital": {
+   "respell": "BEL-fast",
+   "ipa": "/ˈbɛlfæst/",
+   "audio": "gb-nir-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Belfast"
+  }
+ },
+ "MNP": {
+  "name": {
+   "audio": "mnp-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Northern Mariana Islands"
+  },
+  "capital": {
+   "audio": "mnp-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Saipan"
+  }
+ },
+ "NOR": {
+  "name": {
+   "audio": "nor-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Norway"
+  },
+  "capital": {
+   "audio": "nor-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Oslo"
+  }
+ },
+ "OMN": {
+  "name": {
+   "respell": "oh-MAHN",
+   "ipa": "/oʊˈmɑːn/",
+   "audio": "omn-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Oman"
+  },
+  "capital": {
+   "respell": "MUSK-at-, -ət",
+   "ipa": "/ˈmʌskæt/",
+   "audio": "omn-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Muscat"
+  }
+ },
+ "PAK": {
+  "name": {
+   "ipa": "/ˈpækᵻstæn/",
+   "audio": "pak-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Pakistan"
+  },
+  "capital": {
+   "ipa": "/ɪzˈlɑːməbæd/",
+   "audio": "pak-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Islamabad"
+  }
+ },
+ "PLW": {
+  "name": {
+   "ipa": "/pəˈlaʊ/",
+   "audio": "plw-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Palau"
+  }
+ },
+ "PSE": {
+  "name": {
+   "audio": "pse-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "Palestine"
+  },
+  "capital": {
+   "respell": "rə-MAL-ə",
+   "ipa": "/rəˈmælə/",
+   "text": "Ramallah"
+  }
+ },
+ "PAN": {
+  "name": {
+   "respell": "PAN-ə-mah",
+   "ipa": "/ˈpænəmɑː/",
+   "audio": "pan-name.mp3",
+   "credit": "Dvortygirl, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Panama"
+  }
+ },
+ "PNG": {
+  "name": {
+   "ipa": "/ˈpæp(j)uə...ˈɡɪni/",
+   "audio": "png-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Papua New Guinea"
+  },
+  "capital": {
+   "ipa": "/ˈmɔərzbi/",
+   "audio": "png-capital.mp3",
+   "credit": "Paul2520, CC0, via Wikimedia Commons",
+   "text": "Port Moresby"
+  }
+ },
+ "PRY": {
+  "name": {
+   "ipa": "/ˈpærəɡwaɪ/",
+   "audio": "pry-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Paraguay"
+  },
+  "capital": {
+   "ipa": "/ɑːˌsuːnsiˈoʊn/",
+   "audio": "pry-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Asunción"
+  }
+ },
+ "PER": {
+  "name": {
+   "respell": "pə-ROO",
+   "ipa": "/pəˈruː/",
+   "audio": "per-name.mp3",
+   "credit": "Neskaya, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Peru"
+  },
+  "capital": {
+   "respell": "LEE-mə",
+   "ipa": "/ˈliːmə/",
+   "audio": "per-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Lima"
+  }
+ },
+ "PHL": {
+  "name": {
+   "ipa": "/ˈfilᵻpiːnz/",
+   "audio": "phl-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Philippines"
+  },
+  "capital": {
+   "respell": "mə-NIL-ə",
+   "ipa": "/məˈnɪlə/",
+   "audio": "phl-capital.mp3",
+   "credit": "K6ka, CC0, via Wikimedia Commons",
+   "text": "Manila"
+  }
+ },
+ "POL": {
+  "name": {
+   "audio": "pol-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Poland"
+  },
+  "capital": {
+   "respell": "WOR-saw",
+   "ipa": "/ˈwɔːrsɔː/",
+   "audio": "pol-capital.mp3",
+   "credit": "Ajfweb, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Warsaw"
+  }
+ },
+ "PRT": {
+  "name": {
+   "audio": "prt-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Portugal"
+  },
+  "capital": {
+   "respell": "LIZ-bən",
+   "ipa": "/ˈlɪzbən/",
+   "audio": "prt-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Lisbon"
+  }
+ },
+ "PRI": {
+  "name": {
+   "respell": "POR-toh REE-koh-, PWAIR-toh , -tə ",
+   "ipa": "/ˌpɔrtoʊ_ˈriːkoʊ/",
+   "audio": "pri-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Puerto Rico"
+  },
+  "capital": {
+   "respell": "san WHAHN",
+   "ipa": "/ˌsæn_ˈhwɑːn/",
+   "audio": "pri-capital.mp3",
+   "credit": "Speaker: Mlgc1998\nRecorder: Mlgc1998, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "San Juan"
+  }
+ },
+ "QAT": {
+  "name": {
+   "respell": "kə-TAR",
+   "ipa": "/kəˈtɑːr/",
+   "audio": "qat-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Qatar"
+  },
+  "capital": {
+   "ipa": "/ˈdoʊhɑː/",
+   "audio": "qat-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Doha"
+  }
+ },
+ "COG": {
+  "name": {
+   "audio": "cog-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "Republic of the Congo"
+  },
+  "capital": {
+   "audio": "cog-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Brazzaville"
+  }
+ },
+ "ROU": {
+  "name": {
+   "respell": "roh-MAY-nee-ə",
+   "ipa": "/roʊˈmeɪniə/",
+   "audio": "rou-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Romania"
+  },
+  "capital": {
+   "respell": "BOO-kə-REST",
+   "ipa": "/ˌbuːkəˈrɛst/",
+   "audio": "rou-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Bucharest"
+  }
+ },
+ "RUS": {
+  "name": {
+   "audio": "rus-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Russia"
+  },
+  "capital": {
+   "respell": "MOS-koh",
+   "ipa": "/ˈmɒskoʊ/",
+   "audio": "rus-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Moscow"
+  }
+ },
+ "RWA": {
+  "name": {
+   "respell": "roo-AN-də",
+   "ipa": "/ruˈændə/",
+   "audio": "rwa-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "Rwanda"
+  },
+  "capital": {
+   "audio": "rwa-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Kigali"
+  }
+ },
+ "KNA": {
+  "name": {
+   "ipa": "/-ˈkɪts...ˈniːvᵻs/",
+   "audio": "kna-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Saint Kitts and Nevis"
+  },
+  "capital": {
+   "ipa": "/bæsˈtɛər/",
+   "audio": "kna-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Basseterre"
+  }
+ },
+ "LCA": {
+  "name": {
+   "respell": "LOO-shə",
+   "ipa": "/ˈluːʃə/",
+   "audio": "lca-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Saint Lucia"
+  },
+  "capital": {
+   "ipa": "/kəˈstriːz/",
+   "audio": "lca-capital.mp3",
+   "credit": "0x0077BE, CC0, via Wikimedia Commons",
+   "text": "Castries"
+  }
+ },
+ "VCT": {
+  "name": {
+   "respell": "GREN-ə-DEENZ",
+   "ipa": "/ˌɡrɛn.əˈdiːnz/",
+   "audio": "vct-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Saint Vincent and the Grenadines"
+  },
+  "capital": {
+   "ipa": "/ˈkɪŋsˌtaʊn/",
+   "text": "Kingstown"
+  }
+ },
+ "WSM": {
+  "name": {
+   "respell": "SAH-maw-ə",
+   "ipa": "/ˈsaːmɔːə/",
+   "audio": "wsm-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Samoa"
+  },
+  "capital": {
+   "audio": "wsm-capital.mp3",
+   "credit": "Speaker: Eilidhmax\nRecorder: Eilidhmax, CC BY 4.0, via Wikimedia Commons",
+   "text": "Apia"
+  }
+ },
+ "SMR": {
+  "name": {
+   "audio": "smr-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "San Marino"
+  },
+  "capital": {
+   "audio": "smr-capital.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "San Marino"
+  }
+ },
+ "STP": {
+  "name": {
+   "respell": "SOW tə-MAY ... PRIN-si-pay",
+   "ipa": "/ˌsaʊ_təˈmeɪ...ˈprɪnsᵻpeɪ/",
+   "audio": "stp-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "São Tomé and Príncipe"
+  }
+ },
+ "SAU": {
+  "name": {
+   "respell": "SOW-dee ə-RAY-bee-ə",
+   "ipa": "/ˌsaʊdi_əˈreɪbiə/",
+   "audio": "sau-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Saudi Arabia"
+  },
+  "capital": {
+   "respell": "REE-yad",
+   "ipa": "/ˈriːæd/",
+   "audio": "sau-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Riyadh"
+  }
+ },
+ "GB-SCT": {
+  "name": {
+   "audio": "gb-sct-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Scotland"
+  },
+  "capital": {
+   "respell": "ED-in-bər-ə",
+   "ipa": "/ˈɛdɪnbərə/",
+   "audio": "gb-sct-capital.mp3",
+   "credit": "No machine-readable author provided. Tomhannen assumed (based on copyright claims)., Public domain, via Wikimedia Commons",
+   "text": "Edinburgh"
+  }
+ },
+ "SEN": {
+  "name": {
+   "ipa": "/ˌsɛnəˈɡɔːl/",
+   "audio": "sen-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Senegal"
+  },
+  "capital": {
+   "respell": "da(h)-KAR",
+   "ipa": "/dɑːˈkɑːr/",
+   "audio": "sen-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Dakar"
+  }
+ },
+ "SRB": {
+  "name": {
+   "respell": "SUR-bee-ə",
+   "ipa": "/ˈsɜːrbiə/",
+   "audio": "srb-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Serbia"
+  },
+  "capital": {
+   "respell": "bel-GRAYD",
+   "ipa": "/bɛlˈgreɪd/",
+   "audio": "srb-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Belgrade"
+  }
+ },
+ "SYC": {
+  "name": {
+   "ipa": "/seɪˈʃɛl(z)/",
+   "audio": "syc-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Seychelles"
+  },
+  "capital": {
+   "audio": "syc-capital.mp3",
+   "credit": "Commander Keane, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Victoria"
+  }
+ },
+ "SLE": {
+  "name": {
+   "ipa": "/siˌɛrə_liˈoʊn(i)/",
+   "audio": "sle-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Sierra Leone"
+  },
+  "capital": {
+   "audio": "sle-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Freetown"
+  }
+ },
+ "SGP": {
+  "name": {
+   "respell": "SING-(g)ə-por",
+   "ipa": "/ˈsɪŋ(g)əpɔːr/",
+   "audio": "sgp-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Singapore"
+  },
+  "capital": {
+   "respell": "SING-(g)ə-por",
+   "ipa": "/ˈsɪŋ(g)əpɔːr/",
+   "audio": "sgp-capital.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Singapore"
+  }
+ },
+ "SVK": {
+  "name": {
+   "ipa": "/sloʊˈvækiə/",
+   "audio": "svk-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Slovakia"
+  },
+  "capital": {
+   "respell": "BRAT-iss-LAH-və",
+   "ipa": "/ˌbrætɪˈslɑːvə/",
+   "audio": "svk-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Bratislava"
+  }
+ },
+ "SVN": {
+  "name": {
+   "respell": "sloh-VEE-nee-ə",
+   "ipa": "/sloʊˈviːniə/",
+   "audio": "svn-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Slovenia"
+  },
+  "capital": {
+   "respell": "lewb-LYAH-nə-, LUUB-lee-AH-nə",
+   "ipa": "/ˌljuːbˈljɑːnə/",
+   "audio": "svn-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Ljubljana"
+  }
+ },
+ "SLB": {
+  "name": {
+   "audio": "slb-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Solomon Islands"
+  },
+  "capital": {
+   "respell": "HON-nee-AH-rə",
+   "ipa": "/ˌhɒniˈɑːrə/",
+   "audio": "slb-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Honiara"
+  }
+ },
+ "SOM": {
+  "name": {
+   "respell": "sə-MAH-lee-ə-, soh",
+   "ipa": "/səˈmɑːliə/",
+   "audio": "som-name.mp3",
+   "credit": "Speaker: Simplificationalizer\nRecorder: Simplificationalizer, CC0, via Wikimedia Commons",
+   "text": "Somalia"
+  },
+  "capital": {
+   "ipa": "/ˌmɒ/",
+   "audio": "som-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Mogadishu"
+  }
+ },
+ "ZAF": {
+  "name": {
+   "audio": "zaf-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "South Africa"
+  },
+  "capital": {
+   "respell": "prih-TOR-ee-ə-, pree--",
+   "ipa": "/prɪˈtɔːriə/",
+   "audio": "zaf-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Pretoria"
+  }
+ },
+ "KOR": {
+  "name": {
+   "audio": "kor-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "South Korea"
+  },
+  "capital": {
+   "ipa": "/soʊl/",
+   "text": "Seoul"
+  }
+ },
+ "SSD": {
+  "name": {
+   "ipa": "/suːˈdɑːn/",
+   "audio": "ssd-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "South Sudan"
+  },
+  "capital": {
+   "ipa": "/ˈdʒuːbə/",
+   "text": "Juba"
+  }
+ },
+ "ESP": {
+  "name": {
+   "audio": "esp-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Spain"
+  },
+  "capital": {
+   "respell": "mə-DRID",
+   "ipa": "/məˈdrɪd/",
+   "audio": "esp-capital.mp3",
+   "credit": "Speaker: Zazollo\nRecorder: Zazollo, CC0, via Wikimedia Commons",
+   "text": "Madrid"
+  }
+ },
+ "LKA": {
+  "name": {
+   "ipa": "/sri_ˈlæŋkə/",
+   "audio": "lka-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Sri Lanka"
+  }
+ },
+ "SDN": {
+  "name": {
+   "respell": "soo-DAHN",
+   "ipa": "/suːˈdɑːn/",
+   "audio": "sdn-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Sudan"
+  },
+  "capital": {
+   "respell": "kar-TOOM",
+   "ipa": "/ka:r'tu:m/",
+   "audio": "sdn-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Khartoum"
+  }
+ },
+ "SUR": {
+  "name": {
+   "respell": "SOOR-in-A(H)M",
+   "ipa": "/ˈsʊərᵻnæm/",
+   "audio": "sur-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Suriname"
+  },
+  "capital": {
+   "respell": "PARR-ə-MARR-ib-oh",
+   "ipa": "/ˌpærəˈmærɪboʊ/",
+   "audio": "sur-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Paramaribo"
+  }
+ },
+ "SWE": {
+  "name": {
+   "audio": "swe-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Sweden"
+  },
+  "capital": {
+   "ipa": "/ˈstɒkhoʊ(l)m/",
+   "audio": "swe-capital.mp3",
+   "credit": "Speaker: Arlo Barnes\nRecorder: Arlo Barnes, CC0, via Wikimedia Commons",
+   "text": "Stockholm"
+  }
+ },
+ "CHE": {
+  "name": {
+   "audio": "che-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Switzerland"
+  },
+  "capital": {
+   "audio": "che-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Bern"
+  }
+ },
+ "SYR": {
+  "name": {
+   "audio": "syr-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Syria"
+  },
+  "capital": {
+   "respell": "də-MAS-kəs",
+   "ipa": "/dəˈmæskəs/",
+   "audio": "syr-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Damascus"
+  }
+ },
+ "TWN": {
+  "name": {
+   "audio": "twn-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Taiwan"
+  },
+  "capital": {
+   "ipa": "/ˌtaɪˈpeɪ/",
+   "audio": "twn-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Taipei"
+  }
+ },
+ "TJK": {
+  "name": {
+   "ipa": "/tɑːˈdʒiːkɪstɑːn/",
+   "audio": "tjk-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Tajikistan"
+  },
+  "capital": {
+   "respell": "D-YOO-SHAHM-BEH",
+   "audio": "tjk-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Dushanbe"
+  }
+ },
+ "TZA": {
+  "name": {
+   "respell": "TAN-zə-NEE-ə",
+   "ipa": "/ˌtænzəˈniːə/",
+   "audio": "tza-name.mp3",
+   "credit": "Speaker: Wodencafe\nRecorder: Wodencafe, CC0, via Wikimedia Commons",
+   "text": "Tanzania"
+  }
+ },
+ "THA": {
+  "name": {
+   "respell": "TY-land-, --lənd",
+   "ipa": "/ˈtaɪlænd/",
+   "audio": "tha-name.mp3",
+   "credit": "Speaker: Boredcookie\nRecorder: Boredcookie, CC0, via Wikimedia Commons",
+   "text": "Thailand"
+  },
+  "capital": {
+   "respell": "bang-KOK",
+   "ipa": "/bæŋ'kɒk/",
+   "audio": "tha-capital.mp3",
+   "credit": "Speaker: Arlo Barnes\nRecorder: Arlo Barnes, CC0, via Wikimedia Commons",
+   "text": "Bangkok"
+  }
+ },
+ "TLS": {
+  "name": {
+   "respell": "TEE-mor-LESS-tay",
+   "audio": "tls-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Timor-Leste"
+  },
+  "capital": {
+   "respell": "DIH-lee",
+   "audio": "tls-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Dili"
+  }
+ },
+ "TGO": {
+  "name": {
+   "respell": "TOH-goh",
+   "ipa": "/ˈtoʊɡoʊ/",
+   "audio": "tgo-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Togo"
+  },
+  "capital": {
+   "respell": "LOH-may",
+   "ipa": "/ˈloʊmeɪ/",
+   "audio": "tgo-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Lomé"
+  }
+ },
+ "TON": {
+  "name": {
+   "respell": "TONG-ə",
+   "ipa": "/ˈtɒŋə/",
+   "audio": "ton-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Tonga"
+  },
+  "capital": {
+   "respell": "NOO-koo-ə-LOH-fə",
+   "ipa": "/ˌnuːkuəˈloʊfə/",
+   "text": "Nukuʻalofa"
+  }
+ },
+ "TTO": {
+  "name": {
+   "respell": "TRIN-ih-dad ... tə-BAY-goh",
+   "ipa": "/ˈtrɪnᵻdæd...təˈbeɪɡoʊ/",
+   "audio": "tto-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Trinidad and Tobago"
+  },
+  "capital": {
+   "audio": "tto-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Port of Spain"
+  }
+ },
+ "TUN": {
+  "name": {
+   "ipa": "/tjuːˈnɪziə/",
+   "audio": "tun-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Tunisia"
+  },
+  "capital": {
+   "audio": "tun-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Tunis"
+  }
+ },
+ "TUR": {
+  "name": {
+   "audio": "tur-name.mp3",
+   "credit": "Commander Keane, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Turkey"
+  },
+  "capital": {
+   "respell": "ANG-kər-ə",
+   "ipa": "/ˈæŋkərə/",
+   "audio": "tur-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Ankara"
+  }
+ },
+ "TKM": {
+  "name": {
+   "respell": "turk-MEN-ih-stan",
+   "ipa": "/tɜːrkˈmɛnᵻstæn/",
+   "audio": "tkm-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Turkmenistan"
+  },
+  "capital": {
+   "ipa": "/ˌɑːʃgəˈbɑːt/",
+   "audio": "tkm-capital.mp3",
+   "credit": "Speaker: Eilidhmax\nRecorder: Eilidhmax, CC BY 4.0, via Wikimedia Commons",
+   "text": "Ashgabat"
+  }
+ },
+ "TUV": {
+  "name": {
+   "respell": "too-VAH-loo",
+   "ipa": "/tuːˈvɑːluː/",
+   "audio": "tuv-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Tuvalu"
+  },
+  "capital": {
+   "audio": "tuv-capital.mp3",
+   "credit": "Paul2520, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Funafuti"
+  }
+ },
+ "UGA": {
+  "name": {
+   "audio": "uga-name.mp3",
+   "credit": "Speaker: Kateregga1\nRecorder: Kateregga1, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Uganda"
+  },
+  "capital": {
+   "ipa": "/kæmˈpɑːlə/",
+   "audio": "uga-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Kampala"
+  }
+ },
+ "UKR": {
+  "name": {
+   "respell": "yoo-KRAYN",
+   "ipa": "/juːˈkreɪn/",
+   "audio": "ukr-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Ukraine"
+  },
+  "capital": {
+   "respell": "KEE'-yeev",
+   "audio": "ukr-capital.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Kyiv"
+  }
+ },
+ "ARE": {
+  "name": {
+   "audio": "are-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "United Arab Emirates"
+  },
+  "capital": {
+   "ipa": "/ˌæbuːˈdæbi/",
+   "audio": "are-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Abu Dhabi"
+  }
+ },
+ "GBR": {
+  "name": {
+   "audio": "gbr-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "United Kingdom"
+  },
+  "capital": {
+   "respell": "LUN-dən",
+   "ipa": "/ˈlʌndən/",
+   "audio": "gbr-capital.mp3",
+   "credit": "The Voice of Hassocks, Public domain, via Wikimedia Commons",
+   "text": "London"
+  }
+ },
+ "USA": {
+  "name": {
+   "audio": "usa-name.mp3",
+   "credit": "Speaker: Soundguys\nRecorder: Soundguys, CC0, via Wikimedia Commons",
+   "text": "United States"
+  }
+ },
+ "VIR": {
+  "name": {
+   "audio": "vir-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "United States Virgin Islands"
+  },
+  "capital": {
+   "respell": "SHAR-lət ə-MAH-lee(-ə)",
+   "ipa": "/'ʃɑrlət_əˈmɑːli(ə)/",
+   "audio": "vir-capital.mp3",
+   "credit": "Speaker: Eilidhmax\nRecorder: Eilidhmax, CC BY 4.0, via Wikimedia Commons",
+   "text": "Charlotte Amalie"
+  }
+ },
+ "URY": {
+  "name": {
+   "respell": "YOOR-ə-gwy",
+   "ipa": "/ˈjʊərəɡwaɪ/",
+   "audio": "ury-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Uruguay"
+  },
+  "capital": {
+   "ipa": "/ˌmɒntɪvɪˈdeɪoʊ/",
+   "audio": "ury-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Montevideo"
+  }
+ },
+ "UZB": {
+  "name": {
+   "ipa": "/ʊzˌbɛkᵻˈstɑːn/",
+   "audio": "uzb-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Uzbekistan"
+  },
+  "capital": {
+   "ipa": "/tæʃˈkɛnt/",
+   "audio": "uzb-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Tashkent"
+  }
+ },
+ "VUT": {
+  "name": {
+   "respell": "VAH-noo-AH-too",
+   "ipa": "/ˌvɑːnuˈɑːtuː/",
+   "audio": "vut-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Vanuatu"
+  },
+  "capital": {
+   "respell": "VEE-lə",
+   "ipa": "/ˈviːlə/",
+   "text": "Port Vila"
+  }
+ },
+ "VAT": {
+  "name": {
+   "ipa": "/ˈvætɪkən_ˈsɪti/",
+   "audio": "vat-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Vatican City"
+  },
+  "capital": {
+   "ipa": "/ˈvætɪkən_ˈsɪti/",
+   "audio": "vat-capital.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Vatican City"
+  }
+ },
+ "VEN": {
+  "name": {
+   "respell": "VEN-ə-ZWAY-lə",
+   "ipa": "/ˌvɛnəˈzweɪlə/",
+   "audio": "ven-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Venezuela"
+  },
+  "capital": {
+   "respell": "kə-RA(H)K-əs",
+   "ipa": "/kəˈɹækəs/",
+   "audio": "ven-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Caracas"
+  }
+ },
+ "VNM": {
+  "name": {
+   "audio": "vnm-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Vietnam"
+  },
+  "capital": {
+   "respell": "ha-NOY",
+   "ipa": "/hæˈnɔɪ/",
+   "audio": "vnm-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Hanoi"
+  }
+ },
+ "GB-WLS": {
+  "name": {
+   "audio": "gb-wls-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Wales"
+  },
+  "capital": {
+   "ipa": "/ˈkɑːrdᵻf/",
+   "audio": "gb-wls-capital.mp3",
+   "credit": "No machine-readable author provided. Wobble assumed (based on copyright claims)., Public domain, via Wikimedia Commons",
+   "text": "Cardiff"
+  }
+ },
+ "ESH": {
+  "name": {
+   "audio": "esh-name.mp3",
+   "credit": "EncycloPetey, CC BY-SA 3.0, via Wikimedia Commons",
+   "text": "Western Sahara"
+  }
+ },
+ "YEM": {
+  "name": {
+   "ipa": "/ˈjɛmən/",
+   "respell": "YEH-mehn",
+   "audio": "yem-name.mp3",
+   "credit": "Voice of America Pronunciation Guide (public domain)",
+   "text": "Yemen"
+  },
+  "capital": {
+   "respell": "sə-NAH",
+   "ipa": "/səˈnɑː/",
+   "audio": "yem-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Sanaa"
+  }
+ },
+ "ZMB": {
+  "name": {
+   "ipa": "/ˈzæmbiə/",
+   "audio": "zmb-name.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Zambia"
+  },
+  "capital": {
+   "respell": "loo-SAH-kə",
+   "ipa": "/luːˈsɑːkə/",
+   "audio": "zmb-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Lusaka"
+  }
+ },
+ "ZWE": {
+  "name": {
+   "ipa": "/zɪmˈbɑːbweɪ/",
+   "audio": "zwe-name.mp3",
+   "credit": "Speaker: Simplificationalizer\nRecorder: Simplificationalizer, CC0, via Wikimedia Commons",
+   "text": "Zimbabwe"
+  },
+  "capital": {
+   "respell": "hə-RAR-eh",
+   "ipa": "/həˈrɑrɛ/",
+   "audio": "zwe-capital.mp3",
+   "credit": "Speaker: Vealhurl\nRecorder: Vealhurl, CC BY-SA 4.0, via Wikimedia Commons",
+   "text": "Harare"
+  }
+ }
+}

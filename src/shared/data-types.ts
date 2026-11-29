@@ -86,6 +86,8 @@ export interface Country {
   hooks: Partial<Record<Fact, Hook[]>>;
   ug?: { name: string; guid?: string }; // Ultimate Geography note, for Anki import
   pron?: { name?: Pron; capital?: Pron };
+  /** CIA World Factbook background (final 2026 edition) and independence date. */
+  history?: { paragraphs: string[]; independence?: string };
   facts?: {
     highest?: { name: string; m: number };
     lowest?: { name: string; m: number }; // only land below sea level
