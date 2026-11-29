@@ -70,5 +70,7 @@ export function pickPopulation(rows: Row[], qid: string): { value: number; year?
 
 export function pickAreaKm2(rows: Row[], qid: string): number | undefined {
   const r = best(forEntity(rows, qid))[0];
-  return r ? Math.round(Number(r.m2) / 1e6) : undefined;
+  if (!r) return undefined;
+  const km2 = Number(r.m2) / 1e6;
+  return km2 < 10 ? Math.round(km2 * 100) / 100 : Math.round(km2); // Vatican City is 0.49 km²
 }

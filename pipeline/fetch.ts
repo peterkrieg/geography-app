@@ -96,6 +96,11 @@ if (want("facts")) {
     SERVICE wikibase:label { bd:serviceParam wikibase:language "en" } }`);
   const flat = rows.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v.type === "uri" ? qid(v.value) : v.value])));
   await write(`${RAW}/facts.json`, JSON.stringify(flat, null, 1));
+  // US states, for "about the size of Colorado" comparisons. Area is unit-normalised (m²).
+  const states = await sparql(`SELECT ?sLabel (MAX(?a) AS ?area) (SAMPLE(?p) AS ?pop) WHERE { ?s wdt:P31 wd:Q35657 .
+    ?s p:P2046/psn:P2046/wikibase:quantityAmount ?a . ?s p:P1082 ?ps . ?ps ps:P1082 ?p ; wikibase:rank wikibase:PreferredRank .
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "en" } } GROUP BY ?s ?sLabel`);
+  await write(`${RAW}/us-states.json`, JSON.stringify(states.map((r) => ({ name: r.sLabel!.value, km2: Math.round(Number(r.area!.value) / 1e6), pop: Number(r.pop!.value) })), null, 1));
   console.log(`  ${flat.length} rows`);
 }
 

@@ -476,6 +476,36 @@ if (await exists(`${RAW}/glottolog/languages.csv`)) {
     }
   }
 }
+// "About the size of Colorado": compare with US states, or familiar small places below that.
+const usStates: { name: string; km2: number; pop: number }[] = (await exists(`${RAW}/us-states.json`)) ? await readJson(`${RAW}/us-states.json`) : [];
+// US cities (GeoNames), for populations smaller than any state: "about as many people as Boise".
+const usCities = (await readText(`${RAW}/cities15000.txt`)).split("\n").map((l) => l.split("\t"))
+  .filter((f) => f[8] === "US" && f[7] !== "PPLX" && Number(f[14]) >= 100_000).map((f) => ({ name: f[1]!, v: Number(f[14]) })); // only cities people have heard of
+const SMALL_AREAS = [{ name: "Washington, D.C.", km2: 177 }, { name: "Manhattan", km2: 59 }, { name: "Central Park", km2: 3.41 }];
+const times = (r: number) => (r >= 1.75 ? `${r < 10 ? (Math.round(r * 2) / 2).toString() : Math.round(r).toLocaleString()}×` : "");
+function compareTo(value: number, refs: { name: string; v: number }[], big: string, small: { name: string; v: number }[]): { ref: string; ratio: number } | undefined {
+  if (!refs.length || !value) return;
+  const close = [...refs].sort((a, b) => Math.abs(Math.log(value / a.v)) - Math.abs(Math.log(value / b.v)))[0]!;
+  if (Math.abs(Math.log(value / close.v)) <= Math.log(1.25)) return { ref: close.name, ratio: 1 };
+  const max = Math.max(...refs.map((r) => r.v)), min = Math.min(...refs.map((r) => r.v));
+  if (value > max) { const ref = refs.find((r) => r.name === big)!; return { ref: ref.name, ratio: value / ref.v }; }
+  if (value < min) {
+    if (!small.length) return;
+    const near = [...small].sort((a, b) => Math.abs(Math.log(value / a.v)) - Math.abs(Math.log(value / b.v)))[0]!;
+    if (Math.abs(Math.log(value / near.v)) > Math.log(3) && near.v > 1000) return; // nothing familiar nearby: say nothing
+    return { ref: near.name, ratio: value / near.v };
+  }
+  // In range but not close to any one state: say "between", rounded to the nearest familiar multiple.
+  const below = refs.filter((r) => r.v < value).sort((a, b) => b.v - a.v)[0]!;
+  return { ref: below.name, ratio: value / below.v };
+}
+const describe = (cmp: { ref: string; ratio: number } | undefined, what: "size" | "people") =>
+  !cmp ? undefined
+  : cmp.ratio < 0.6 ? (what === "size" ? `About ${Math.max(1, Math.round(100 * cmp.ratio))}% the size of ${cmp.ref}` : undefined)
+  : times(cmp.ratio) ? (what === "size" ? `About ${times(cmp.ratio)} the size of ${cmp.ref}` : `About ${times(cmp.ratio)} as many people as ${cmp.ref}`)
+  : cmp.ratio >= 1.25 ? (what === "size" ? `A bit bigger than ${cmp.ref}` : `A few more people than ${cmp.ref}`)
+  : what === "size" ? `About the size of ${cmp.ref}` : `About as many people as ${cmp.ref}`;
+
 const factRows = (await exists(`${RAW}/facts.json`)) ? await readJson<any[]>(`${RAW}/facts.json`) : [];
 for (const c of countries) {
   const rows = factRows.filter((r) => r.c === c.qid);
@@ -494,6 +524,8 @@ for (const c of countries) {
   const anthem = rows.find((r) => r.anthemLabel && !/^Q\d+$/.test(r.anthemLabel))?.anthemLabel;
   if (anthem) facts.anthem = anthem;
   if (rows.some((r) => r.ll === "true")) facts.landlocked = true;
+  if (c.areaKm2 && c.id !== "USA") facts.sizeLike = describe(compareTo(c.areaKm2, usStates.map((x) => ({ name: x.name, v: x.km2 })), "Texas", SMALL_AREAS.map((x) => ({ name: x.name, v: x.km2 }))), "size");
+  if (c.population?.value && c.id !== "USA") facts.peopleLike = describe(compareTo(c.population.value, usStates.map((x) => ({ name: x.name, v: x.pop })), "California", usCities), "people");
   const nl = c.iso2 ? nativeLangs.get(c.iso2) : undefined;
   if (nl) facts.nativeLanguages = nl;
   const lines = crosses(c.map.units.map((u) => featById.get(u)).filter(Boolean) as any[]);

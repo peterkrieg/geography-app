@@ -96,6 +96,8 @@ export interface Country {
     landlocked?: boolean;
     crosses?: string[]; // Equator, Tropic of Cancer, Prime Meridian…
     nativeLanguages?: { total: number; endangered: number }; // living languages native here (Glottolog)
+    sizeLike?: string; // "About the size of Colorado"
+    peopleLike?: string; // "About as many people as Ohio"
   };
 }
 
