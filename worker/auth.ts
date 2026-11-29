@@ -2,7 +2,9 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { drizzle } from "drizzle-orm/d1";
 import * as schema from "./db/schema";
-import { hashPassword, verifyPassword } from "./lib/password";
+import { createAuthMiddleware } from "better-auth/api";
+import { and, eq } from "drizzle-orm";
+import { hashPassword, isLegacyHash, verifyPassword } from "./lib/password";
 
 export function createAuth(env: Env) {
   const db = drizzle(env.DB, { schema });
@@ -28,6 +30,20 @@ export function createAuth(env: Env) {
       window: 60,
       max: 100,
       customRules: { "/sign-in/email": { window: 60, max: 8 }, "/sign-up/email": { window: 3600, max: 10 } },
+    },
+    hooks: {
+      // Upgrade old PBKDF2 hashes to scrypt on a successful password sign-in (the only time we have the password).
+      after: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== "/sign-in/email") return;
+        const userId = ctx.context.newSession?.user.id;
+        const password = (ctx.body as { password?: string } | undefined)?.password;
+        if (!userId || !password) return;
+        const where = and(eq(schema.account.userId, userId), eq(schema.account.providerId, "credential"));
+        const [acct] = await db.select({ password: schema.account.password }).from(schema.account).where(where).limit(1);
+        if (isLegacyHash(acct?.password)) {
+          await db.update(schema.account).set({ password: await hashPassword(password), updatedAt: new Date() }).where(where);
+        }
+      }),
     },
     advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] } },
     trustedOrigins: [env.BETTER_AUTH_URL, "http://localhost:5173"],
