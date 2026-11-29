@@ -22,7 +22,7 @@ interface Item {
   fromReview?: string;
 }
 
-interface Done { id: string; item: Item; rating: Rating; correct: boolean; name: string }
+interface Done { kind: "review" | "retire"; id: string; item: Item; rating: Rating; correct: boolean; name: string }
 
 /** Due cards first, with a new card mixed in every few reviews. */
 function buildSession(q: QueueResponse): Item[] {
@@ -103,7 +103,7 @@ export function Study() {
         correct: outcome.correct,
       };
       enqueue(review);
-      setHistory((h) => [...h.slice(-49), { id: review.id, item: current, rating, correct: !!outcome.correct, name: catalog?.byId.get(current.entityId)?.name ?? current.entityId }]);
+      setHistory((h) => [...h.slice(-49), { kind: "review", id: review.id, item: current, rating, correct: !!outcome.correct, name: catalog?.byId.get(current.entityId)?.name ?? current.entityId }]);
       setUndoMsg(null);
       setStats((s) => ({ done: s.done + 1, correct: s.correct + (outcome.correct ? 1 : 0), again: s.again + (rating === 1 ? 1 : 0) }));
       lastEntity.current = current.entityId;
@@ -127,19 +127,39 @@ export function Study() {
     [current, outcome, items, pickNext, qc, catalog],
   );
 
+  /** "I know this": retire the card so it never comes up again (undoable, and restorable in Settings). */
+  const retire = useCallback(() => {
+    if (!current || !items) return;
+    const name = catalog?.byId.get(current.entityId)?.name ?? current.entityId;
+    setHistory((h) => [...h.slice(-49), { kind: "retire", id: crypto.randomUUID(), item: current, rating: 4, correct: true, name }]);
+    setUndoMsg(`Retired ${name} · ${CARD_TYPE_INFO[current.type].label}. Bring it back any time in Settings.`);
+    lastEntity.current = current.entityId;
+    const remaining = items.filter((x) => x.key !== current.key);
+    setItems(remaining);
+    pickNext(remaining);
+    void api("/cards/suspend", { method: "POST", json: { key: current.key, suspended: true } })
+      .catch((e) => setUndoMsg(`Couldn't retire ${name}: ${e instanceof Error ? e.message : e}`))
+      .finally(() => qc.invalidateQueries({ queryKey: ["cards"] }));
+  }, [current, items, catalog, pickNext, qc]);
+
   /** Take back the last grade and show that card again. */
   const undo = useCallback(async () => {
     const last = history.at(-1);
     if (!last) return;
     setHistory((h) => h.slice(0, -1));
     undone.current.add(last.id);
-    setStats((s) => ({ done: s.done - 1, correct: s.correct - (last.correct ? 1 : 0), again: s.again - (last.rating === 1 ? 1 : 0) }));
+    if (last.kind === "review") setStats((s) => ({ done: s.done - 1, correct: s.correct - (last.correct ? 1 : 0), again: s.again - (last.rating === 1 ? 1 : 0) }));
     setItems((list) => [last.item, ...(list ?? []).filter((x) => x.fromReview !== last.id)]);
     setCurrent(last.item);
     setOutcome(null);
     try {
-      await undoReview(last.id);
-      setUndoMsg(`Undid ${last.name} · ${CARD_TYPE_INFO[last.item.type].label} (${RATING_LABEL[last.rating]})`);
+      if (last.kind === "retire") {
+        await api("/cards/suspend", { method: "POST", json: { key: last.item.key, suspended: false } });
+        setUndoMsg(`${last.name} · ${CARD_TYPE_INFO[last.item.type].label} is back`);
+      } else {
+        await undoReview(last.id);
+        setUndoMsg(`Undid ${last.name} · ${CARD_TYPE_INFO[last.item.type].label} (${RATING_LABEL[last.rating]})`);
+      }
     } catch (e) {
       setUndoMsg(`Couldn't undo on the server: ${e instanceof Error ? e.message : e}`);
     }
@@ -165,7 +185,7 @@ export function Study() {
       {undoMsg && <span>{undoMsg}</span>}
       {history.length > 0 && (
         <button className="btn btn-ghost px-2 py-1 text-xs" onClick={() => void undo()} title="Undo last review">
-          ↶ Undo {history.at(-1)!.name} ({RATING_LABEL[history.at(-1)!.rating]}) <span className="kbd">{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘Z" : "Ctrl+Z"}</span>
+          ↶ Undo {history.at(-1)!.kind === "retire" ? "retiring " : ""}{history.at(-1)!.name}{history.at(-1)!.kind === "review" ? ` (${RATING_LABEL[history.at(-1)!.rating]})` : ""} <span className="kbd">{/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘Z" : "Ctrl+Z"}</span>
         </button>
       )}
     </div>
@@ -252,6 +272,9 @@ export function Study() {
           <button className="btn btn-ghost text-slate-500" onClick={() => skip("reveal")} title="Reveal the answer and grade yourself, like Anki">
             Show answer
           </button>
+          <button className="btn btn-ghost text-slate-500" onClick={retire} title="Too easy: never show this card again (undo with ⌘Z, or bring it back in Settings)">
+            I know this ✓
+          </button>
         </div>
       )}
 
@@ -263,6 +286,11 @@ export function Study() {
               : outcome.correct ? (outcome.nearMiss ? "Correct (typo accepted)" : "Correct") : outcome.partial ? "Partly right" : "Not quite"}
           </div>
           <GradeButtons suggested={suggested} onGrade={grade} />
+          <div className="-mt-2 text-center">
+            <button className="btn btn-ghost px-2 py-1 text-xs text-slate-500" onClick={retire} title="Never show this card again (undo with ⌘Z, or bring it back in Settings)">
+              Too easy? Retire this card ✓
+            </button>
+          </div>
           <div className="card space-y-4 p-4 sm:p-6">
             <HookPanel country={country} fact={CARD_TYPE_INFO[current.type].fact} prompt={!!struggling} />
             <details className="group">

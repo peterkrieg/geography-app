@@ -1,10 +1,45 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, type Settings as S } from "../lib/api";
+import { api, type CardRow, type Settings as S } from "../lib/api";
+import { Flag } from "../components/Flag";
 import { useCatalog } from "../lib/data";
 import { CARD_TYPES, CARD_TYPE_INFO, hasCard, type CardType } from "../shared/cards";
 import { parseAnki, replayAnki, type AnkiParseResult } from "../lib/anki";
 import { signOut } from "../lib/auth";
+
+/** Cards retired with "I know this", with a way to bring each back. */
+function RetiredCards() {
+  const qc = useQueryClient();
+  const { data: catalog } = useCatalog();
+  const cards = useQuery({ queryKey: ["cards"], queryFn: () => api<{ cards: CardRow[] }>("/cards") });
+  const restore = useMutation({
+    mutationFn: (key: string) => api("/cards/suspend", { method: "POST", json: { key, suspended: false } }),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["cards"] }); qc.invalidateQueries({ queryKey: ["queue"] }); },
+  });
+  const retired = (cards.data?.cards ?? []).filter((c) => c.suspended);
+  if (!catalog || !retired.length) return null;
+  return (
+    <section className="card space-y-3 p-6">
+      <h2 className="text-lg font-semibold">Retired cards <span className="text-sm font-normal text-slate-500">({retired.length})</span></h2>
+      <p className="text-sm text-slate-500">Cards you marked "I know this". They never come up for review.</p>
+      <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+        {retired.map((r) => {
+          const c = catalog.byId.get(r.entity_id);
+          if (!c) return null;
+          const key = `${r.entity_id}:${r.card_type}`;
+          return (
+            <li key={key} className="flex items-center gap-3 py-1.5 text-sm">
+              <Flag country={c} height={16} />
+              <span className="flex-1 truncate">{c.name}</span>
+              <span className="text-xs text-slate-500">{CARD_TYPE_INFO[r.card_type].label}</span>
+              <button className="btn btn-ghost px-2 py-1 text-xs" disabled={restore.isPending} onClick={() => restore.mutate(key)}>Bring back</button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
 
 const PACK_INFO: Record<string, { label: string; desc: string }> = {
   core: { label: "Countries", desc: "193 UN members plus Vatican City, Palestine, Taiwan and Kosovo" },
@@ -81,6 +116,8 @@ export function Settings({ email }: { email?: string }) {
           {save.isPending ? "Saving…" : dirty ? "Save settings" : "Saved"}
         </button>
       </section>
+
+      <RetiredCards />
 
       <AnkiImport retention={draft.retention} />
 
@@ -170,7 +207,7 @@ function AnkiImport({ retention }: { retention: number }) {
           </label>
           <label className="flex items-start gap-2">
             <input type="checkbox" className="mt-1" checked={keepSuspensions} onChange={(e) => setKeepSuspensions(e.target.checked)} />
-            <span>Keep my Anki suspensions ({suspended} cards). Leave unticked to bring them back. Most were hard in Anki because you couldn't zoom.</span>
+            <span>Keep all my Anki suspensions ({suspended} cards). Leave unticked to bring back the ones you suspended because they were hard (you couldn't zoom in Anki). Cards you suspended right after rating them Easy stay retired either way.</span>
           </label>
           <button className="btn btn-primary" disabled={!!busy} onClick={run}>Import</button>
           <p className="text-xs text-slate-500">Importing again is safe: cards keep whichever version was reviewed most recently.</p>

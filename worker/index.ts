@@ -200,6 +200,31 @@ app.post("/reviews/undo", async (c) => {
   return c.json({ ok: true });
 });
 
+/** Retire a card you obviously know (it never comes up again), or bring it back. */
+app.post("/cards/suspend", async (c) => {
+  const userId = c.get("userId");
+  const { key, suspended } = await c.req.json<{ key: string; suspended: boolean }>();
+  const { entityId, type } = parseKey(key);
+  if (!byId.has(entityId) || !(CARD_TYPES as readonly string[]).includes(type)) return c.json({ error: "bad request" }, 400);
+  const db = c.env.DB;
+  const now = Date.now();
+  if (suspended) {
+    // A never-seen card gets a placeholder row so it also stops appearing as new.
+    const card = (await getScheduler(0.9)).newCard({ now: new Date(now) }) as FsrsCard;
+    await db.prepare(
+      `INSERT INTO card_state (user_id, entity_id, card_type, due, state, reps, lapses, stability, fsrs, suspended, updated_at)
+       VALUES (?, ?, ?, ?, 0, 0, 0, 0, ?, 1, ?)
+       ON CONFLICT(user_id, entity_id, card_type) DO UPDATE SET suspended = 1`,
+    ).bind(userId, entityId, type, now, JSON.stringify(card), now).run();
+  } else {
+    await db.batch([
+      db.prepare("DELETE FROM card_state WHERE user_id = ? AND entity_id = ? AND card_type = ? AND reps = 0").bind(userId, entityId, type),
+      db.prepare("UPDATE card_state SET suspended = 0 WHERE user_id = ? AND entity_id = ? AND card_type = ?").bind(userId, entityId, type),
+    ]);
+  }
+  return c.json({ ok: true });
+});
+
 // ------------------------------------------------------------------ progress + stats
 app.get("/cards", async (c) => {
   const rows = await c.env.DB.prepare(

@@ -200,7 +200,9 @@ export async function replayAnki(parsed: AnkiParseResult, retention: number, kee
       card = scheduler.review({ card, grade: r.ease as 1 | 2 | 3 | 4, now: at }).card;
       logs.push({ id: `anki-${r.id}-${c.type}`, e: c.entityId, t: c.type, r: r.ease, p: prev, at: r.id, ms: r.time || null });
     }
-    cards.push({ e: c.entityId, t: c.type, f: card, s: keepSuspensions && c.suspended, u: c.reviews.at(-1)!.id });
+    // A card suspended right after an "Easy" was suspended for being too easy: keep it retired either way.
+    const tooEasy = c.suspended && c.reviews.at(-1)!.ease === 4;
+    cards.push({ e: c.entityId, t: c.type, f: card, s: (keepSuspensions && c.suspended) || tooEasy, u: c.reviews.at(-1)!.id });
   }
   return { cards, logs };
 }
