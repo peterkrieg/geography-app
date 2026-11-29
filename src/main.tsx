@@ -11,6 +11,7 @@ import { Explore } from "./pages/Explore";
 import { Settings } from "./pages/Settings";
 import { AuthPage } from "./pages/Auth";
 import { WorldMap } from "./components/WorldMap";
+import { UpdatePrompt } from "./components/UpdatePrompt";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } } });
 
@@ -32,6 +33,7 @@ function App() {
         <Route path="/signup" element={signedIn ? <Navigate to="/" replace /> : <AuthPage mode="signup" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <UpdatePrompt />
     </div>
   );
 }
@@ -40,7 +42,7 @@ function Header({ signedIn }: { signedIn: boolean }) {
   const link = ({ isActive }: { isActive: boolean }) =>
     `rounded-lg px-3 py-1.5 text-sm font-medium ${isActive ? "bg-slate-200 text-slate-900 dark:bg-slate-800 dark:text-white" : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"}`;
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
+    <header className="sticky top-0 z-30 border-b pt-[env(safe-area-inset-top)] border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:px-4">
         <Link to="/" className="mr-2 flex items-center gap-2 font-bold">
           <img src="/favicon.svg" alt="" className="h-7 w-7" /> <span className="hidden sm:inline">Geo</span>

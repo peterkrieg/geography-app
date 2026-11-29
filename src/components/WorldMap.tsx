@@ -35,6 +35,8 @@ interface Props {
   focusKey?: string;
   /** Extra context around the focus, as a multiple of its size. */
   focusPad?: number;
+  /** Animate focus changes (false = jump straight there; used while studying). */
+  animateFocus?: boolean;
   showTitles?: boolean;
   interactive?: boolean;
   className?: string;
@@ -47,7 +49,7 @@ const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("
 const dur = (ms: number) => (reducedMotion() ? 0 : ms);
 
 export function WorldMap({
-  world, unitClass, markers = [], pins = [], onUnitClick, onMarkerClick, focusUnits, focusKey, focusPad = 1.2,
+  world, unitClass, markers = [], pins = [], onUnitClick, onMarkerClick, focusUnits, focusKey, focusPad = 1.2, animateFocus = true,
   showTitles, interactive = true, className = "",
 }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -136,7 +138,7 @@ export function WorldMap({
         t = zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-cx, -cy);
       }
     }
-    select(svg).transition().duration(dur(750)).call(z.transform as never, t);
+    select(svg).transition().duration(animateFocus ? dur(750) : 0).call(z.transform as never, t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey]);
 
@@ -223,7 +225,7 @@ export function WorldMap({
         </g>
       </svg>
       {interactive && (
-        <div className="pointer-events-none absolute bottom-2 left-2 rounded-md bg-white/80 px-2 py-0.5 text-[11px] text-slate-500 dark:bg-slate-900/80 dark:text-slate-400">
+        <div className="pointer-events-none absolute bottom-2 left-2 hidden rounded-md sm:block bg-white/80 px-2 py-0.5 text-[11px] text-slate-500 dark:bg-slate-900/80 dark:text-slate-400">
           Scroll or pinch to zoom · drag to pan
         </div>
       )}

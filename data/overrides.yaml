@@ -52,7 +52,7 @@ entities:
     capital: { answers: [Oslo] }
     languages: { official: [no=Norwegian], note: "Two written forms, Bokmål and Nynorsk. Sámi is official in some municipalities." }
   GNQ:
-    capital: { answers: [Ciudad de la Paz, Malabo], note: "Malabo was the long-time capital; the government has been relocating to the purpose-built Ciudad de la Paz on the mainland. Both accepted." }
+    capital: { answers: [Ciudad de la Paz, Malabo], note: "Ciudad de la Paz, a purpose-built city on the mainland, officially replaced Malabo as the capital in January 2026. Malabo is still accepted because many sources still list it." }
   NLD:
     iso2: NL
     capital: { answers: [Amsterdam], note: "Amsterdam is the constitutional capital; the government, parliament and king work in The Hague." }

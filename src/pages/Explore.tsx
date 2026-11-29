@@ -78,7 +78,7 @@ export function Explore({ signedIn }: { signedIn: boolean }) {
             return s >= 21 ? "learned-3" : s >= 3 ? "learned-2" : s > 0 ? "learned-1" : undefined;
           }}
         />
-        <aside className="card max-h-[80vh] overflow-y-auto p-5">
+        <aside className="card p-5 lg:max-h-[80vh] lg:overflow-y-auto">
           {selected ? (
             <CountryFacts country={selected} catalog={catalog} onSelect={select} signedIn={signedIn} />
           ) : (

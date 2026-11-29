@@ -6,5 +6,5 @@
     "types": ["node"],
     "tsBuildInfoFile": "./node_modules/.tmp/node.tsbuildinfo"
   },
-  "include": ["pipeline", "vite.config.ts", "drizzle.config.ts", "src/shared"]
+  "include": ["pipeline", "vite.config.ts", "drizzle.config.ts", "pwa-assets.config.ts", "src/shared"]
 }

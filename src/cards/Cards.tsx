@@ -77,17 +77,13 @@ function LocateCard({ country: c, catalog, world, pool, revealed, onAnswer }: Ca
     onAnswer({ correct: p.correct, answer: p.name, durationMs: elapsed() });
   };
   const wrongEntity = picked && !picked.correct ? (picked.entity ? catalog.byId.get(picked.entity) : undefined) : undefined;
-  const focus = revealed ? [...c.map.units, ...(picked?.unit && !picked.correct ? [picked.unit] : []), ...(wrongEntity?.map.units ?? [])] : [];
 
   return (
     <div>
       <Prompt kicker="Where is" sub={kindNote(c, catalog.byId)}>{c.name}</Prompt>
       <WorldMap
         world={world}
-        className="aspect-[96/50] w-full"
-        focusUnits={focus}
-        focusKey={`${c.id}-${revealed}`}
-        focusPad={picked?.correct ? 2.5 : 0.4}
+        className="aspect-[96/50] max-h-[68vh] w-full"
         onUnitClick={revealed ? undefined : (p) => answer({ unit: p.u, entity: p.e ?? p.o, name: p.n, correct: isUnitOf(c, p) })}
         onMarkerClick={revealed ? undefined : (id) => answer({ entity: id, name: catalog.byId.get(id)?.name ?? id, correct: id === c.id })}
         unitClass={(p) => {
@@ -131,10 +127,11 @@ function IdentifyCard({ country: c, catalog, world, pool, revealed, onAnswer }: 
       <Prompt kicker="Name this" sub={revealed ? undefined : "Type the highlighted country or territory"}>{revealed ? c.name : "?"}</Prompt>
       <WorldMap
         world={world}
-        className="aspect-[96/50] w-full"
+        className="aspect-[96/50] max-h-[68vh] w-full"
         focusUnits={[...c.map.units, ...(said?.other ? said.other.map.units : [])]}
         focusKey={`${c.id}-${said?.other?.id ?? ""}`}
         focusPad={said?.other ? 0.4 : 1.6}
+        animateFocus={false}
         unitClass={(p) => (isUnitOf(c, p) ? (revealed && said?.correct ? "good" : "target") : said?.other && p.e === said.other.id ? "bad" : undefined)}
         markers={[
           ...(c.map.tiny ? [{ id: c.id, coord: c.map.label, className: revealed && said?.correct ? "good" : "target" }] : []),
@@ -179,10 +176,11 @@ function CapitalCard({ country: c, catalog, world, revealed, onAnswer }: CardPro
       </Prompt>
       <WorldMap
         world={world}
-        className="aspect-[96/50] w-full"
+        className="aspect-[96/50] max-h-[68vh] w-full"
         focusUnits={c.map.units}
         focusKey={c.id}
         focusPad={0.6}
+        animateFocus={false}
         unitClass={(p) => (isUnitOf(c, p) ? "target" : undefined)}
         markers={c.map.tiny ? [{ id: c.id, coord: c.map.label, className: "target" }] : []}
         pins={revealed && cap.coord ? [{ coord: cap.coord, label: cap.answers[0], kind: "capital" }] : []}

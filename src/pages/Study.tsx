@@ -212,12 +212,10 @@ export function Study() {
       {undoMsg}
     </div>
   ) : null;
-  const shortcuts = (revealed: boolean) => (
-    <p className="mt-6 hidden text-center text-[11px] text-slate-400 sm:block dark:text-slate-500">
-      {revealed ? <>↵ accept suggested grade · 1–4 pick a grade</> : <>Esc I don't know</>}
-      {history.length > 0 && <> · {mod}Z undo last</>}
-    </p>
-  );
+  const shortcuts = (revealed: boolean) => {
+    const parts = [revealed && "↵ accept suggested grade · 1–4 pick a grade", history.length > 0 && `${mod}Z undo last review`].filter(Boolean);
+    return parts.length ? <p className="mt-6 hidden text-center text-[11px] text-slate-400 sm:block dark:text-slate-500">{parts.join(" · ")}</p> : null;
+  };
 
   // If everything left is waiting on a learning step, re-render when the first one is ready.
   useEffect(() => {
@@ -263,7 +261,7 @@ export function Study() {
   const struggling = (current.fsrs?.lapses ?? 0) >= 3 && outcome && !outcome.correct && outcome.skipped !== "reveal";
 
   return (
-    <div className="mx-auto max-w-3xl px-3 pt-3 pb-24 sm:px-4">
+    <div className="mx-auto max-w-3xl px-3 pt-3 pb-24 sm:px-4 lg:max-w-5xl">
       <div className="mb-3 flex items-center justify-between text-sm">
         <Link to="/" className="btn btn-ghost px-2 py-1">✕ End</Link>
         <div className="flex items-center gap-3 tabular-nums">
