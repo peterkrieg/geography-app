@@ -5,10 +5,15 @@ import { Flag } from "./Flag";
 import { HookPanel } from "./HookPanel";
 import { isCapitalCity } from "../lib/cities";
 import { LanguageList } from "./LanguageList";
+import { Say } from "./Say";
+import { FunFacts } from "./FunFacts";
+import { WorldMap } from "./WorldMap";
+import { useWorld } from "../lib/data";
+import { countryPins } from "../lib/cities";
 
 /** Everything we know about one country. Used in Explore and after answering a card. */
 export function CountryFacts({
-  country: c, catalog, onSelect, facts = ["location", "capital", "flag", "languages"], signedIn, compact,
+  country: c, catalog, onSelect, facts = ["location", "capital", "flag", "languages"], signedIn, compact, showMap,
 }: {
   country: Country;
   catalog: Catalog;
@@ -16,7 +21,10 @@ export function CountryFacts({
   facts?: Fact[];
   signedIn?: boolean;
   compact?: boolean;
+  /** Small map of the country with its capital and top cities (Explore has its own big map). */
+  showMap?: boolean;
 }) {
+  const { data: world } = useWorld();
   const parent = c.parent ? catalog.byId.get(c.parent) : undefined;
   const maxCity = c.cities[0]?.population ?? 1;
   return (
@@ -26,12 +34,25 @@ export function CountryFacts({
           <Flag country={c} height={64} />
           <div>
             <h2 className="text-2xl font-bold">{c.name}</h2>
+            <Say pron={c.pron?.name} name={c.name} className="-ml-1" />
             <p className="text-sm text-slate-500">
               {c.subregion}
               {parent && <> · {c.kind === "constituent" ? "part of" : "territory of"} <LinkBtn id={parent.id} name={parent.name} onSelect={onSelect} /></>}
             </p>
           </div>
         </div>
+      )}
+      {showMap && world && c.map.units.length > 0 && (
+        <WorldMap
+          world={world}
+          className="aspect-[16/9] max-h-[50vh] w-full"
+          focusUnits={c.map.units}
+          focusKey={c.id}
+          focusPad={0.35}
+          animateFocus={false}
+          pins={countryPins(c)}
+          unitClass={(p) => (p.e === c.id || c.map.units.includes(p.u) ? "target" : undefined)}
+        />
       )}
       {c.note && <p className="text-sm text-slate-600 dark:text-slate-400">{c.note}</p>}
 
@@ -42,7 +63,12 @@ export function CountryFacts({
         {c.currency && <Stat label="Currency" value={`${c.currency.name}${c.currency.code ? ` (${c.currency.code})` : ""}`} />}
         {c.demonym && <Stat label="Demonym" value={c.demonym} />}
       </dl>
+      {c.capital && c.pron?.capital && (
+        <p className="-mt-2 inline-flex items-center gap-1 text-xs text-slate-500">How to say {c.capital.answers[0]}: <Say pron={c.pron.capital} name={c.capital.answers[0]!} /></p>
+      )}
       {c.capital?.note && <p className="text-xs text-slate-500">{c.capital.note}</p>}
+
+      <FunFacts country={c} catalog={catalog} />
 
       <LanguageList country={c} />
       {c.languages.note && <p className="-mt-2 text-xs text-slate-500">{c.languages.note}</p>}

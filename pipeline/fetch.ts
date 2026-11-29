@@ -8,6 +8,7 @@
  *   GeoNames dump        cities with population >= 15k (for "top cities")
  *   World Bank API       population (authoritative where available)
  *   Unicode CLDR         official / de facto languages per territory, with speaker percentages
+ *   Glottolog            living languages native to each country (CC BY 4.0)
  *   CIA World Factbook   mother-tongue shares per country (final edition, Feb 2026; public domain / CC0)
  *   Ultimate Geography   public-domain capital hints and flag-similarity notes (pinned release)
  *   Wikimedia Commons    flag SVGs (file names come from Wikidata)
@@ -24,6 +25,7 @@ const NE_VERSION = "v5.1.2";
 const UG_VERSION = "v5.3";
 const CLDR_VERSION = "49.0.0";
 // The CIA retired the Factbook on 2026-02-04; this pins the community JSON mirror's final data.
+const GLOTTOLOG_VERSION = "v5.4";
 const FACTBOOK_SHA = "144d6977b2b01ac1cbd220de754c0a005616760b";
 
 const entities = parse(await readText("data/entities.yaml")) as EntityDef[];
@@ -77,6 +79,34 @@ if (want("wikidata")) {
     console.log(`  ${name}: ${rows.length} rows`);
   }
   await write(`${RAW}/wikidata.json`, JSON.stringify({ fetchedAt: new Date().toISOString(), ...out }, null, 1));
+}
+
+// ---------------------------------------------------------------- Fun facts
+// Kept separate from the main Wikidata fetch so adding facts doesn't refresh everything else.
+if (want("facts")) {
+  console.log("Wikidata facts…");
+  const values = entities.map((e) => `wd:${e.qid}`).join(" ");
+  const rows = await sparql(`SELECT ?c ?highLabel ?hElev ?lowLabel ?lElev ?sideLabel ?code ?tld ?anthemLabel ?ll WHERE { VALUES ?c { ${values} }
+    OPTIONAL { ?c wdt:P610 ?high . OPTIONAL { ?high p:P2044/psn:P2044/wikibase:quantityAmount ?hElev } }
+    OPTIONAL { ?c wdt:P1589 ?low . OPTIONAL { ?low p:P2044/psn:P2044/wikibase:quantityAmount ?lElev } }
+    OPTIONAL { ?c wdt:P1622 ?side } OPTIONAL { ?c wdt:P474 ?code }
+    OPTIONAL { ?c wdt:P78 ?t . ?t rdfs:label ?tld . FILTER(LANG(?tld) = "en") }
+    OPTIONAL { ?c wdt:P85 ?anthem }
+    BIND(EXISTS { ?c wdt:P31 wd:Q123480 } AS ?ll)
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "en" } }`);
+  const flat = rows.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v.type === "uri" ? qid(v.value) : v.value])));
+  await write(`${RAW}/facts.json`, JSON.stringify(flat, null, 1));
+  console.log(`  ${flat.length} rows`);
+}
+
+// ---------------------------------------------------------------- Glottolog
+// Every language with the countries it's native to, and endangerment status (to leave out extinct ones).
+if (want("glottolog")) {
+  console.log(`Glottolog ${GLOTTOLOG_VERSION}…`);
+  const base = `https://raw.githubusercontent.com/glottolog/glottolog-cldf/${GLOTTOLOG_VERSION}/cldf`;
+  await mkdir(`${RAW}/glottolog`, { recursive: true });
+  await download(`${base}/languages.csv`, `${RAW}/glottolog/languages.csv`);
+  await download(`${base}/values.csv`, `${RAW}/glottolog/values.csv`);
 }
 
 // ---------------------------------------------------------------- Language names

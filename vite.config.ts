@@ -42,6 +42,11 @@ export default defineConfig({
             handler: "StaleWhileRevalidate",
             options: { cacheName: "flags", expiration: { maxEntries: 400, maxAgeSeconds: 60 * DAY }, cacheableResponse: { statuses: [200] } },
           },
+          {
+            urlPattern: /\/data\/audio\/.*\.mp3$/,
+            handler: "CacheFirst",
+            options: { cacheName: "audio", expiration: { maxEntries: 600, maxAgeSeconds: 60 * DAY }, cacheableResponse: { statuses: [200] } },
+          },
           // /api is never cached: reviews go through the app's own offline outbox.
         ],
       },

@@ -40,6 +40,9 @@ nub run dev                      # http://localhost:5173
 | Languages: official status, share who speak it | Unicode CLDR | JSON release on GitHub |
 | Languages: mother-tongue share | CIA World Factbook (final edition, 2026) | factbook.json mirror, pinned commit |
 | Names of smaller languages | Wikidata (ISO 639-3) | SPARQL |
+| Number of living native languages | Glottolog | CLDF release on GitHub |
+| Highest/lowest point, driving side, dialling code, anthem | Wikidata | SPARQL |
+| Pronunciations | Wikipedia (respellings), VOA Pronunciation Guide, Wikimedia Commons (recordings) | pipeline/pronunciations.ts |
 | Population (preferred) | World Bank | REST API |
 | Shapes | Natural Earth 1:10m map units v5.1.2 | GeoJSON release on GitHub |
 | Largest cities | GeoNames `cities15000` | bulk download |
@@ -69,5 +72,5 @@ Secrets (`wrangler secret put`): `BETTER_AUTH_SECRET`, and optionally `GOOGLE_CL
 ## Licences
 
 Code: MIT. Data: Wikidata (CC0), Natural Earth (public domain), GeoNames (CC BY 4.0),
-World Bank (CC BY 4.0), Unicode CLDR (Unicode License), CIA World Factbook (public domain), Ultimate Geography (public domain),
+World Bank (CC BY 4.0), Unicode CLDR (Unicode License), CIA World Factbook (public domain), Glottolog (CC BY 4.0), Ultimate Geography (public domain),
 flags from Wikimedia Commons (mostly public domain; see `flag.source` per country).

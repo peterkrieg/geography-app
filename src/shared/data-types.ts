@@ -10,6 +10,16 @@ export interface Hook {
 
 export interface Language { code: string; name: string; pct?: number }
 
+/** How to say a name in English. */
+export interface Pron {
+  /** File in /data/audio/ (a real recording). */
+  audio?: string;
+  /** Easy respelling with the stressed syllable in capitals, e.g. "WAH-gə-DOO-goo". */
+  respell?: string;
+  ipa?: string;
+  credit?: string;
+}
+
 export interface SpokenLanguage {
   code: string;
   name: string;
@@ -75,6 +85,18 @@ export interface Country {
   cities: { name: string; population: number; coord: [number, number] }[];
   hooks: Partial<Record<Fact, Hook[]>>;
   ug?: { name: string; guid?: string }; // Ultimate Geography note, for Anki import
+  pron?: { name?: Pron; capital?: Pron };
+  facts?: {
+    highest?: { name: string; m: number };
+    lowest?: { name: string; m: number }; // only land below sea level
+    drives?: "left" | "right";
+    callingCode?: string;
+    tld?: string;
+    anthem?: string;
+    landlocked?: boolean;
+    crosses?: string[]; // Equator, Tropic of Cancer, Prime Meridian…
+    nativeLanguages?: { total: number; endangered: number }; // living languages native here (Glottolog)
+  };
 }
 
 export interface CountriesFile {

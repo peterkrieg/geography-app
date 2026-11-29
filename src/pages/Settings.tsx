@@ -6,6 +6,23 @@ import { useCatalog } from "../lib/data";
 import { CARD_TYPES, CARD_TYPE_INFO, hasCard, type CardType } from "../shared/cards";
 import { parseAnki, replayAnki, type AnkiParseResult } from "../lib/anki";
 import { signOut } from "../lib/auth";
+import { setAutoplay, useAutoplay } from "../lib/audio";
+
+function SoundSettings() {
+  const on = useAutoplay();
+  return (
+    <section className="card space-y-2 p-6">
+      <h2 className="text-lg font-semibold">Sound</h2>
+      <label className="flex items-start gap-3">
+        <input type="checkbox" className="mt-1" checked={on} onChange={(e) => setAutoplay(e.target.checked)} />
+        <span>
+          Say names out loud while studying
+          <span className="block text-sm text-slate-500">Country and capital names play as a card appears, or once you've answered if the name is the answer. The 🔊 button replays them. Saved on this device.</span>
+        </span>
+      </label>
+    </section>
+  );
+}
 
 /** Cards retired with "I know this", with a way to bring each back. */
 function RetiredCards() {
@@ -116,6 +133,8 @@ export function Settings({ email }: { email?: string }) {
           {save.isPending ? "Saving…" : dirty ? "Save settings" : "Saved"}
         </button>
       </section>
+
+      <SoundSettings />
 
       <RetiredCards />
 

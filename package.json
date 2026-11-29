@@ -9,6 +9,7 @@
     "deploy": "nub run build && wrangler deploy",
     "typecheck": "tsc -b",
     "data:fetch": "nub pipeline/fetch.ts",
+    "data:audio": "nub pipeline/pronunciations.ts",
     "data:build": "nub pipeline/build.ts",
     "data:update": "nub pipeline/fetch.ts && nub pipeline/build.ts",
     "db:generate": "drizzle-kit generate",

@@ -5,7 +5,10 @@ import { api, tz, type QueueResponse, type Settings } from "../lib/api";
 import { useCatalog, useWorld } from "../lib/data";
 import { CARD_TYPE_INFO, parseKey, type CardType } from "../shared/cards";
 import { StudyCard, pickFlagChoices } from "../cards/Cards";
-import { preloadImage } from "../lib/preload";
+import { preloadAudio, preloadImage } from "../lib/preload";
+import { audioUrl, autoplayEnabled, say, stopSaying } from "../lib/audio";
+import { Say } from "../components/Say";
+import type { Pron } from "../shared/data-types";
 import { flagUrl } from "../lib/data";
 import type { Country } from "../shared/data-types";
 import { GradeButtons } from "../components/GradeButtons";
@@ -26,6 +29,22 @@ interface Item {
 }
 
 interface Done { kind: "review" | "retire"; id: string; item: Item; rating: Rating; correct: boolean; name: string }
+
+/**
+ * Which names a card says out loud, and when. Names already on screen play when the card appears;
+ * names that are the answer play only once you've answered.
+ */
+function spoken(type: CardType, c: Country, fsrs: Item["fsrs"]): { prompt?: { name: string; pron?: Pron }; answer?: { name: string; pron?: Pron } } {
+  const country = { name: c.name, pron: c.pron?.name };
+  const capital = c.capital ? { name: c.capital.answers[0]!, pron: c.pron?.capital } : undefined;
+  switch (type) {
+    case "locate": return { prompt: country };
+    case "identify": return { answer: country };
+    case "capital": return { prompt: country, answer: capital };
+    case "flag": return !fsrs || fsrs.stability < 7 ? { prompt: country } : { answer: country }; // same rule as FlagCard's mode
+    case "languages": return { prompt: country };
+  }
+}
 
 /** Due cards first, with a new card mixed in every few reviews. */
 function buildSession(q: QueueResponse): Item[] {
@@ -71,6 +90,7 @@ export function Study() {
   const [history, setHistory] = useState<Done[]>([]);
   const undone = useRef(new Set<string>());
   const [undoMsg, setUndoMsg] = useState<string | null>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
   useEffect(() => {
     if (!undoMsg) return;
     const t = setTimeout(() => setUndoMsg(null), 3000);
@@ -122,10 +142,27 @@ export function Study() {
       const c = catalog.byId.get(it.entityId);
       if (!c) continue;
       preloadImage(flagUrl(c));
+      preloadAudio(audioUrl(c.pron?.name));
+      if (it.type === "capital") preloadAudio(audioUrl(c.pron?.capital));
       if (it.type === "flag" && !flagChoices.current.has(it.key)) flagChoices.current.set(it.key, pickFlagChoices(c, catalog.countries));
       for (const x of flagChoices.current.get(it.key) ?? []) preloadImage(flagUrl(x));
     }
   }, [catalog, items, current]);
+
+  // Say the names: on-screen ones as the card appears, the answer once it's revealed.
+  const voice = current && catalog?.byId.get(current.entityId) ? spoken(current.type, catalog.byId.get(current.entityId)!, current.fsrs) : null;
+  useEffect(() => {
+    stopSaying();
+    if (!voice?.prompt?.pron || !autoplayEnabled()) return;
+    const t = setTimeout(() => say(voice.prompt!.pron), 150);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current?.key, current?.notBefore]);
+  useEffect(() => {
+    if (outcome && voice?.answer?.pron && autoplayEnabled()) say(voice.answer.pron);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [!!outcome]);
+  useEffect(() => stopSaying, []);
 
   const pool = useMemo(
     () => (catalog && settings.data ? catalog.countries.filter((c) => settings.data!.packs.includes(c.pack)) : []),
@@ -305,6 +342,16 @@ export function Study() {
           onAnswer={setOutcome}
           flagChoices={flagChoices.current.get(current.key)}
         />
+        {voice && (voice.prompt?.pron || (outcome && voice.answer?.pron)) && (
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-slate-100 pt-3 text-sm dark:border-slate-800">
+            {[voice.prompt, outcome ? voice.answer : undefined].map((v) => v?.pron && (
+              <span key={v.name} className="inline-flex items-center gap-1">
+                <span className="font-medium text-slate-700 dark:text-slate-300">{v.name}</span>
+                <Say pron={v.pron} name={v.name} />
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       {!outcome && (
@@ -336,9 +383,10 @@ export function Study() {
           </div>
           <div className="card space-y-4 p-4 sm:p-6">
             <HookPanel country={country} fact={CARD_TYPE_INFO[current.type].fact} prompt={!!struggling} />
-            <details className="group">
+            <details className="group" open={moreOpen} onToggle={(e) => setMoreOpen((e.target as HTMLDetailsElement).open)}>
               <summary className="cursor-pointer text-sm font-medium text-slate-600 dark:text-slate-400">More about {country.name}</summary>
-              <div className="pt-3"><CountryFacts country={country} catalog={catalog} compact /></div>
+              {/* Rendered only when open, so the map sizes itself to a visible box. */}
+              {moreOpen && <div className="pt-3"><CountryFacts country={country} catalog={catalog} compact showMap /></div>}
             </details>
           </div>
         </div>

@@ -17,7 +17,7 @@ import { readText, readJson, write, exists } from "./lib/fs";
 import { pickCapitals, pickFlagFile, pickPopulation, pickAreaKm2, parsePoint, round } from "./lib/resolve";
 import { parseCsv } from "./lib/csv";
 import type { EntityDef } from "./lib/types";
-import type { Country, Hook, Fact, Language, SpokenLanguage } from "../src/shared/data-types";
+import type { Country, Hook, Fact, Language, Pron, SpokenLanguage } from "../src/shared/data-types";
 
 const RAW = "data/raw";
 const OUT = "public/data";
@@ -439,6 +439,68 @@ for (const c of countries) {
   c.map.tiny = areaSr * 6371 ** 2 < 3000; // km²: draw a clickable marker for microstates
 }
 
+// Fun facts: which famous lines a country's actual shape crosses, plus Wikidata trivia.
+const LINES: [string, "lat" | "lon", number][] = [
+  ["Arctic Circle", "lat", 66.563], ["Tropic of Cancer", "lat", 23.436], ["Equator", "lat", 0],
+  ["Tropic of Capricorn", "lat", -23.436], ["Antarctic Circle", "lat", -66.563], ["Prime Meridian", "lon", 0],
+];
+function crosses(features: any[]): string[] {
+  const rings: number[][][] = [];
+  for (const f of features) {
+    const g = f.geometry;
+    const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+    for (const poly of polys) rings.push(poly[0]);
+  }
+  return LINES.filter(([, axis, v]) =>
+    rings.some((r) => {
+      const xs = r.map((p) => (axis === "lat" ? p[1]! : p[0]!));
+      const lo = Math.min(...xs), hi = Math.max(...xs);
+      return lo < v && v < hi && (axis === "lat" || hi - lo < 180); // skip rings wrapping the antimeridian
+    }),
+  ).map(([name]) => name);
+}
+// Living languages native to each country (Glottolog): leave out extinct ones, sign languages and bookkeeping entries.
+const nativeLangs = new Map<string, { total: number; endangered: number }>();
+if (await exists(`${RAW}/glottolog/languages.csv`)) {
+  const aes = new Map<string, string>();
+  for (const r of parseCsv(await readText(`${RAW}/glottolog/values.csv`))) if (r.Parameter_ID === "aes") aes.set(r.Language_ID!, r.Code_ID!);
+  const SKIP = new Set(["sign1238", "book1242", "unat1236", "arti1236", "spee1234"]);
+  for (const l of parseCsv(await readText(`${RAW}/glottolog/languages.csv`))) {
+    const status = aes.get(l.ID!);
+    if (l.Level !== "language" || SKIP.has(l.Family_ID!) || status === "aes-extinct") continue;
+    for (const cc of (l.Countries ?? "").split(";").filter(Boolean)) {
+      const n = nativeLangs.get(cc) ?? { total: 0, endangered: 0 };
+      n.total++;
+      if (status && /threatened|shifting|moribund|nearly_extinct/.test(status)) n.endangered++;
+      nativeLangs.set(cc, n);
+    }
+  }
+}
+const factRows = (await exists(`${RAW}/facts.json`)) ? await readJson<any[]>(`${RAW}/facts.json`) : [];
+for (const c of countries) {
+  const rows = factRows.filter((r) => r.c === c.qid);
+  const facts: NonNullable<Country["facts"]> = {};
+  const high = rows.filter((r) => r.hElev && r.highLabel && !/^Q\d+$/.test(r.highLabel)).sort((a, b) => b.hElev - a.hElev)[0];
+  if (high) facts.highest = { name: high.highLabel, m: Math.round(Number(high.hElev)) };
+  // Only real dry-land depressions: Wikidata's "lowest point" is often an ocean or undersea trench.
+  const low = rows.filter((r) => r.lElev && Number(r.lElev) < 0 && Number(r.lElev) > -500 && !/ocean|deep|trench|^(\w+ )?sea$(?<!dead sea)/i.test(r.lowLabel)).sort((a, b) => a.lElev - b.lElev)[0];
+  if (low) facts.lowest = { name: low.lowLabel, m: Math.round(Number(low.lElev)) };
+  const side = rows.find((r) => r.sideLabel)?.sideLabel;
+  if (side === "left" || side === "right") facts.drives = side;
+  const code = rows.find((r) => r.code)?.code;
+  if (code) facts.callingCode = code.startsWith("+") ? code : `+${code}`;
+  const tld = rows.find((r) => r.tld)?.tld;
+  if (tld) facts.tld = tld;
+  const anthem = rows.find((r) => r.anthemLabel && !/^Q\d+$/.test(r.anthemLabel))?.anthemLabel;
+  if (anthem) facts.anthem = anthem;
+  if (rows.some((r) => r.ll === "true")) facts.landlocked = true;
+  const nl = c.iso2 ? nativeLangs.get(c.iso2) : undefined;
+  if (nl) facts.nativeLanguages = nl;
+  const lines = crosses(c.map.units.map((u) => featById.get(u)).filter(Boolean) as any[]);
+  if (lines.length) facts.crosses = lines;
+  if (Object.keys(facts).length) c.facts = facts;
+}
+
 // Neighbors from shared borders in the topology
 const nb = topoNeighbors(topo.objects.units.geometries as any);
 const unitEntity = (i: number) => {
@@ -577,10 +639,22 @@ const meta = {
     worldBank: "World Bank WDI SP.POP.TOTL (CC BY 4.0)",
     cldr: "Unicode CLDR 49 (Unicode License)",
     factbook: "CIA World Factbook, final 2026 edition (public domain)",
+    glottolog: "Glottolog 5.4 (CC BY 4.0)",
     ultimateGeography: "Ultimate Geography v5.3 (public domain)",
     flags: "Wikimedia Commons (mostly public domain; see flag.source)",
   },
 };
+// Pronunciations (from pipeline/pronunciations.ts). Skip any recorded for a name that has since changed.
+if (await exists("data/pronunciations.json")) {
+  const prons = await readJson<Record<string, Record<"name" | "capital", Pron & { text?: string }>>>("data/pronunciations.json");
+  for (const c of countries) {
+    const p = prons[c.id];
+    if (!p) continue;
+    const ok = (x: (Pron & { text?: string }) | undefined, text: string | undefined) => (x && (!x.text || x.text === text) ? (({ text: _t, ...rest }) => rest)(x) : undefined);
+    const name = ok(p.name, c.name), capital = ok(p.capital, c.capital?.answers[0]);
+    if (name || capital) c.pron = { ...(name ? { name } : {}), ...(capital ? { capital } : {}) };
+  }
+}
 countries.sort((a, b) => a.name.localeCompare(b.name));
 await write(prevPath, JSON.stringify({ meta, countries }));
 await write(`${OUT}/world.topo.json`, JSON.stringify(topo));
